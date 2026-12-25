@@ -9,7 +9,7 @@
   "duree": "4 semaines",
   "prix_usd": 120,
   "fondeka": "https://commerce.fondeka.com/stores/aiendlessbootcamp/products/t002a-advanced-machine-learning",
-  "formulaire": "ml",
+  "formulaire": "ml-avance",
   "suite": "T004B",
   "objectifs": [
     "Concevoir et entraîner des réseaux de neurones multicouches en maîtrisant la rétropropagation de gradient.",

@@ -13,7 +13,10 @@
     "ml": {"id": "Kp0Z9g", "publie": true, "bouton": "Tester votre niveau"},
     "entreprise": {"id": "LD0Ney", "publie": true, "bouton": "Tester votre niveau"},
     "rh": {"id": "peV1Q1", "publie": true, "bouton": "Tester votre niveau"},
-    "finance": {"id": "1WEyLg", "publie": true, "bouton": "Tester votre niveau"}
+    "finance": {"id": "1WEyLg", "publie": true, "bouton": "Tester votre niveau"},
+    "rh-avance": {"id": "gb4xlK", "publie": true, "bouton": "Tester votre niveau"},
+    "finance-avance": {"id": "OQ0e6A", "publie": true, "bouton": "Tester votre niveau"},
+    "ml-avance": {"id": "7XZgyz", "publie": true, "bouton": "Tester votre niveau"}
   },
   "familles": {
     "technique": {"nom": "Technique", "phrase": "Comprendre et construire des modèles d’IA."},
