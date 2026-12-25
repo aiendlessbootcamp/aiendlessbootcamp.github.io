@@ -92,9 +92,11 @@ REMPLIR = """x => {
   return Promise.all([document.fonts.ready, ...[...document.images].map(i => i.decode())]).then(() => {
     const t = n.querySelector('.c-texte'), nom = n.querySelector('.c-nom');
     // Un nom long rétrécit pour rester sur une ligne, à gauche du sceau.
-    nom.style.whiteSpace = 'nowrap'; nom.style.paddingRight = '10cqw';
-    for (let c = 3.6; nom.scrollWidth > nom.clientWidth && c > 2.2; c -= .1) nom.style.fontSize = `${c}cqw`;
-    return t.scrollHeight <= t.clientHeight && nom.scrollWidth <= nom.clientWidth;
+    const trait = document.createRange(); trait.selectNodeContents(nom);
+    const trop = () => trait.getBoundingClientRect().width > n.clientWidth * .54;
+    nom.style.whiteSpace = 'nowrap';
+    for (let c = 3.6; trop() && c > 2; c -= .1) nom.style.fontSize = `${c}cqw`;
+    return t.scrollHeight <= t.clientHeight && !trop();
   });
 }"""
 STYLE = "@page{size:297mm 210mm;margin:0}html,body{margin:0;background:#fff}.certif{width:297mm!important;height:210mm;aspect-ratio:auto!important;border-radius:0!important;box-shadow:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}"
