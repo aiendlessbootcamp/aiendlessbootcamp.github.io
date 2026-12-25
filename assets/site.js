@@ -4,7 +4,7 @@
   const j = new Date(), auj = new Date(j.getFullYear(), j.getMonth(), j.getDate());
   let d = lundi(j.getFullYear(), j.getMonth());
   if (j.getDate() > 15) d = lundi(j.getFullYear(), j.getMonth() + 1);
-  const t = d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  const t = d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).replace(/ 1 /, ' 1er ');
   const txt = d < auj ? `${t}, entrée encore possible jusqu’au 15` : t;
   const bloc = (cle, v) => document.querySelectorAll(`[data-${cle}]`).forEach(n => { n.textContent = v; });
   bloc('mois', d.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' }));
@@ -83,7 +83,7 @@
         if (n.classList.contains('pret')) monter(n, i++);
       });
     }, { rootMargin: '0px 0px -8% 0px' });
-    document.querySelectorAll('section h2, .buts li, .produit, .nuit .chapo, .jour, .mois > li, .liste, .fin .deux p, .contacts a, .coches li, #certificat, aside, .suite a').forEach(n => {
+    document.querySelectorAll('section:not(.annonces) h2, .banniere, .buts li, .produit, .nuit .chapo, .jour, .mois > li, .liste, .fin .deux p, .contacts a, .coches li, #certificat, aside, .suite a').forEach(n => {
       n.classList.add('pret'); vue.observe(n);
     });
   }
@@ -108,10 +108,23 @@
     r.scrollTo({ left: b.offsetLeft - r.offsetLeft - (r.clientWidth - b.offsetWidth) / 2, behavior: calme ? 'auto' : 'smooth' });
   }));
 
-  // Un drapeau ouvre son atelier
+  // Une étape ouvre son atelier
   const ouvrir = () => { const d = document.getElementById(location.hash.slice(1)); if (d && d.tagName === 'DETAILS') d.open = true; };
   addEventListener('hashchange', ouvrir); ouvrir();
-  document.querySelectorAll('.drapeau.num').forEach(a => a.addEventListener('click', () => {
-    const d = document.getElementById(a.getAttribute('href').slice(1)); if (d) d.open = true;
+  document.querySelectorAll('.etape').forEach(a => a.addEventListener('click', () => {
+    const d = document.getElementById(a.getAttribute('href').slice(1)); if (d && d.tagName === 'DETAILS') d.open = true;
   }));
+
+  // Le certificat s'ouvre en grand
+  const c = document.querySelector('.agrandir');
+  if (c) c.addEventListener('click', () => {
+    const f = document.createElement('dialog');
+    f.className = 'grand';
+    f.innerHTML = '<button type="button" class="btn">Fermer</button><div class="defile"></div>';
+    f.lastChild.append(c.firstElementChild.cloneNode(true));
+    f.addEventListener('click', e => { if (e.target === f || e.target.classList.contains('btn')) f.close(); });
+    f.addEventListener('close', () => f.remove());
+    document.body.append(f);
+    f.showModal();
+  });
 }

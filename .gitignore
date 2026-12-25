@@ -224,3 +224,4 @@ __marimo__/
 
 # DEC-004 : données confidentielles, stockées sur Drive, jamais dans Git
 *-confidential/
+__pycache__/

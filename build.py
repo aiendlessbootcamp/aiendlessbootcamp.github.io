@@ -8,8 +8,11 @@ from html import escape as e
 from pathlib import Path
 from urllib.parse import quote
 
+from dessins import decor_fetes, illustration, rosace
+
 R = Path(__file__).resolve().parent
 S = json.loads((R / "data/site.json").read_text("utf-8"))
+BANNIERES = json.loads((R / "data/bannieres.json").read_text("utf-8"))
 M = {}
 for f in (R / "data/modules").glob("*.json"):
     d = json.loads(f.read_text("utf-8"))
@@ -63,7 +66,7 @@ def page(titre, desc, corps, base, chemin, classe="", barre=""):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{e(titre)}</title>
 <meta name="description" content="{e(desc)}">
-<meta name="theme-color" content="{'#0D111D' if classe == 'accueil' else '#01228A'}">
+<meta name="theme-color" content="{ {'accueil': '#0D111D', 'fiche': '#E3EBFB'}.get(classe, '#01228A') }">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
@@ -104,20 +107,15 @@ def y(cx, rx, ry, x):
     return ry * math.sqrt(max(0, 1 - ((x - cx) / rx) ** 2))
 
 
-def collines(liste, drapeaux, nuit=False):
-    """liste : (cx, rx, ry) en %. drapeaux : (x, index colline, html). nuit : dunes sombres de l'accueil."""
+def collines(liste, drapeaux):
+    """Dunes de l'accueil. liste : (cx, rx, ry) en %. drapeaux : (x, index colline, html)."""
     svg = "".join(
         f'<ellipse cx="{cx}" cy="100" rx="{rx}" ry="{ry}" fill="url(#g{i})"/>' for i, (cx, rx, ry) in enumerate(liste))
-    if nuit:
-        # Lumière sur la crête, puis fondu vers le fond de la page.
-        grad = "".join(
-            f'<linearGradient id="g{i}" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="{100 - ry}" y2="100">'
-            '<stop stop-color="#A56C45"/><stop offset=".45" stop-color="#5A3C35"/><stop offset="1" stop-color="#1B1A28"/></linearGradient>'
-            for i, (_, _, ry) in enumerate(liste))
-    else:
-        grad = "".join(
-            f'<linearGradient id="g{i}"><stop stop-color="#FA9253"/><stop offset="1" stop-color="#FFB76D"/></linearGradient>'
-            for i in range(len(liste)))
+    # Lumière sur la crête, puis fondu vers le fond de la page.
+    grad = "".join(
+        f'<linearGradient id="g{i}" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="{100 - ry}" y2="100">'
+        '<stop stop-color="#A56C45"/><stop offset=".45" stop-color="#5A3C35"/><stop offset="1" stop-color="#1B1A28"/></linearGradient>'
+        for i, (_, _, ry) in enumerate(liste))
     dr = "".join(f'<div class="mat" style="left:{x:.1f}%;bottom:{y(*liste[i], x) - 1:.1f}%">{h}</div>' for x, i, h in drapeaux)
     return f'<div class="collines"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs>{grad}</defs>{svg}</svg>{dr}</div>'
 
@@ -160,6 +158,29 @@ def boutons(m):
 COHORTE = '<span data-cohorte>le premier lundi de chaque mois</span>'
 
 
+CALENDRIER = '<div class="jour"><span data-mois>Chaque mois</span><b data-jour>1<sup>er</sup></b><span data-semaine>lundi</span></div>'
+
+
+def banniere(b):
+    """Une bannière de data/bannieres.json. Sans dates, elle s'affiche quand aucune bannière datée n'est en cours."""
+    dates = f' data-du="{b["du"]}" data-au="{b["au"]}" hidden' if "du" in b else ""
+    titre = e(b["titre"]).replace(" !", "&nbsp;!").replace(" ?", "&nbsp;?")
+    if b.get("image"):
+        return f'<a class="banniere image" href="{e(b["lien"])}"{dates}><img src="{e(b["image"])}" alt="{titre}"></a>'
+    decor = {"fetes": decor_fetes, "calendrier": lambda: CALENDRIER, "aucun": str}[b.get("decor", "aucun")]()
+    return (f'<div class="banniere {b.get("decor", "aucun")}"{dates}><div class="mots"><h2>{titre}</h2><p>{e(b["texte"]).replace("{cohorte}", COHORTE)}</p>'
+            f'<a class="btn" href="{e(b["lien"])}">{e(b["bouton"])}</a></div>{decor}</div>')
+
+
+# Choisit les bannières du jour avant l'affichage de la page
+CHOIX = """<script>{
+  const t = new Date(), j = [t.getFullYear(), t.getMonth() + 1, t.getDate()].map(n => String(n).padStart(2, '0')).join('-');
+  const b = [...document.querySelectorAll('.banniere')], jour = b.filter(n => n.dataset.du <= j && j <= n.dataset.au);
+  if (jour.length) b.forEach(n => { n.hidden = !jour.includes(n); });
+  if (jour.some(n => n.classList.contains('fetes'))) document.documentElement.classList.add('saison-fetes');
+}</script>"""
+
+
 COULEURS = {"technique": "bleu", "entreprise": "orange", "education": "blanc"}
 
 
@@ -168,7 +189,7 @@ def produit(m):
     h = "mentorat" if m["code"] == "ES001A" else "pratique"
     inclus = [f"{len(m['ateliers'])} ateliers", f"{m['heures']} h de {h}", f"{m['duree'].capitalize()}, en ligne", "Projet et certificat"]
     return (f'<li class="carte produit {COULEURS[m["famille"]]}" data-famille="{m["famille"]}">'
-            f'<p class="entete"><span>{S["familles"][m["famille"]]["nom"]}</span><span class="code">{m["code"]}</span></p>'
+            f'<div class="visuel">{illustration(m["code"])}</div><p class="entete"><span>{S["familles"][m["famille"]]["nom"]}</span><span class="code">{m["code"]}</span></p>'
             f'<h3><a href="modules/{m["code"].lower()}.html">{e(m["titre"])}</a></h3>'
             f'<p class="montant" data-compte>{m["prix_usd"]} $</p><p class="detail">{e(m["resume"])}</p>'
             f'<ul>{"".join(f'<li style="--j:{j}">{x}</li>' for j, x in enumerate(inclus))}</ul>'
@@ -199,8 +220,10 @@ def accueil():
   <div class="actions"><a class="btn plein" href="#modules">Choisir mon module</a><a class="btn vide" href="#tarifs">Voir les tarifs</a></div>
 </div>
 <div class="lune" aria-hidden="true"><img src="assets/monogramme-blanc.png" alt=""></div>
-{collines([(14, 34, 34), (66, 52, 56)], dr, nuit=True)}
+{collines([(14, 34, 34), (66, 52, 56)], dr)}
 </div>
+
+<section class="annonces" aria-label="À la une"><div class="wrap">{"".join(map(banniere, BANNIERES))}</div>{CHOIX}</section>
 
 <section class="buts"><div class="wrap">
   <h2>Que voulez-vous réussir&nbsp;?</h2>
@@ -217,7 +240,7 @@ def accueil():
   <h2>Un mois, un module, un projet</h2>
   <p class="chapo">Une nouvelle cohorte démarre le premier lundi de chaque mois. Prochain départ&nbsp;: {COHORTE}.</p>
   <div class="agenda">
-  <div class="jour"><span data-mois>Chaque mois</span><b data-jour>1<sup>er</sup></b><span data-semaine>lundi</span></div>
+  {CALENDRIER}
   <ol class="mois">
     <li class="long"><strong>Semaines 1 à 3</strong><h3>Ateliers pratiques</h3><p>70&nbsp;% de pratique et 30&nbsp;% de théorie, en direct avec un mentor. Chaque séance reste disponible en replay.</p></li>
     <li><strong>Semaine 4</strong><h3>Projet et certificat</h3><p>Vous réalisez un projet concret. Une fois validé, il vous donne droit à votre certificat.</p></li>
@@ -244,12 +267,29 @@ def accueil():
                 f"{len(MODS)} modules courts en IA, data, entreprise et anglais, avec un mentor et des cas réels. En ligne, depuis Lubumbashi.", corps, "", "", "accueil")
 
 
+def certificat(m):
+    """Modèle de certificat, montré en exemple sur la page du module."""
+    mentorat = m["code"] == "ES001A"
+    return f"""<div class="certif" role="img" aria-label="Exemple de certificat pour le module {e(m['titre'])}">
+  <div class="c-texte">
+    <img src="../assets/logo-certificat.png" alt="">
+    <p class="c-titre">Certificat de réussite</p>
+    <p class="c-petit">décerné à</p>
+    <p class="c-nom">Votre prénom et nom</p>
+    <p class="c-petit">pour avoir validé {"l’accompagnement" if mentorat else "le module"}</p>
+    <p class="c-module">{e(m['titre_en'])}</p>
+    <p class="c-detail">{m['heures']} heures de {"mentorat" if mentorat else "pratique"}, {len(m['ateliers'])} ateliers et un projet validé&nbsp;:</p>
+    <ul>{"".join(f"<li>{e(a['titre'])}</li>" for a in m["ateliers"])}</ul>
+    <div class="c-bas"><p><b>Jour, mois, année</b>Date de délivrance</p><p><b>&nbsp;</b>Signature de la direction</p></div>
+  </div>
+  <div class="c-sceau"><svg viewBox="-110 -110 220 220"><path d="{rosace(104)}"/><path d="{rosace(74, 13, .3)}"/><circle r="45"/></svg><img src="../assets/monogramme-blanc.png" alt=""><p>{m['code']}<span>Nº 0000</span></p></div>
+  <span class="c-exemple">Exemple</span>
+</div>"""
+
+
 def fiche(m):
     n = len(m["ateliers"])
-    col = (56, 62, 74)
-    xs = [12 + i * (76 / n) for i in range(n + 1)]
-    dr = [(x, 0, f'<a class="drapeau num" style="--i:{i}" href="#atelier-{i+1}" aria-label="Atelier {i+1}">{i+1}</a>') for i, x in enumerate(xs[:-1])]
-    dr.append((xs[-1], 0, '<a class="drapeau fin-parcours" href="#certificat">Certificat</a>'))
+    etapes = "".join(f'<li style="--i:{i}"><a class="etape" href="#atelier-{i}"><b>{i}</b><span>{e(a["titre"])}</span></a></li>' for i, a in enumerate(m["ateliers"], 1))
     at = "".join(
         f'<details id="atelier-{i}"{" open" if i == 1 else ""}><summary><span class="n">{i}</span>{e(a["titre"])}</summary><dl>'
         + "".join(f'<dt>{e(p["titre"])}</dt><dd>{e(p["texte"])}</dd>' for p in a["points"]) + "</dl></details>"
@@ -262,18 +302,23 @@ def fiche(m):
     h = f'{m["heures"]} heures de {"mentorat" if m["code"] == "ES001A" else "pratique"}'
     corps = f"""
 <div class="hero"><div class="wrap">
-  <p class="fil"><a href="../index.html#modules">Modules</a> <span>{S['familles'][m['famille']]['nom']}, {m['code']}</span></p>
-  <h1>{e(m['titre'])}</h1>
-  <p class="chapo">{e(m['resume'])}</p>
-  <div class="actions">{boutons(m)}</div>
-</div>
-{collines([col], dr)}
-</div>
+  <div class="presente">
+    <div>
+      <p class="fil"><a href="../index.html#modules">Modules</a> <span>{S['familles'][m['famille']]['nom']}, {m['code']}</span></p>
+      <h1>{e(m['titre'])}</h1>
+      <p class="chapo">{e(m['resume'])}</p>
+      <div class="actions">{boutons(m)}</div>
+    </div>
+    <div class="visuel {COULEURS[m['famille']]}">{illustration(m['code'])}</div>
+  </div>
+  <ol class="etapes" aria-label="Votre progression">{etapes}<li style="--i:{n + 1}"><a class="etape but" href="#certificat"><b>{ic("certificat")}</b><span>Projet et certificat</span></a></li></ol>
+</div></div>
 <div class="feuille"><div class="wrap corps">
   <div>
     <section class="fc"><h2>Ce que vous saurez faire</h2><ul class="coches">{"".join(f"<li>{e(o)}</li>" for o in m["objectifs"])}</ul></section>
     <section><h2>Le programme en {n} ateliers</h2><div class="liste">{at}</div></section>
-    <section id="certificat" class="fc"><span class="app orange-app">{ic("certificat")}</span><h2>Projet et certificat</h2><p>Vous terminez par une évaluation et un projet. Une fois validés, ils vous donnent droit au certificat «&nbsp;{e(m['titre_en'])}&nbsp;».{ex}</p></section>
+    <section id="certificat" class="fc"><h2>Projet et certificat</h2><p>Vous terminez par une évaluation et un projet. Une fois validés, ils vous donnent droit au certificat «&nbsp;{e(m['titre_en'])}&nbsp;».{ex}</p>
+    <button type="button" class="agrandir" aria-label="Agrandir l’exemple de certificat">{certificat(m)}</button></section>
   </div>
   <aside><dl>
     <div class="prix"><dt>Prix</dt><dd><b data-compte>{m['prix_usd']} $</b><span>par personne</span></dd></div>
