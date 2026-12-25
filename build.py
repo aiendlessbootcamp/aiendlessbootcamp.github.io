@@ -34,6 +34,10 @@ ICONES = {
     "mail": '<rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4.5 7.5 7.5 6 7.5-6"/>',
     "boutique": '<path d="M5.5 8h13l1 12h-15zM9 10.5V7a3 3 0 0 1 6 0v3.5"/>',
     "certificat": '<circle cx="12" cy="9" r="5"/><path d="m9 13.5-1.5 7L12 18l4.5 2.5-1.5-7"/>',
+    "bouclier": '<path d="M12 3 5 6v5.500c0 4.200 2.900 7.700 7 9.500 4.100-1.800 7-5.300 7-9.500V6z"/><path d="m9 12 2.200 2.200L15.500 10"/>',
+    "personne": '<circle cx="12" cy="8" r="3.500"/><path d="M5 20c1-3.800 3.900-5.500 7-5.500s6 1.700 7 5.500"/>',
+    "horloge": '<circle cx="12" cy="12" r="8"/><path d="M12 7.500V12l3 2"/>',
+    "stop": '<circle cx="12" cy="12" r="8"/><path d="m6.500 6.500 11 11"/>',
 }
 
 
@@ -200,17 +204,20 @@ def scene_image(chemin):
 SCENES = {"nuit": scene_nuit, "fetes": scene_fetes, "aucun": lambda cle: ("", "")}
 
 
-def ouverture(rang, o):
-    """Une ouverture de data/ouvertures.json. Sans dates, elle s'affiche quand aucune ouverture datée n'est en cours."""
+def ouverture(rang, o, titre=None, texte=None, plus=None, actions=None):
+    """Une ouverture de data/ouvertures.json. Sans dates, elle s'affiche quand aucune ouverture datée n'est en cours.
+    Une autre page peut reprendre le décor de la saison avec son propre titre, son texte et ses boutons."""
     dates = f' data-du="{o["du"]}" data-au="{o["au"]}" hidden' if "du" in o else ""
     decor = "image" if o.get("image") else o["decor"]
     ciel, scene = scene_image(o["image"]) if decor == "image" else SCENES.get(decor, SCENES["aucun"])(f"s{rang}-")
-    titre = re.sub(r" ([!?])", r"&nbsp;\1", e(o["titre"])).replace("par la pratique", "par&nbsp;la&nbsp;pratique")
-    plus = f'<p class="chapo plus">{e(o["complement"]).replace(" :", "&nbsp;:").replace("{cohorte}", COHORTE)}</p>' if o.get("complement") else ""
+    titre = titre or re.sub(r" ([!?])", r"&nbsp;\1", e(o["titre"])).replace("par la pratique", "par&nbsp;la&nbsp;pratique")
+    if plus is None:
+        plus = f'<p class="chapo plus">{e(o["complement"]).replace(" :", "&nbsp;:").replace("{cohorte}", COHORTE)}</p>' if o.get("complement") else ""
+    actions = actions or '<a class="btn plein" href="#modules">Choisir mon module</a><a class="btn vide" href="#tarifs">Voir les tarifs</a>'
     return f"""<div class="hero s-{decor}"{dates}>{ciel}<div class="wrap">
   <h1>{titre}</h1>
-  {plus}<p class="chapo">{e(o["texte"])}</p>
-  <div class="actions"><a class="btn plein" href="#modules">Choisir mon module</a><a class="btn vide" href="#tarifs">Voir les tarifs</a></div>
+  {plus}<p class="chapo">{texte or e(o["texte"])}</p>
+  <div class="actions">{actions}</div>
 </div>
 {scene}
 </div>"""
@@ -397,8 +404,21 @@ for m in MODS:
 <p class="aide">Un doute&nbsp;? Écrivez-nous à <a href="mailto:{S['email']}">{S['email']}</a>. Le nom saisi reste sur votre appareil.</p></div></div>
 <script>const MODULES = {json.dumps({m["code"]: m["titre_en"] for m in MODS}, ensure_ascii=False)}</script>
 <script src="assets/verifier.js?v={V}" defer></script>""", "", "verifier.html"), "utf-8")
-(R / "confidentialite.html").write_text(page("Vos données | AI Endless Bootcamp", "Ce qu’AI Endless Bootcamp recueille, pourquoi, combien de temps, et comment le corriger ou le faire supprimer.",
-    (R / "data/confidentialite.html").read_text("utf-8").replace("{{email}}", S["email"]), "", "confidentialite.html"), "utf-8")
+def vie_privee():
+    """Page « Vos données » : l'ouverture de la saison en cours, puis le texte de data/confidentialite.html."""
+    haut = "".join(ouverture(i, o, "Vos données",
+                             "Ce que nous recueillons quand vous remplissez un formulaire, nous écrivez sur WhatsApp, suivez une formation ou payez dans notre boutique, ce que nous en faisons, et comment le retirer.",
+                             '<p class="chapo plus">Mise à jour le 25 décembre 2026.</p>',
+                             f'<a class="btn plein" href="#droits">Voir vos droits</a><a class="btn vide" href="mailto:{S["email"]}">Écrire à l’équipe</a>')
+                   for i, o in enumerate(OUVERTURES))
+    texte = (R / "data/confidentialite.html").read_text("utf-8").replace("{{email}}", S["email"])
+    texte = re.sub(r"\{\{cellule:([^|]*)\|([^|]*)\|([^|]*)\|([^|}]*)(?:\|([^}]*))?\}\}", lambda x: cellule(x[1], x[2], x[3], x[4], x[5] or "bleu"), texte)
+    texte = re.sub(r"\{\{ic:([a-z]+)\}\}", lambda x: ic(x[1]), texte)
+    return page("Vos données | AI Endless Bootcamp", "Ce qu’AI Endless Bootcamp recueille, pourquoi, combien de temps, et comment le corriger ou le faire supprimer.",
+                haut + CHOIX + texte, "", "confidentialite.html", "accueil vie-privee")
+
+
+(R / "confidentialite.html").write_text(vie_privee(), "utf-8")
 urls = [""] + [f"modules/{m['code'].lower()}.html" for m in MODS]
 urls.append("confidentialite.html")
 (R / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
