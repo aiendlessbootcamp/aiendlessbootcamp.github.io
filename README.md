@@ -14,7 +14,7 @@ Les fichiers `index.html`, `404.html`, `modules/*.html`, `sitemap.xml` et `robot
 
 La première section de l'accueil change selon la date. Tout est dans `data/ouvertures.json`, une entrée par ouverture :
 
-- `titre`, `texte`, `complement` (deuxième paragraphe, facultatif). `{cohorte}` est remplacé par la date du prochain départ.
+- `titre`, `texte`, `complement` (paragraphe mis en avant au-dessus du texte, facultatif). `{cohorte}` est remplacé par la date du prochain départ.
 - `du` et `au` (AAAA-MM-JJ, inclus) : la période d'affichage. L'ouverture sans dates s'affiche le reste de l'année ; il en faut une.
 - `decor` : `nuit` (lune, dunes et drapeaux), `fetes` (sapin, boule de Noël et cadeau) ou `aucun`. Un nouveau décor s'ajoute dans `SCENES`, dans `build.py`.
 - `image` : à la place du décor, une photo ou un visuel sans texte en fond, par exemple `assets/ouvertures/rentree.jpg`.

@@ -274,11 +274,17 @@ footer a{color:#fff;display:inline-block;padding:8px 0;margin-right:20px}
 .produit:hover .dessin{transform:scale(1.06)}
 .produit h3{margin-top:14px;font-size:1.4rem}
 
-.lueur{animation:luire 2.4s ease-in-out calc(var(--i)*.4s) infinite alternate}
-@keyframes balancer{from{transform:rotate(-1.4deg)}to{transform:rotate(1.4deg)}}
-@keyframes luire{from{opacity:.45}}
+.lueur{animation:luire 3.2s ease-in-out calc(var(--i)*-.7s) infinite alternate}
+/* Le ciel dérive en trois plans : plus une étoile est grosse, plus elle semble proche et rapide */
+.plan{animation:deriver 26s cubic-bezier(.37,0,.63,1) infinite alternate}
+.p1{animation-duration:19s}
+.p2{animation-duration:14s}
+@keyframes deriver{from{transform:translate(-26px,5px)}to{transform:translate(26px,-9px)}}
+@keyframes balancer{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+@keyframes luire{from{opacity:.3}}
 /* Ouvertures de l'accueil : textes et dates dans data/ouvertures.json */
-.hero .plus{margin-top:14px;color:#FFCE81;font-weight:500}
+.hero .plus{color:#fff;font-weight:600}
+.hero .plus+.chapo{margin-top:14px}
 .plus [data-cohorte]{white-space:nowrap}
 .accueil .s-fetes{background:var(--nuit)}
 .accueil:has(.s-fetes:not([hidden])) .brand img{border-radius:50%;box-shadow:0 0 0 2px #fff}
@@ -291,7 +297,7 @@ footer a{color:#fff;display:inline-block;padding:8px 0;margin-right:20px}
 .accueil .s-fetes .collines ellipse{stroke:#fff;stroke-width:3px}
 .pied{position:absolute;width:clamp(250px,27vw,400px);translate:-50% 0;animation:monter .9s cubic-bezier(.2,.8,.3,1) .45s backwards}
 .sapin{display:block;width:100%;height:auto;overflow:visible}
-.boule{position:absolute;z-index:1;top:0;left:60%;width:clamp(110px,11.5vw,165px);transform-origin:50% 0;animation:balancer 4.5s ease-in-out infinite alternate}
+.boule{position:absolute;z-index:1;top:0;left:60%;width:clamp(110px,11.5vw,165px);transform-origin:50% 0;animation:balancer 1.6s cubic-bezier(.37,0,.63,1) infinite alternate}
 .boule i{display:block;width:2px;height:clamp(150px,15vw,220px);margin:0 auto;background:#FFCE81}
 .boule span{position:relative;display:grid;place-items:center;aspect-ratio:1;border-radius:50%;background:linear-gradient(45deg,#FF7A3C,#FFCE81)}
 .boule span::before{content:"";position:absolute;left:41%;top:-8%;width:18%;height:12%;border-radius:4px;background:#fff}

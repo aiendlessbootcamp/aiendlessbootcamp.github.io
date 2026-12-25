@@ -199,18 +199,19 @@ def sapin():
 
 
 def ciel_fetes():
-    """Points blancs et étoiles à quatre branches, hors de la zone du texte."""
-    h, s, n = random.Random(12), "", 0
+    """Points blancs et étoiles à quatre branches, hors de la zone du texte, en trois plans qui dérivent."""
+    h, plans, n = random.Random(12), ["", "", ""], 0
     while n < 54:
         x, y = h.uniform(1, 99), h.uniform(2, 78)
-        if x < 52 and 14 < y < 74:
+        if x < 55 and 14 < y < 74:
             continue
         n += 1
         if n % 6 == 0:
-            s += f'<svg x="{x:.1f}%" y="{y:.1f}%" overflow="visible"><path class="lueur" style="--i:{n // 6}" d="{etoile(0, 0, 9)}" fill="#FFCE81"/></svg>'
+            plans[2] += f'<svg x="{x:.1f}%" y="{y:.1f}%" overflow="visible"><path class="lueur" style="--i:{n // 6}" d="{etoile(0, 0, 9)}" fill="#FFCE81"/></svg>'
         else:
-            s += f'<circle cx="{x:.1f}%" cy="{y:.1f}%" r="{h.choice((1.4, 2, 2.6))}" fill="#fff" opacity=".55"/>'
-    return f'<svg class="ciel" aria-hidden="true">{s}</svg>'
+            r = h.choice((1.4, 2, 2.6))
+            plans[int(r > 1.4)] += f'<circle class="lueur" style="--i:{n % 11}" cx="{x:.1f}%" cy="{y:.1f}%" r="{r}" fill="#fff" fill-opacity=".7"/>'
+    return f'<svg class="ciel" aria-hidden="true">{"".join(f'<g class="plan p{i}">{p}</g>' for i, p in enumerate(plans))}</svg>'
 
 
 def rosace(rayon=100, petales=17, k=.36):

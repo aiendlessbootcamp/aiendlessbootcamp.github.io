@@ -121,12 +121,11 @@ def collines(liste, drapeaux):
 
 
 def etoiles(n=130):
-    """Ciel étoilé, identique à chaque génération."""
-    h = random.Random(2027)
-    c = "".join(
-        f'<circle cx="{h.uniform(0, 100):.1f}%" cy="{h.uniform(0, 100) ** 1.15 / 100 ** .15:.1f}%" r="{h.choice([.6, .6, .8, .8, 1.1, 1.6])}" opacity="{h.uniform(.3, .95):.2f}"/>'
-        for _ in range(n))
-    return f'<svg class="etoiles" aria-hidden="true" fill="#fff">{c}</svg>'
+    """Ciel étoilé, identique à chaque génération, en trois plans qui dérivent à des vitesses différentes."""
+    h, plans = random.Random(2027), ["", "", ""]
+    for i in range(n):
+        plans[i % 3] += f'<circle cx="{h.uniform(0, 100):.1f}%" cy="{h.uniform(0, 100) ** 1.15 / 100 ** .15:.1f}%" r="{h.choice([.6, .6, .8, .8, 1.1, 1.6])}" opacity="{h.uniform(.3, .95):.2f}"/>'
+    return f'<svg class="etoiles" aria-hidden="true" fill="#fff">{"".join(f'<g class="plan p{i}">{p}</g>' for i, p in enumerate(plans))}</svg>'
 
 
 def carte(t, c, i):
@@ -190,7 +189,7 @@ def ouverture(rang, o):
     plus = f'<p class="chapo plus">{e(o["complement"]).replace(" :", "&nbsp;:").replace("{cohorte}", COHORTE)}</p>' if o.get("complement") else ""
     return f"""<div class="hero s-{decor}"{fond}{dates}>{ciel}<div class="wrap">
   <h1>{titre}</h1>
-  <p class="chapo">{e(o["texte"])}</p>{plus}
+  {plus}<p class="chapo">{e(o["texte"])}</p>
   <div class="actions"><a class="btn plein" href="#modules">Choisir mon module</a><a class="btn vide" href="#tarifs">Voir les tarifs</a></div>
 </div>
 {scene}
