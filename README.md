@@ -26,6 +26,8 @@ Lancer ensuite `python3 build.py`.
 - Le modèle est la fonction `certificat` de `build.py`. Une clé `partenaire` (`nom`, `logo`, `signataire`, `titre`) dans la fiche d'un module ajoute son logo et une deuxième signature.
 - `verifier.html` contrôle un certificat à partir de `data/certificats.json`. Ce dépôt est public : le registre ne contient **aucun nom ni numéro en clair**, seulement des empreintes SHA-256.
 - Une entrée : clé = empreinte du numéro ; `nom` = empreinte de `numéro|nom normalisé` (sans accent, en minuscules) ; `module` ; `date` (AAAA-MM-JJ) ; `statut` = `valide`, `annule` ou `exemple`.
+- Délivrer : `python3 delivrer.py liste.csv dossier-prive --signature signature.png`, avec les colonnes `nom,email,module,date`. Le dossier privé reçoit les PDF et la liste nominative ; il reste hors de ce dépôt, comme la signature. Committer ensuite `data/certificats.json`. L'option `--essai` ne touche pas au registre public.
+- Annuler : retrouver le numéro dans la liste privée, puis passer le `statut` de son empreinte à `annule`.
 - Le numéro doit être long et tiré au hasard, sinon les empreintes pourraient être devinées.
 
 ## Où changer quoi
