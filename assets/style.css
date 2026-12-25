@@ -21,8 +21,8 @@ a{color:var(--bleu)}
 .top{position:absolute;inset:0 0 auto;z-index:3}
 .top .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding-top:22px;padding-bottom:22px}
 .top a{color:#fff;text-decoration:none}
-.brand{display:flex;gap:14px;align-items:center;font-weight:700}
-.brand img{height:26px;width:auto}
+.brand img{display:block;width:60px;height:60px}
+body:not(.accueil) .brand img{border-radius:50%;box-shadow:0 0 0 2px #fff}
 nav{display:flex;gap:26px;font-size:16px;font-weight:500}
 nav a{padding:10px 0}
 nav a:hover{text-decoration:underline;text-underline-offset:6px}
@@ -60,7 +60,7 @@ aside .vide:hover{background:#fff}
 .drapeau.fin-parcours{left:auto;right:3px;border-radius:10px 0 0 10px}
 .drapeau:hover{background:#fff;color:var(--nuit)}
 .drapeau.num{min-width:44px;justify-content:center;font-family:var(--titre);font-size:20px}
-.lune{position:absolute;right:max(7vw,calc(50vw - 560px));top:120px;width:clamp(190px,23vw,310px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 36% 30%,#F3CFA0,#E2A972 55%,#C98A55);box-shadow:0 0 0 clamp(14px,2vw,26px) rgba(226,169,114,.1),0 0 110px 10px rgba(226,169,114,.22)}
+.lune{position:absolute;right:max(7vw,calc(50vw - 560px));top:170px;width:clamp(95px,11.5vw,155px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 36% 30%,#F3CFA0,#E2A972 55%,#C98A55);box-shadow:0 0 0 clamp(8px,1vw,13px) rgba(226,169,114,.1),0 0 80px 8px rgba(226,169,114,.22)}
 .lune img{width:56%}
 
 section{padding:88px 0}
@@ -163,9 +163,8 @@ footer{background:var(--marine);color:var(--pale);font-size:16px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;padding-top:36px;padding-bottom:36px}
 footer a{color:#fff;display:inline-block;padding:8px 0;margin-right:20px}
 
-/* Accueil : nuit étoilée */
-.accueil{--fond:#0D111D;--papier:#0D111D;--brume:#111726;--encre:#E8EBF3;--ardoise:#A9B2C6;--filet:#2A3348;--ambre:#E2A972;--peche:#E2A972;--orange:#E2A972;--lien:#9DB6FF;color-scheme:dark}
-.accueil h2,.accueil .nom strong,.accueil .faits b,.accueil summary{color:#fff}
+/* Accueil : ciel de nuit en ouverture, puis des fonds qui alternent */
+.accueil{--fond:#0D111D;--ambre:#E2A972;--peche:#E2A972;--orange:#D08B4F}
 .accueil .hero{background:linear-gradient(#090C15,#0F1526 60%,#1B1A28)}
 .accueil .hero::before{display:none}
 .etoiles{position:absolute;inset:0;width:100%;height:78%;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
@@ -173,24 +172,17 @@ footer a{color:#fff;display:inline-block;padding:8px 0;margin-right:20px}
 .accueil .drapeau{background:#24407F}
 .accueil .drapeau:hover{background:#fff}
 .accueil .mat{background:rgba(232,235,243,.6)}
-.accueil .buts{background:#1B1A28}
-.accueil .buts a{border-color:#3A3848}
-.accueil .buts span{color:#BDC3D3}
-.accueil .filtres button{background:#141A2A;color:var(--encre)}
-.accueil .filtres button:hover{border-color:var(--lien)}
-.accueil .filtres [aria-pressed=true]{background:#fff;border-color:#fff;color:#0D111D}
-.accueil .groupe h3{color:var(--ambre)}
-.accueil .liste a:hover{background:#161D30}
-.accueil .nuit{background:#111726}
-.accueil .mois li{background:#1C2B57}
+.accueil .buts{background:var(--nuit)}
+.accueil .nuit{background:var(--marine)}
+.accueil .mois li{background:#1D3A8F}
 .accueil .mois li+li{background:var(--ambre);color:#17120D}
-.accueil summary::after{border-color:var(--ambre)}
-.accueil summary:hover{color:var(--ambre)}
-.accueil .fin{background:#1B1A28;color:var(--encre)}
-.accueil .fin a:not(.btn){color:var(--ambre)}
-.accueil .marine,.accueil .marine:hover{background:#fff;color:#0D111D}
-.accueil .marine:hover{background:var(--ambre)}
-.accueil footer{background:#090C15;color:var(--ardoise)}
+#tarifs{background:#E4EBF9}
+#tarifs .offre>p{color:#3D475A}
+#tarifs .carte{--ardoise:#B4BDD0;color:#fff;border-color:transparent}
+#tarifs .recommandee{border-color:#7F9DF0}
+#questions{background:var(--papier)}
+.accueil .fin{background:#F1D9BD}
+.accueil footer{background:var(--fond)}
 
 @media(max-width:960px){
   .groupe{grid-template-columns:minmax(0,1fr);gap:20px}
@@ -202,14 +194,17 @@ footer a{color:#fff;display:inline-block;padding:8px 0;margin-right:20px}
 @media(max-width:760px){
   .wrap{padding:0 20px}
   section{padding:60px 0}
+  .top .wrap{gap:4px 12px}
+  .brand img{width:46px;height:46px}
   .top nav{gap:20px;font-size:15px}
   .hero{padding-top:142px}
-  .fiche .hero{padding-top:142px}
-  .lune{position:relative;right:auto;top:auto;width:132px;margin:44px 40px 0 auto}
-  .accueil .collines{margin-top:64px;height:270px}
+  .fiche .hero{padding-top:156px}
+  .lune{position:relative;right:auto;top:auto;width:66px;margin:36px 32px 0 auto}
+  .accueil .hero{padding-top:156px}
+  .accueil .collines{margin-top:8px;height:270px}
   .fiche .collines{height:240px;margin-top:56px}
   .fiche .mat{height:60px}
-  .fiche .mat:has(.fin-parcours){height:122px}
+  .fiche .mat:has(.fin-parcours){height:134px}
   .corps{padding-top:28px;padding-bottom:60px}
   .buts{padding:56px 0}
   .buts ul,.deux,.mois{grid-template-columns:minmax(0,1fr)}
@@ -222,4 +217,5 @@ footer a{color:#fff;display:inline-block;padding:8px 0;margin-right:20px}
   .drapeau.num{min-width:34px;padding:4px 8px}
   details dl{padding:4px 0 20px}
 }
+@media(max-width:380px){.accueil .drapeau{padding:4px 8px;font-size:13px}.top nav{gap:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

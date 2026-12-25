@@ -51,7 +51,7 @@ def page(titre, desc, corps, base, chemin, classe=""):
 <body class="{classe}">
 <a class="skip" href="#contenu">Aller au contenu</a>
 <header class="top"><div class="wrap">
-  <a class="brand" href="{base}index.html"><img src="{base}assets/monogramme-blanc.png" alt="" width="62" height="25"><span>AI Endless Bootcamp</span></a>
+  <a class="brand" href="{base}index.html"><img src="{base}assets/logo-rond.png" alt="AI Endless Bootcamp, accueil" width="60" height="60"></a>
   <nav aria-label="Navigation principale">
     <a href="{base}index.html#modules">Modules</a>
     <a href="{base}index.html#deroulement">Déroulement</a>
@@ -164,7 +164,7 @@ def accueil():
   <div class="actions"><a class="btn plein" href="#modules">Choisir mon module</a><a class="btn vide" href="#tarifs">Voir les tarifs</a></div>
 </div>
 <div class="lune" aria-hidden="true"><img src="assets/monogramme-blanc.png" alt=""></div>
-{collines([(14, 34, 58), (66, 52, 88)], dr, nuit=True)}
+{collines([(14, 34, 34), (66, 52, 56)], dr, nuit=True)}
 </div>
 
 <section class="buts"><div class="wrap">
