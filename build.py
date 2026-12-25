@@ -104,15 +104,15 @@ def etoiles(n=130):
     return f'<svg class="etoiles" aria-hidden="true" fill="#fff">{c}</svg>'
 
 
-def carte(t, c):
+def carte(t, c, i):
     if c["lien"] == "mail":
         lien = f'href="mailto:{S["email"]}?subject={quote("Offre " + c["nom"] + ", " + t["onglet"].lower())}"'
     else:
         lien = f'href="#modules" data-filtre="{c["lien"]}"'
     rec = c.get("recommande")
-    return (f'<li class="carte{" recommandee" if rec else ""}">' + ('<span class="badge">Recommandé</span>' if rec else "")
+    return (f'<li class="carte" style="--i:{i}">' + ('<span class="badge">Recommandé</span>' if rec else "")
             + f'<h4>{c["nom"]}</h4><p class="montant">{c["prix"]}</p><p class="detail">{c["detail"]}</p>'
-            f'<ul>{"".join(f"<li>{x}</li>" for x in c["inclus"])}</ul><a class="btn {"plein" if rec else "vide"}" {lien}>{c["action"]}</a></li>')
+            f'<ul>{"".join(f'<li style="--j:{j}">{x}</li>' for j, x in enumerate(c["inclus"]))}</ul><a class="btn" {lien}>{c["action"]}</a></li>')
 
 
 def form_url(m):
@@ -154,7 +154,7 @@ def accueil():
     onglets = "".join(
         f'<button type="button" data-tarif="{t["cle"]}" aria-pressed="{"true" if i == 0 else "false"}">{t["onglet"]}</button>' for i, t in enumerate(S["tarifs"]))
     tarifs = "".join(
-        f'<section class="offre" data-offre="{t["cle"]}"><h3>{t["onglet"]}</h3><p>{t["note"]}</p><ul class="cartes">{"".join(carte(t, c) for c in t["cartes"])}</ul></section>'
+        f'<section class="offre" data-offre="{t["cle"]}"><h3>{t["onglet"]}</h3><p>{t["note"]}</p><ul class="cartes">{"".join(carte(t, c, i) for i, c in enumerate(t["cartes"]))}</ul></section>'
         for t in S["tarifs"])
     faq = "".join(f"<details><summary>{q}</summary><p>{r}</p></details>" for q, r in S["questions"]).replace(" ?", "&nbsp;?")
     corps = f"""

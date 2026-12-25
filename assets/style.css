@@ -103,20 +103,35 @@ section{padding:88px 0}
 .offre h3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .offre>p{color:var(--ardoise);font-size:1.1rem}
 .cartes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px}
-.carte{position:relative;display:flex;flex-direction:column;padding:36px 32px 32px;border-radius:16px;border:1px solid var(--filet);background:linear-gradient(160deg,#121828 30%,#1A2547)}
-.recommandee{border-color:#7F9DF0;background:linear-gradient(160deg,#131B35 20%,#01228A 130%)}
-.badge{position:absolute;top:14px;right:14px;padding:4px 12px;border-radius:8px;background:var(--ambre);color:#17120D;font-size:15px;font-weight:600}
+/* Trois couleurs de la marque : blanc, bleu vif (offre recommandée), orange des catalogues */
+.carte{--texte-doux:#4A5568;--coche:var(--bleu);--disque:#E3EBFF;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;padding:36px 32px 32px;border-radius:20px;background:#fff;color:var(--marine);box-shadow:0 10px 30px -14px rgba(1,34,138,.35);transition:transform .3s cubic-bezier(.2,.8,.3,1),box-shadow .3s}
+.carte::before{content:"";position:absolute;z-index:-1;width:210px;height:210px;right:-80px;top:-90px;border-radius:50%;background:var(--disque);transition:transform .6s cubic-bezier(.2,.8,.3,1)}
+.carte:nth-child(2){--texte-doux:#DCE6FF;--coche:#FFC56B;--disque:#2C5BEB;background:linear-gradient(165deg,#0A41E6,#0637D2 55%,#0329A8);color:#fff}
+.carte:nth-child(3){--texte-doux:#33304A;--coche:var(--nuit);--disque:#FFD08A;background:linear-gradient(150deg,#FF9457,#FFB95C)}
+.carte:hover,.carte:focus-within{transform:translateY(-8px);box-shadow:0 26px 44px -18px rgba(1,34,138,.5)}
+.carte:hover::before,.carte:focus-within::before{transform:scale(1.45)}
+.badge{position:absolute;top:18px;right:18px;padding:4px 12px;border-radius:8px;background:#FFC56B;color:var(--marine);font-size:15px;font-weight:600}
 .carte h4{margin:12px 0 0;font:700 1.25rem/1.2 var(--titre)}
-.montant{margin:8px 0 10px;font:700 clamp(2.3rem,3.6vw,3rem)/1.1 var(--titre);letter-spacing:-.02em;white-space:nowrap}
-.detail{color:var(--ardoise);min-height:3.2em}
+.montant{margin:8px 0 10px;font:700 clamp(2.4rem,3.8vw,3.2rem)/1.1 var(--titre);letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.carte:first-child .montant{color:var(--bleu)}
+.detail{color:var(--texte-doux);min-height:3.2em}
 .carte ul{margin:22px 0 28px;flex:1}
 .carte li{position:relative;padding:6px 0 6px 30px}
-.carte li::before{content:"";position:absolute;left:4px;top:11px;width:6px;height:11px;border:solid var(--ambre);border-width:0 2px 2px 0;transform:rotate(42deg)}
-.carte .btn{padding:12px 14px}
-.carte .plein{background:#fff;color:var(--nuit)}
-.carte .plein:hover{background:var(--ambre);color:#17120D}
-.carte .vide{border-color:#4A5878;color:#fff}
-.carte .vide:hover{border-color:#fff}
+.carte li::before{content:"";position:absolute;left:4px;top:11px;width:6px;height:11px;border:solid var(--coche);border-width:0 2.5px 2.5px 0;transform:rotate(42deg)}
+.carte .btn{padding:12px 14px;transition:background .2s,color .2s}
+.carte:first-child .btn{border-color:var(--bleu);color:var(--bleu)}
+.carte:first-child .btn:hover{background:var(--bleu);color:#fff}
+.carte:nth-child(2) .btn{background:#fff;color:var(--nuit)}
+.carte:nth-child(2) .btn:hover{background:#FFC56B;color:var(--marine)}
+.carte:nth-child(3) .btn{background:var(--marine);color:#fff}
+.carte:nth-child(3) .btn:hover{background:var(--nuit)}
+@media(max-width:400px){.carte h4{margin-top:26px}}
+/* Entrée : les cartes montent l'une après l'autre, puis les coches se posent */
+.attente .carte{opacity:0}
+.entree .carte{animation:monter .6s cubic-bezier(.2,.8,.3,1) backwards;animation-delay:calc(var(--i)*.11s)}
+.entree .carte li::before{animation:cocher .35s cubic-bezier(.3,1.6,.5,1) backwards;animation-delay:calc(var(--i)*.11s + .3s + var(--j)*.07s)}
+@keyframes monter{from{opacity:0;transform:translateY(36px)}}
+@keyframes cocher{from{opacity:0;transform:rotate(10deg) scale(.2)}}
 
 .deux{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 48px}
 #questions{background:var(--brume)}
@@ -178,8 +193,6 @@ footer a{color:#fff;display:inline-block;padding:8px 0;margin-right:20px}
 .accueil .mois li+li{background:var(--ambre);color:#17120D}
 #tarifs{background:#E4EBF9}
 #tarifs .offre>p{color:#3D475A}
-#tarifs .carte{--ardoise:#B4BDD0;color:#fff;border-color:transparent}
-#tarifs .recommandee{border-color:#7F9DF0}
 #questions{background:var(--papier)}
 .accueil .fin{background:#F1D9BD}
 .accueil footer{background:var(--fond)}
@@ -218,4 +231,4 @@ footer a{color:#fff;display:inline-block;padding:8px 0;margin-right:20px}
   details dl{padding:4px 0 20px}
 }
 @media(max-width:380px){.accueil .drapeau{padding:4px 8px;font-size:13px}.top nav{gap:14px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.carte,.carte::before,.carte li::before{animation:none!important;transition:none}.carte:hover,.carte:focus-within,.carte:hover::before,.carte:focus-within::before{transform:none}}
