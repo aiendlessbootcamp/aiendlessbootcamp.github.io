@@ -7,13 +7,13 @@
   "linkedin": "https://www.linkedin.com/company/aiendlessbootcamp",
   "formulaires": {
     "memoire": {"id": "Eq0E6X", "publie": true, "bouton": "Réserver mon cadrage gratuit"},
-    "agentique": {"id": "rDE1Yl", "publie": true, "bouton": "Réserver mon cadrage gratuit"},
-    "data": {"id": "4ajyOk", "publie": true, "bouton": "Réserver mon cadrage gratuit"},
-    "anglais": {"id": "QoDAz7", "publie": true, "bouton": "Tester mon niveau d’anglais"},
-    "ml": {"id": "Kp0Z9g", "publie": true, "bouton": "Réserver mon cadrage gratuit"},
-    "entreprise": {"id": "LD0Ney", "publie": true, "bouton": "Réserver mon cadrage gratuit"},
-    "rh": {"id": "peV1Q1", "publie": true, "bouton": "Réserver mon cadrage gratuit"},
-    "finance": {"id": "1WEyLg", "publie": true, "bouton": "Réserver mon cadrage gratuit"}
+    "agentique": {"id": "rDE1Yl", "publie": true, "bouton": "Tester votre niveau"},
+    "data": {"id": "4ajyOk", "publie": true, "bouton": "Tester votre niveau"},
+    "anglais": {"id": "QoDAz7", "publie": true, "bouton": "Tester votre niveau"},
+    "ml": {"id": "Kp0Z9g", "publie": true, "bouton": "Tester votre niveau"},
+    "entreprise": {"id": "LD0Ney", "publie": true, "bouton": "Tester votre niveau"},
+    "rh": {"id": "peV1Q1", "publie": true, "bouton": "Tester votre niveau"},
+    "finance": {"id": "1WEyLg", "publie": true, "bouton": "Tester votre niveau"}
   },
   "familles": {
     "technique": {"nom": "Technique", "phrase": "Comprendre et construire des modèles d’IA."},
@@ -30,12 +30,22 @@
     ["Préparer mon entreprise à l’IA", "B001A"]
   ],
   "tarifs": [
-    {"public": "Pour vous", "note": "Modules techniques, mémoire et anglais.", "offres": [
-      ["30 $", "Un atelier", "par personne"], ["120 $", "Un module entier", "par personne, certificat compris"], ["1 050 $", "Un groupe", "jusqu’à 10 personnes, par mois"]]},
-    {"public": "Pour votre entreprise", "note": "Modules Entreprise, avec vos propres cas.", "offres": [
-      ["150 $", "Un collaborateur", "par module"], ["1 200 $", "Une équipe", "jusqu’à 10 collaborateurs, par module"], ["Sur devis", "AI SHIFT", "audit, déploiement et conseil sur mesure"]]},
-    {"public": "Pour votre établissement", "note": "Forfaits réservés aux écoles et universités.", "offres": [
-      ["50 $", "Un étudiant", "par module"], ["1 600 $", "Une classe", "jusqu’à 40 étudiants, par module"], ["Sur devis", "Toute l’école", "partenariat annuel et clubs d’IA"]]}
+    {"cle": "vous", "onglet": "Pour vous", "note": "Modules techniques, mémoire et anglais.", "cartes": [
+      {"nom": "Atelier IA", "prix": "30 $", "detail": "par personne, pour un atelier ciblé", "inclus": ["Formation exécutive", "Automatisation métier", "Ateliers pratiques", "Mentorat"], "action": "Choisir un module", "lien": "tous"},
+      {"nom": "AI Technician", "prix": "120 $", "detail": "par personne, pour un module entier", "inclus": ["Formation exécutive", "Automatisation métier", "Ateliers pratiques", "Certificat", "Mentorat"], "action": "Choisir un module", "lien": "tous", "recommande": true},
+      {"nom": "AI Group", "prix": "1 050 $", "detail": "par mois, jusqu’à 10 personnes, pour un module entier", "inclus": ["Formation exécutive", "Automatisation métier", "Cas pratiques adaptés", "Certificat", "Mentorat sur mesure"], "action": "Nous écrire", "lien": "mail"}]},
+    {"cle": "entreprise", "onglet": "Pour votre entreprise", "note": "Modules Entreprise, avec vos propres cas.", "cartes": [
+      {"nom": "AI Worker", "prix": "150 $", "detail": "par collaborateur et par module", "inclus": ["Formation exécutive", "Automatisation métier", "Ateliers pratiques", "Certificat", "Mentorat"], "action": "Voir les modules Entreprise", "lien": "entreprise"},
+      {"nom": "AI Workforce", "prix": "1 200 $", "detail": "par module, jusqu’à 10 collaborateurs", "inclus": ["Formation exécutive", "Automatisation métier", "Ateliers pratiques", "Certificat", "Mentorat sur mesure"], "action": "Nous écrire", "lien": "mail", "recommande": true},
+      {"nom": "AI Shift", "prix": "Sur devis", "detail": "pour transformer vos processus grâce à l’IA", "inclus": ["Personnalisation", "Audit de maturité IA", "Déploiement d’une IA dédiée", "Conseil et accompagnement"], "action": "Demander un devis", "lien": "mail"}]},
+    {"cle": "personnel", "onglet": "Pour vos enseignants", "note": "Enseignants et personnel des écoles et universités.", "cartes": [
+      {"nom": "AI Educator", "prix": "150 $", "detail": "par collaborateur et par module", "inclus": ["Formation exécutive", "Automatisation métier", "Ateliers pratiques", "Certificat", "Mentorat"], "action": "Nous écrire", "lien": "mail"},
+      {"nom": "AI Corpus", "prix": "1 200 $", "detail": "par module, jusqu’à 10 collaborateurs", "inclus": ["Formation exécutive", "Automatisation métier", "Ateliers pratiques", "Certificat", "Mentorat sur mesure"], "action": "Nous écrire", "lien": "mail", "recommande": true},
+      {"nom": "AI Shift", "prix": "Sur devis", "detail": "pour transformer vos processus grâce à l’IA", "inclus": ["Personnalisation", "Audit de maturité IA", "Déploiement d’une IA dédiée", "Conseil et accompagnement"], "action": "Demander un devis", "lien": "mail"}]},
+    {"cle": "etudiants", "onglet": "Pour vos étudiants", "note": "Forfaits réservés aux établissements.", "cartes": [
+      {"nom": "AI Student", "prix": "50 $", "detail": "par étudiant et par module", "inclus": ["Formation exécutive", "Automatisation", "Ateliers pratiques", "Certificat", "Mentorat"], "action": "Nous écrire", "lien": "mail"},
+      {"nom": "AI Class", "prix": "1 600 $", "detail": "par module, jusqu’à 40 étudiants", "inclus": ["Formation exécutive", "Automatisation", "Ateliers pratiques", "Certificat", "Mentorat sur mesure"], "action": "Nous écrire", "lien": "mail", "recommande": true},
+      {"nom": "AI School", "prix": "Sur devis", "detail": "pour transformer vos étudiants grâce à l’IA", "inclus": ["Personnalisation", "Partenariat annuel", "Création de clubs d’IA", "Conseil et accompagnement"], "action": "Demander un devis", "lien": "mail"}]}
   ],
   "questions": [
     ["Les séances sont-elles en ligne ?", "Oui. Les séances en direct ont lieu sur Google Meet et les échanges de la cohorte sur Slack."],

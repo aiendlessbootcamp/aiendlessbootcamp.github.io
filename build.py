@@ -3,9 +3,10 @@
 
 Un module = un fichier data/modules/<code>.json. Les pages HTML sont générées : ne pas les modifier à la main.
 """
-import json, math
+import hashlib, json, math, random
 from html import escape as e
 from pathlib import Path
+from urllib.parse import quote
 
 R = Path(__file__).resolve().parent
 S = json.loads((R / "data/site.json").read_text("utf-8"))
@@ -19,6 +20,9 @@ if absents:
 MODS = [M[c] for c in S["ordre"]]
 
 
+V = hashlib.sha1(b"".join((R / "assets" / n).read_bytes() for n in ("style.css", "site.js"))).hexdigest()[:8]  # évite un style périmé en cache
+
+
 def page(titre, desc, corps, base, chemin, classe=""):
     url = f"{S['url']}/{chemin}"
     return f"""<!DOCTYPE html>
@@ -28,7 +32,7 @@ def page(titre, desc, corps, base, chemin, classe=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(titre)}</title>
 <meta name="description" content="{e(desc)}">
-<meta name="theme-color" content="#01228A">
+<meta name="theme-color" content="{'#0D111D' if classe == 'accueil' else '#01228A'}">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
@@ -42,7 +46,7 @@ def page(titre, desc, corps, base, chemin, classe=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
-<link rel="stylesheet" href="{base}assets/style.css">
+<link rel="stylesheet" href="{base}assets/style.css?v={V}">
 </head>
 <body class="{classe}">
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -62,7 +66,7 @@ def page(titre, desc, corps, base, chemin, classe=""):
   <p>© 2026 AI Endless Bootcamp. Tous droits réservés.<br>Lubumbashi, RD Congo</p>
   <p class="liens"><a href="{S['whatsapp_chaine']}">Chaîne WhatsApp</a> <a href="{S['youtube']}">YouTube</a> <a href="{S['linkedin']}">LinkedIn</a> <a href="{S['boutique']}">Boutique</a></p>
 </div></footer>
-<script src="{base}assets/site.js"></script>
+<script src="{base}assets/site.js?v={V}"></script>
 </body>
 </html>
 """
@@ -73,15 +77,42 @@ def y(cx, rx, ry, x):
     return ry * math.sqrt(max(0, 1 - ((x - cx) / rx) ** 2))
 
 
-def collines(liste, drapeaux):
-    """liste : (cx, rx, ry) en %. drapeaux : (x, index colline, html)."""
+def collines(liste, drapeaux, nuit=False):
+    """liste : (cx, rx, ry) en %. drapeaux : (x, index colline, html). nuit : dunes sombres de l'accueil."""
     svg = "".join(
         f'<ellipse cx="{cx}" cy="100" rx="{rx}" ry="{ry}" fill="url(#g{i})"/>' for i, (cx, rx, ry) in enumerate(liste))
-    grad = "".join(
-        f'<linearGradient id="g{i}"><stop stop-color="#FA9253"/><stop offset="1" stop-color="#FFB76D"/></linearGradient>'
-        for i in range(len(liste)))
+    if nuit:
+        # Lumière sur la crête, puis fondu vers le fond de la page.
+        grad = "".join(
+            f'<linearGradient id="g{i}" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="{100 - ry}" y2="100">'
+            '<stop stop-color="#A56C45"/><stop offset=".45" stop-color="#5A3C35"/><stop offset="1" stop-color="#1B1A28"/></linearGradient>'
+            for i, (_, _, ry) in enumerate(liste))
+    else:
+        grad = "".join(
+            f'<linearGradient id="g{i}"><stop stop-color="#FA9253"/><stop offset="1" stop-color="#FFB76D"/></linearGradient>'
+            for i in range(len(liste)))
     dr = "".join(f'<div class="mat" style="left:{x:.1f}%;bottom:{y(*liste[i], x) - 1:.1f}%">{h}</div>' for x, i, h in drapeaux)
     return f'<div class="collines"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs>{grad}</defs>{svg}</svg>{dr}</div>'
+
+
+def etoiles(n=130):
+    """Ciel étoilé, identique à chaque génération."""
+    h = random.Random(2027)
+    c = "".join(
+        f'<circle cx="{h.uniform(0, 100):.1f}%" cy="{h.uniform(0, 100) ** 1.15 / 100 ** .15:.1f}%" r="{h.choice([.6, .6, .8, .8, 1.1, 1.6])}" opacity="{h.uniform(.3, .95):.2f}"/>'
+        for _ in range(n))
+    return f'<svg class="etoiles" aria-hidden="true" fill="#fff">{c}</svg>'
+
+
+def carte(t, c):
+    if c["lien"] == "mail":
+        lien = f'href="mailto:{S["email"]}?subject={quote("Offre " + c["nom"] + ", " + t["onglet"].lower())}"'
+    else:
+        lien = f'href="#modules" data-filtre="{c["lien"]}"'
+    rec = c.get("recommande")
+    return (f'<li class="carte{" recommandee" if rec else ""}">' + ('<span class="badge">Recommandé</span>' if rec else "")
+            + f'<h4>{c["nom"]}</h4><p class="montant">{c["prix"]}</p><p class="detail">{c["detail"]}</p>'
+            f'<ul>{"".join(f"<li>{x}</li>" for x in c["inclus"])}</ul><a class="btn {"plein" if rec else "vide"}" {lien}>{c["action"]}</a></li>')
 
 
 def form_url(m):
@@ -120,18 +151,20 @@ def accueil():
         f'<button type="button" data-filtre="{k}" aria-pressed="false">{v["nom"]}</button>' for k, v in fam.items())
     buts = "".join(
         f'<li><a href="modules/{c.lower()}.html"><strong>{e(t)}</strong><span>{e(M[c]["titre"])}</span></a></li>' for t, c in S["objectifs"])
+    onglets = "".join(
+        f'<button type="button" data-tarif="{t["cle"]}" aria-pressed="{"true" if i == 0 else "false"}">{t["onglet"]}</button>' for i, t in enumerate(S["tarifs"]))
     tarifs = "".join(
-        f'<div class="tarif"><h3>{t["public"]}</h3><p>{t["note"]}</p><dl>' + "".join(
-            f'<div><dt>{n}<span>{d}</span></dt><dd>{p}</dd></div>' for p, n, d in t["offres"]) + "</dl></div>" for t in S["tarifs"])
+        f'<section class="offre" data-offre="{t["cle"]}"><h3>{t["onglet"]}</h3><p>{t["note"]}</p><ul class="cartes">{"".join(carte(t, c) for c in t["cartes"])}</ul></section>'
+        for t in S["tarifs"])
     faq = "".join(f"<details><summary>{q}</summary><p>{r}</p></details>" for q, r in S["questions"]).replace(" ?", "&nbsp;?")
     corps = f"""
-<div class="hero"><div class="wrap">
+<div class="hero">{etoiles()}<div class="wrap">
   <h1>Apprendre l’IA, par&nbsp;la&nbsp;pratique.</h1>
   <p class="chapo">Des modules courts, un mentor et des cas réels, pour bâtir des solutions qui améliorent l’économie locale.</p>
   <div class="actions"><a class="btn plein" href="#modules">Choisir mon module</a><a class="btn vide" href="#tarifs">Voir les tarifs</a></div>
 </div>
-<div class="soleil" aria-hidden="true"><img src="assets/monogramme-blanc.png" alt=""></div>
-{collines([(14, 34, 58), (66, 52, 88)], dr)}
+<div class="lune" aria-hidden="true"><img src="assets/monogramme-blanc.png" alt=""></div>
+{collines([(14, 34, 58), (66, 52, 88)], dr, nuit=True)}
 </div>
 
 <section class="buts"><div class="wrap">
@@ -155,8 +188,8 @@ def accueil():
 </div></section>
 
 <section id="tarifs"><div class="wrap">
-  <h2>Des tarifs clairs</h2>
-  <div class="tarifs">{tarifs}</div>
+  <div class="tete"><h2>Des tarifs clairs</h2><div class="filtres" role="group" aria-label="Choisir un public">{onglets}</div></div>
+  {tarifs}
 </div></section>
 
 <section id="questions"><div class="wrap deux">
@@ -191,7 +224,7 @@ def fiche(m):
         suite = f'<section class="suite"><div class="wrap"><p>Et après&nbsp;?</p><a href="{s["code"].lower()}.html"><strong>{e(s["titre"])}</strong><span>{e(s["resume"])}</span></a></div></section>'
     h = f'{m["heures"]} heures de {"mentorat" if m["code"] == "ES001A" else "pratique"}'
     corps = f"""
-<div class="hero {m['famille']}"><div class="wrap">
+<div class="hero"><div class="wrap">
   <p class="fil"><a href="../index.html#modules">{S['familles'][m['famille']]['nom']}</a> <span>{m['code']}</span></p>
   <h1>{e(m['titre'])}</h1>
   <p class="chapo">{e(m['resume'])}</p>

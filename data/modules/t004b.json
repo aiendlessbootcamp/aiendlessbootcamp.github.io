@@ -5,7 +5,7 @@
   "titre_en": "Deep Learning with TensorFlow",
   "resume": "Des réseaux de neurones aux Transformers, jusqu’au déploiement avec TensorFlow Serving.",
   "pour_qui": "Personnes qui savent déjà entraîner un modèle avec TensorFlow.",
-  "heures": 15,
+  "heures": 20,
   "duree": "4 semaines",
   "prix_usd": 120,
   "fondeka": null,

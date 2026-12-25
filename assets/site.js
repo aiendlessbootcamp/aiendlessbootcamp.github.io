@@ -10,10 +10,19 @@
 
   // Filtres du catalogue
   const filtrer = f => {
-    document.querySelectorAll('.filtres button').forEach(b => b.setAttribute('aria-pressed', b.dataset.filtre === f));
+    document.querySelectorAll('button[data-filtre]').forEach(b => b.setAttribute('aria-pressed', b.dataset.filtre === f));
     document.querySelectorAll('[data-groupe]').forEach(g => { g.hidden = f !== 'tous' && g.dataset.groupe !== f; });
   };
   document.querySelectorAll('[data-filtre]').forEach(b => b.addEventListener('click', () => filtrer(b.dataset.filtre)));
+
+  // Tarifs : un public à la fois
+  const offrir = o => {
+    document.querySelectorAll('[data-tarif]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tarif === o));
+    document.querySelectorAll('[data-offre]').forEach(s => { s.hidden = s.dataset.offre !== o; });
+  };
+  document.querySelectorAll('[data-tarif]').forEach(b => b.addEventListener('click', () => offrir(b.dataset.tarif)));
+  const premier = document.querySelector('[data-tarif]');
+  if (premier) offrir(premier.dataset.tarif);
 
   // Un drapeau ouvre son atelier
   const ouvrir = () => { const d = document.getElementById(location.hash.slice(1)); if (d && d.tagName === 'DETAILS') d.open = true; };
