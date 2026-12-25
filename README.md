@@ -21,6 +21,13 @@ Tout est dans `data/bannieres.json`, une entrée par bannière :
 
 Lancer ensuite `python3 build.py`.
 
+## Certificats
+
+- Le modèle est la fonction `certificat` de `build.py`. Une clé `partenaire` (`nom`, `logo`, `signataire`, `titre`) dans la fiche d'un module ajoute son logo et une deuxième signature.
+- `verifier.html` contrôle un certificat à partir de `data/certificats.json`. Ce dépôt est public : le registre ne contient **aucun nom ni numéro en clair**, seulement des empreintes SHA-256.
+- Une entrée : clé = empreinte du numéro ; `nom` = empreinte de `numéro|nom normalisé` (sans accent, en minuscules) ; `module` ; `date` (AAAA-MM-JJ) ; `statut` = `valide`, `annule` ou `exemple`.
+- Le numéro doit être long et tiré au hasard, sinon les empreintes pourraient être devinées.
+
 ## Où changer quoi
 
 | Besoin | Où |

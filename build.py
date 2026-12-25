@@ -23,7 +23,7 @@ if absents:
 MODS = [M[c] for c in S["ordre"]]
 
 
-V = hashlib.sha1(b"".join((R / "assets" / n).read_bytes() for n in ("style.css", "site.js"))).hexdigest()[:8]  # évite un style périmé en cache
+V = hashlib.sha1(b"".join((R / "assets" / n).read_bytes() for n in ("style.css", "site.js", "verifier.js"))).hexdigest()[:8]  # évite un style périmé en cache
 
 
 # Icônes au trait, 24 × 24
@@ -267,12 +267,21 @@ def accueil():
                 f"{len(MODS)} modules courts en IA, data, entreprise et anglais, avec un mentor et des cas réels. En ligne, depuis Lubumbashi.", corps, "", "", "accueil")
 
 
-def certificat(m):
-    """Modèle de certificat, montré en exemple sur la page du module."""
+def signature(nom, titre):
+    return f'<p><b></b><strong>{nom}</strong>{titre}</p>'
+
+
+def certificat(m, partenaire=None):
+    """Modèle de certificat, montré en exemple sur la page du module.
+
+    partenaire (facultatif, clé « partenaire » de la fiche du module) : nom, logo, signataire, titre.
+    """
     mentorat = m["code"] == "ES001A"
+    p = partenaire
+    logo = "" if not p else f'<span>avec</span><img src="{e(p["logo"])}" alt="">' if p.get("logo") else f'<span>avec</span><i>{e(p["nom"])}</i>'
     return f"""<div class="certif" role="img" aria-label="Exemple de certificat pour le module {e(m['titre'])}">
   <div class="c-texte">
-    <img src="../assets/logo-certificat.png" alt="">
+    <div class="c-logos"><img src="../assets/logo-certificat.png" alt="">{logo}</div>
     <p class="c-titre">Certificat de réussite</p>
     <p class="c-petit">décerné à</p>
     <p class="c-nom">Votre prénom et nom</p>
@@ -280,9 +289,10 @@ def certificat(m):
     <p class="c-module">{e(m['titre_en'])}</p>
     <p class="c-detail">{m['heures']} heures de {"mentorat" if mentorat else "pratique"}, {len(m['ateliers'])} ateliers et un projet validé&nbsp;:</p>
     <ul>{"".join(f"<li>{e(a['titre'])}</li>" for a in m["ateliers"])}</ul>
-    <div class="c-bas"><p><b>Jour, mois, année</b>Date de délivrance</p><p><b>&nbsp;</b>Signature de la direction</p></div>
+    <p class="c-detail">Délivré le <strong>jour, mois, année</strong></p>
+    <div class="c-bas">{signature("Nathan Bangwa", "Fondateur, AI Endless Bootcamp")}{signature(e(p["signataire"]), e(p["titre"])) if p else ""}</div>
   </div>
-  <div class="c-sceau"><svg viewBox="-110 -110 220 220"><path d="{rosace(104)}"/><path d="{rosace(74, 13, .3)}"/><circle r="45"/></svg><img src="../assets/monogramme-blanc.png" alt=""><p>{m['code']}<span>Nº 0000</span></p></div>
+  <div class="c-sceau"><svg viewBox="-110 -110 220 220"><path d="{rosace(104)}"/><path d="{rosace(74, 13, .3)}"/><circle r="45"/></svg><img src="../assets/monogramme-blanc.png" alt=""><div class="c-qr"><img src="../assets/qr-exemple.svg" alt=""><p>AIEB-EXEMPLE<span>Scannez pour vérifier</span></p></div></div>
   <span class="c-exemple">Exemple</span>
 </div>"""
 
@@ -318,7 +328,8 @@ def fiche(m):
     <section class="fc"><h2>Ce que vous saurez faire</h2><ul class="coches">{"".join(f"<li>{e(o)}</li>" for o in m["objectifs"])}</ul></section>
     <section><h2>Le programme en {n} ateliers</h2><div class="liste">{at}</div></section>
     <section id="certificat" class="fc"><h2>Projet et certificat</h2><p>Vous terminez par une évaluation et un projet. Une fois validés, ils vous donnent droit au certificat «&nbsp;{e(m['titre_en'])}&nbsp;».{ex}</p>
-    <button type="button" class="agrandir" aria-label="Agrandir l’exemple de certificat">{certificat(m)}</button></section>
+    <button type="button" class="agrandir" aria-label="Agrandir l’exemple de certificat">{certificat(m, m.get("partenaire"))}</button>
+    <p class="petit-lien">Le QR code ouvre la <a href="../verifier.html#AIEB-EXEMPLE">page de vérification</a>.</p></section>
   </div>
   <aside><dl>
     <div class="prix"><dt>Prix</dt><dd><b data-compte>{m['prix_usd']} $</b><span>par personne</span></dd></div>
@@ -343,8 +354,17 @@ for m in MODS:
     (R / f"modules/{m['code'].lower()}.html").write_text(fiche(m), "utf-8")
 (R / "404.html").write_text(page("Page introuvable | AI Endless Bootcamp", "Cette page n’existe pas.",
     '<div class="hero"><div class="wrap"><h1>Cette page n’existe pas.</h1><p class="chapo">Le module a peut-être changé d’adresse. Retrouvez-le dans le catalogue.</p><div class="actions"><a class="btn plein" href="/index.html#modules">Voir les modules</a></div></div></div>', "/", "404.html"), "utf-8")
+(R / "verifier.html").write_text(page("Vérifier un certificat | AI Endless Bootcamp", "Contrôlez l’authenticité d’un certificat AI Endless Bootcamp avec son numéro et le nom inscrit.",
+    f"""<div class="hero"><div class="wrap verif"><h1>Vérifier un certificat</h1>
+<p class="chapo">Saisissez le numéro et le nom tels qu’ils figurent sur le certificat. Le QR code remplit le numéro pour vous.</p>
+<form id="verif"><label>Numéro du certificat<input name="numero" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="AIEB-…"></label>
+<label>Prénom et nom du titulaire<input name="nom" required autocomplete="off"></label>
+<button class="btn" type="submit">Vérifier</button><div id="resultat" role="status"></div></form>
+<p class="aide">Un doute&nbsp;? Écrivez-nous à <a href="mailto:{S['email']}">{S['email']}</a>. Le nom saisi reste sur votre appareil.</p></div></div>
+<script>const MODULES = {json.dumps({m["code"]: m["titre_en"] for m in MODS}, ensure_ascii=False)}</script>
+<script src="assets/verifier.js?v={V}" defer></script>""", "", "verifier.html"), "utf-8")
 urls = [""] + [f"modules/{m['code'].lower()}.html" for m in MODS]
 (R / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"<url><loc>{S['url']}/{u}</loc></url>\n" for u in urls) + "</urlset>\n", "utf-8")
 (R / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {S['url']}/sitemap.xml\n", "utf-8")
-print(f"{len(MODS)} modules, {len(urls) + 1} pages")
+print(f"{len(MODS)} modules, {len(urls) + 2} pages")
