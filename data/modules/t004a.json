@@ -9,7 +9,7 @@
   "duree": "4 semaines",
   "prix_usd": 120,
   "fondeka": null,
-  "formulaire": "ml",
+  "formulaire": "tensorflow",
   "suite": "T004B",
   "objectifs": [
     "Construire des modèles prédictifs et maîtriser l’optimisation en utilisant les opérations natives de TensorFlow et Keras.",

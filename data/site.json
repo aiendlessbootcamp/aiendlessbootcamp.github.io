@@ -10,13 +10,17 @@
     "agentique": {"id": "rDE1Yl", "publie": true, "bouton": "Tester votre niveau"},
     "data": {"id": "4ajyOk", "publie": true, "bouton": "Tester votre niveau"},
     "anglais": {"id": "QoDAz7", "publie": true, "bouton": "Tester votre niveau"},
-    "ml": {"id": "Kp0Z9g", "publie": true, "bouton": "Tester votre niveau"},
+    "ml": {"id": "rDEbXL", "publie": true, "bouton": "Tester votre niveau"},
     "entreprise": {"id": "LD0Ney", "publie": true, "bouton": "Tester votre niveau"},
     "rh": {"id": "peV1Q1", "publie": true, "bouton": "Tester votre niveau"},
     "finance": {"id": "1WEyLg", "publie": true, "bouton": "Tester votre niveau"},
     "rh-avance": {"id": "gb4xlK", "publie": true, "bouton": "Tester votre niveau"},
     "finance-avance": {"id": "OQ0e6A", "publie": true, "bouton": "Tester votre niveau"},
-    "ml-avance": {"id": "7XZgyz", "publie": true, "bouton": "Tester votre niveau"}
+    "ml-avance": {"id": "7XZgyz", "publie": true, "bouton": "Tester votre niveau"},
+    "tensorflow": {"id": "Qo0aGl", "publie": true, "bouton": "Tester votre niveau"},
+    "tensorflow-avance": {"id": "9NlgeK", "publie": true, "bouton": "Tester votre niveau"},
+    "pytorch": {"id": "e5EjbJ", "publie": true, "bouton": "Tester votre niveau"},
+    "pytorch-avance": {"id": "WJ0k4L", "publie": true, "bouton": "Tester votre niveau"}
   },
   "familles": {
     "technique": {"nom": "Technique", "phrase": "Comprendre et construire des modèles d’IA."},

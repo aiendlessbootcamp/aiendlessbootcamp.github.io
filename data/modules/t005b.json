@@ -9,7 +9,7 @@
   "duree": "4 semaines",
   "prix_usd": 120,
   "fondeka": null,
-  "formulaire": "ml",
+  "formulaire": "pytorch-avance",
   "suite": "B007A",
   "objectifs": [
     "Concevoir et entraîner des réseaux de neurones multicouches en maîtrisant le module torch.nn et Autograd.",

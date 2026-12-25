@@ -9,7 +9,7 @@
   "duree": "4 semaines",
   "prix_usd": 120,
   "fondeka": null,
-  "formulaire": "ml",
+  "formulaire": "pytorch",
   "suite": "T005B",
   "objectifs": [
     "Construire des algorithmes de régression et maîtriser la différenciation automatique avec le module Autograd.",
