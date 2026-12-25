@@ -1,0 +1,91 @@
+{
+  "code": "B004A",
+  "famille": "entreprise",
+  "titre": "L’IA pour la finance",
+  "titre_en": "AI for Finance Fundamentals",
+  "resume": "Factures, rapprochements et rapports : automatisez le quotidien comptable.",
+  "pour_qui": "Comptables, contrôleurs de gestion et équipes financières.",
+  "heures": 15,
+  "duree": "4 semaines",
+  "prix_usd": 150,
+  "fondeka": null,
+  "formulaire": "finance",
+  "suite": "B004B",
+  "objectifs": [
+    "Maîtriser l’extraction et la structuration automatique de pièces financières non structurées.",
+    "Automatiser la génération de formules, scripts et requêtes au cœur des feuilles de calcul.",
+    "Détecter rapidement les variations budgétaires et automatiser le rapprochement comptable.",
+    "Générer des synthèses de gestion claires et mettre en place un parcours de validation fluide."
+  ],
+  "ateliers": [
+    {
+      "titre": "Traitement, Nettoyage et Structuration Multi-Formats",
+      "points": [
+        {
+          "titre": "Extraction intelligente des informations financières",
+          "texte": "Comment extraire instantanément les données clés depuis des factures, reçus ou relevés bancaires numérisés ?"
+        },
+        {
+          "titre": "Harmonisation et fiabilisation des pièces comptables",
+          "texte": "Standardiser les formats de données et éliminer les erreurs de saisie manuelle."
+        },
+        {
+          "titre": "Cas pratiques d’entreprise",
+          "texte": "Comment convertir rapidement un lot de factures hétérogènes en une base comptable propre ?"
+        }
+      ]
+    },
+    {
+      "titre": "Automatisation des Workflows Financiers",
+      "points": [
+        {
+          "titre": "Génération de formules et scripts complexes",
+          "texte": "Comment dialoguer avec l’IA pour concevoir des macros et des calculs financiers avancés ?"
+        },
+        {
+          "titre": "Assistants intelligents et feuilles de calcul",
+          "texte": "Interroger ses données financières en langage naturel pour analyser les fichiers tableurs."
+        },
+        {
+          "titre": "Cas pratiques d’entreprise",
+          "texte": "Comment optimiser le temps de construction d’un tableau de bord de suivi budgétaire ?"
+        }
+      ]
+    },
+    {
+      "titre": "Analyse des Écarts et Détection d’anomalies",
+      "points": [
+        {
+          "titre": "Comparaison automatique et rapprochement bancaire",
+          "texte": "Aligner les écritures comptables avec les flux réels et repérer immédiatement les anomalies."
+        },
+        {
+          "titre": "Identification des variations et signaux atypiques",
+          "texte": "Mettre en place une logique de détection automatique sur les dépassements budgétaires."
+        },
+        {
+          "titre": "Cas pratiques d’entreprise",
+          "texte": "Comment automatiser le rapprochement périodique et identifier les écarts critiques sans effort manuel ?"
+        }
+      ]
+    },
+    {
+      "titre": "Reporting et Validation Opérationnelle",
+      "points": [
+        {
+          "titre": "Rédaction assistée de synthèses financières",
+          "texte": "Produire automatiquement des commentaires de gestion clairs (à destination de la direction)."
+        },
+        {
+          "titre": "Structuration de parcours d’approbation intelligents",
+          "texte": "Fluidifier le routage des validations financières et optimiser les jalons de clôture."
+        },
+        {
+          "titre": "Cas pratiques d’entreprise",
+          "texte": "Comment générer une synthèse financière complète prête à la présentation en fin de période ?"
+        }
+      ]
+    }
+  ],
+  "examen": null
+}

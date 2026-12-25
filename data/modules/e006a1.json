@@ -1,0 +1,91 @@
+{
+  "code": "E006A1",
+  "famille": "education",
+  "titre": "Les fondamentaux de l’anglais",
+  "titre_en": "English Foundations CEFR A1",
+  "resume": "Présentez-vous, parlez de votre quotidien et débrouillez-vous dans les échanges simples.",
+  "pour_qui": "Débutants complets ou personnes qui reprennent à zéro.",
+  "heures": 20,
+  "duree": "4 semaines",
+  "prix_usd": 120,
+  "fondeka": "https://commerce.fondeka.com/stores/aiendlessbootcamp/products/e006a1-english-foundations-cefr-a1",
+  "formulaire": "anglais",
+  "suite": "E006A2",
+  "objectifs": [
+    "Se présenter et interagir simplement : Saluer, épeler son nom, donner son identité, sa ville, son activité et répondre à des questions.",
+    "Décrire son environnement et ses habitudes : Présenter sa famille, son espace de travail ou d’études, les objets courants, l’heure, etc.",
+    "Comprendre des messages et supports élémentaires : Saisir des expressions familières à l’oral et lire des informations courtes.",
+    "Répondre à des besoins pratiques et préparer la suite : Demander son chemin, indiquer un prix, exprimer des préférences, etc."
+  ],
+  "ateliers": [
+    {
+      "titre": "Identité, Salutations et Repères Essentiels",
+      "points": [
+        {
+          "titre": "Saluer, se présenter et épeler",
+          "texte": "Comment engager un premier contact poli, dire son nom, l’épeler clairement, indiquer sa ville, son pays d’origine, sa langue et son métier."
+        },
+        {
+          "titre": "Grammaire et lexique en action",
+          "texte": "Maîtriser les pronoms personnels sujets, le verbe être au présent, les articles indéfinis, les chiffres de base et le vocabulaire de base."
+        },
+        {
+          "titre": "Anglais et réalités locales",
+          "texte": "Comment se présenter efficacement dans un cadre professionnel, universitaire ou entrepreneurial local face à des anglophones ?"
+        }
+      ]
+    },
+    {
+      "titre": "Vie Quotidienne, Famille et Environnement Proche",
+      "points": [
+        {
+          "titre": "Décrire les personnes et son cadre de vie",
+          "texte": "Comment parler de sa famille, de ses proches, de son logement, de sa salle de classe ou de son travail avec des phrases claires et simples."
+        },
+        {
+          "titre": "Grammaire et lexique en action",
+          "texte": "Utiliser les adjectifs possessifs, les démonstratifs, le présent simple des verbes usuels et le lexique de la famille, du bureau et des objets."
+        },
+        {
+          "titre": "Anglais et réalités locales",
+          "texte": "Comment décrire son espace de travail, son matériel ou son activité avec précision lors d’une visite ou d’une première prise de contact ?"
+        }
+      ]
+    },
+    {
+      "titre": "Temps, Calendrier et Routines de vie au quotidien",
+      "points": [
+        {
+          "titre": "Situer dans le temps et raconter sa routine",
+          "texte": "Comment dire l’heure, les jours de la semaine, les mois et les dates, et expliquer l’enchaînement de ses activités habituelles."
+        },
+        {
+          "titre": "Grammaire et lexique en action",
+          "texte": "Employer les prépositions de temps, les adverbes de fréquence simples, les questions en What, Where, When et How often, etc."
+        },
+        {
+          "titre": "Anglais et réalités locales",
+          "texte": "Comment organiser un rendez-vous, annoncer une disponibilité ou décrire un planning de travail ou d’étude sans ambiguïté ?"
+        }
+      ]
+    },
+    {
+      "titre": "Besoins Pratiques, Échanges Courants et Évaluation A1",
+      "points": [
+        {
+          "titre": "Exprimer un besoin et orienter un échange",
+          "texte": "Comment demander un renseignement ou son chemin, vérifier un prix, formuler une demande simple et comprendre une réponse directe."
+        },
+        {
+          "titre": "Grammaire et lexique en action",
+          "texte": "Mobiliser les structures interrogatives usuelles, les expressions de besoin et de préférence, les nombres plus élevés et le vocabulaire commercial."
+        },
+        {
+          "titre": "Anglais et réalités locales",
+          "texte": "Comment gérer des interactions pratiques du quotidien ou de terrain avec assurance et préparer la transition vers le niveau A2 ?"
+        }
+      ]
+    }
+  ],
+  "examen": null
+}

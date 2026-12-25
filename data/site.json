@@ -1,0 +1,48 @@
+{
+  "url": "https://aiendlessbootcamp.github.io",
+  "boutique": "https://commerce.fondeka.com/stores/aiendlessbootcamp",
+  "email": "nathanbangwa243@gmail.com",
+  "whatsapp_chaine": "https://whatsapp.com/channel/0029Vb8VY07Badmfp9gG5V3o",
+  "youtube": "https://www.youtube.com/@AIEndlessBootcamp",
+  "linkedin": "https://www.linkedin.com/company/aiendlessbootcamp",
+  "formulaires": {
+    "memoire": {"id": "Eq0E6X", "publie": true, "bouton": "Réserver mon cadrage gratuit"},
+    "agentique": {"id": "rDE1Yl", "publie": true, "bouton": "Réserver mon cadrage gratuit"},
+    "data": {"id": "4ajyOk", "publie": true, "bouton": "Réserver mon cadrage gratuit"},
+    "anglais": {"id": "QoDAz7", "publie": true, "bouton": "Tester mon niveau d’anglais"},
+    "ml": {"id": "Kp0Z9g", "publie": true, "bouton": "Réserver mon cadrage gratuit"},
+    "entreprise": {"id": "LD0Ney", "publie": true, "bouton": "Réserver mon cadrage gratuit"},
+    "rh": {"id": "peV1Q1", "publie": true, "bouton": "Réserver mon cadrage gratuit"},
+    "finance": {"id": "1WEyLg", "publie": true, "bouton": "Réserver mon cadrage gratuit"}
+  },
+  "familles": {
+    "technique": {"nom": "Technique", "phrase": "Comprendre et construire des modèles d’IA."},
+    "entreprise": {"nom": "Entreprise", "phrase": "Mettre l’IA au travail dans vos équipes."},
+    "education": {"nom": "Éducation", "phrase": "Réussir votre mémoire et parler anglais."}
+  },
+  "ordre": ["T001A","T002A","T003A","T004A","T004B","T005A","T005B","B001A","B003A","B003B","B004A","B004B","B007A","ES001A","E006A1","E006A2","E006B1","E006B2","E006C1","E006C2"],
+  "objectifs": [
+    ["Finir mon mémoire et réussir ma soutenance", "ES001A"],
+    ["Construire mon premier modèle d’IA", "T001A"],
+    ["Faire parler mes données", "T003A"],
+    ["Développer avec des agents de code", "B007A"],
+    ["Parler anglais avec assurance", "E006A1"],
+    ["Préparer mon entreprise à l’IA", "B001A"]
+  ],
+  "tarifs": [
+    {"public": "Pour vous", "note": "Modules techniques, mémoire et anglais.", "offres": [
+      ["30 $", "Un atelier", "par personne"], ["120 $", "Un module entier", "par personne, certificat compris"], ["1 050 $", "Un groupe", "jusqu’à 10 personnes, par mois"]]},
+    {"public": "Pour votre entreprise", "note": "Modules Entreprise, avec vos propres cas.", "offres": [
+      ["150 $", "Un collaborateur", "par module"], ["1 200 $", "Une équipe", "jusqu’à 10 collaborateurs, par module"], ["Sur devis", "AI SHIFT", "audit, déploiement et conseil sur mesure"]]},
+    {"public": "Pour votre établissement", "note": "Forfaits réservés aux écoles et universités.", "offres": [
+      ["50 $", "Un étudiant", "par module"], ["1 600 $", "Une classe", "jusqu’à 40 étudiants, par module"], ["Sur devis", "Toute l’école", "partenariat annuel et clubs d’IA"]]}
+  ],
+  "questions": [
+    ["Les séances sont-elles en ligne ?", "Oui. Les séances en direct ont lieu sur Google Meet et les échanges de la cohorte sur Slack."],
+    ["Et si je manque une séance ?", "Les séances sont enregistrées. Vous retrouvez le replay et les ressources dans l’espace de votre cohorte."],
+    ["Combien sommes-nous par cohorte ?", "Quinze personnes au maximum, pour que le mentor suive le travail de chacun."],
+    ["Puis-je rejoindre une cohorte déjà commencée ?", "Oui, jusqu’au milieu du mois. Ensuite, votre place est réservée dans la cohorte du mois suivant."],
+    ["Comment réserver ma place ?", "Vous réglez votre module sur notre boutique Fondeka. Le paiement confirme votre place, puis vous recevez l’accès à l’espace de votre cohorte."],
+    ["Combien de temps ai-je accès au contenu ?", "L’édition que vous achetez vous reste accessible à vie, mises à jour mineures comprises."]
+  ]
+}

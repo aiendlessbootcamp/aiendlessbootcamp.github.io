@@ -1,0 +1,91 @@
+{
+  "code": "E006C2",
+  "famille": "education",
+  "titre": "Maîtrise et éloquence en anglais",
+  "titre_en": "English Mastery & Eloquence CEFR C2",
+  "resume": "Synthétisez des sources complexes et exprimez-vous avec précision et style.",
+  "pour_qui": "Personnes de niveau C1 qui visent la maîtrise complète.",
+  "heures": 20,
+  "duree": "4 semaines",
+  "prix_usd": 120,
+  "fondeka": null,
+  "formulaire": "anglais",
+  "suite": null,
+  "objectifs": [
+    "Comprendre sans effort et avec finesse : Saisir tout ce qui est lu ou entendu, même abstrait, spécialisé ou à accents variés.",
+    "Synthétiser et restituer avec rigueur : Croiser des sources écrites et orales multiples et en livrer une restitution cohérente.",
+    "S’exprimer avec précision et naturel : Communiquer spontanément en rendant sensibles de fines nuances de sens.",
+    "Rédiger avec élégance et viser la certification suprême : Écrire avec un style maîtrisé et viser Cambridge C2 Proficiency."
+  ],
+  "ateliers": [
+    {
+      "titre": "Maîtrise Absolue de la Compréhension et du Lexique Fin",
+      "points": [
+        {
+          "titre": "Accéder aux textes et discours les plus exigeants",
+          "texte": "Comment comprendre sans effort des essais critiques, ouvrages spécialisés, entretiens rapides ou prises de parole aux accents variés."
+        },
+        {
+          "titre": "Grammaire et lexique en action",
+          "texte": "Affiner les expressions idiomatiques rares, les figures de style, les nuances lexicales et les constructions syntaxiques élaborées."
+        },
+        {
+          "titre": "Anglais et réalités locales",
+          "texte": "Comment décrypter des analyses internationales pointues ou des débats de fond et en tirer une lecture lucide pour l’action locale ?"
+        }
+      ]
+    },
+    {
+      "titre": "Synthèse Multi-Sources et Précision Argumentative",
+      "points": [
+        {
+          "titre": "Croiser et mettre en perspective des sources diverses",
+          "texte": "Comment synthétiser, confronter et hiérarchiser des arguments issus de textes ou d’interventions orales aux angles divergents."
+        },
+        {
+          "titre": "Grammaire et lexique en action",
+          "texte": "Employer les verbes d’analyse et de mise en relation, les nuances modales et concessives et des structures de synthèse percutantes."
+        },
+        {
+          "titre": "Anglais et réalités locales",
+          "texte": "Comment livrer une synthèse claire, équilibrée et décisive devant un comité d’experts, des investisseurs ou des décideurs ?"
+        }
+      ]
+    },
+    {
+      "titre": "Finesse Stylistique et Rédaction de Haut Niveau",
+      "points": [
+        {
+          "titre": "Adapter le style et soigner l’architecture du texte",
+          "texte": "Comment rédiger essais critiques, rapports complexes, articles de fond ou notes stratégiques à la structure limpide et au style souple."
+        },
+        {
+          "titre": "Grammaire et lexique en action",
+          "texte": "Travailler le rythme de la phrase, la variété syntaxique, la tonalité, la précision des termes et une relecture exigeante."
+        },
+        {
+          "titre": "Anglais et réalités locales",
+          "texte": "Comment rédiger une publication, un manifeste, une analyse prospective ou un rapport stratégique à portée internationale ?"
+        }
+      ]
+    },
+    {
+      "titre": "Éloquence, Examen Blanc et Certification C2",
+      "points": [
+        {
+          "titre": "Déployer une aisance complète et valider le niveau C2",
+          "texte": "Comment soutenir des échanges de très haut niveau, se corriger avec fluidité et réussir l’examen blanc C2 sur les quatre compétences."
+        },
+        {
+          "titre": "Grammaire et lexique en action",
+          "texte": "Mobiliser avec naturel et exactitude toutes les ressources de l’anglais face à des épreuves complexes et chronométrées."
+        },
+        {
+          "titre": "Anglais et réalités locales",
+          "texte": "Comment capitaliser sur le niveau C2 pour enseigner, conseiller, chercher ou diriger et préparer Cambridge C2 Proficiency ?"
+        }
+      ]
+    }
+  ],
+  "examen": "Cambridge C2 Proficiency"
+}

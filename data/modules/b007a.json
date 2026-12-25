@@ -1,0 +1,109 @@
+{
+  "code": "B007A",
+  "famille": "entreprise",
+  "titre": "Ingénierie logicielle agentique",
+  "titre_en": "Agentic Software Engineering",
+  "resume": "Passez du Vibe Coding à une production logicielle rigoureuse, pilotée avec des agents de code.",
+  "pour_qui": "Développeurs, architectes et équipes techniques.",
+  "heures": 20,
+  "duree": "4 semaines",
+  "prix_usd": 150,
+  "fondeka": "https://commerce.fondeka.com/stores/aiendlessbootcamp/products/b007a-agentic-software-engineering",
+  "formulaire": "agentique",
+  "suite": "B001A",
+  "objectifs": [
+    "Maîtriser la formulation d’intentions architecturales pour passer du Vibe Coding manuel au pilotage d’agents de code intelligents.",
+    "Orchestrer l’interopérabilité agentique et la génération d’interfaces adaptatives à l’aide des protocoles MCP, A2A, A2UI, UCP et AP2.",
+    "Éliminer la sur-ingénierie et déployer des Agent Skills modulaires pour une exécution dynamique à faible consommation de tokens.",
+    "Déployer un harnais de sécurité et automatiser l’évaluation multi-dimensionnelle des productions agentiques.",
+    "Industrialiser la production logicielle par le Spec-Driven Development, les serveurs de politiques et les graphes de connaissances."
+  ],
+  "ateliers": [
+    {
+      "titre": "Fondations des Agents Codeurs et SDLC Agentique",
+      "points": [
+        {
+          "titre": "Du Vibe Coding à l’Agentic Engineering",
+          "texte": "Analyser le spectre de l’IA dans le SDLC, depuis le codage intuitif non structuré jusqu’à la rigueur de l’ingénierie Agentique."
+        },
+        {
+          "titre": "Context Engineering & Posture de l’Ingénieur",
+          "texte": "Comprendre et structurer les types de contexte et maîtriser l’architecture des fichiers de règles et des Skills Agents."
+        },
+        {
+          "titre": "Cas pratique en entreprise",
+          "texte": "Comment concevoir une architecture de harnais (Harness Engineering) robuste pour assurer la fiabilité du code généré par IA ?"
+        }
+      ]
+    },
+    {
+      "titre": "Outils d’Agents et Interopérabilité",
+      "points": [
+        {
+          "titre": "Protocoles de Connexion et Économie d’Échelle",
+          "texte": "Comprendre la connexion des agents aux outils via MCP et l’orchestration d’une workforce grâce au protocole A2A."
+        },
+        {
+          "titre": "Interfaces Génératives et Commerce Agentique",
+          "texte": "Nouveau flux d’interaction homme-agent grâce à A2UI et Sécurité des transactions financières autonomes avec les protocoles UCP et AP2."
+        },
+        {
+          "titre": "Cas pratique en entreprise",
+          "texte": "Comment concevoir une application tirant parti du protocole A2UI pour générer des interfaces utilisateur adaptatives en temps réel ?"
+        }
+      ]
+    },
+    {
+      "titre": "Architecture et Agents Skills",
+      "points": [
+        {
+          "titre": "Simplification des Architectures Multi-Agents",
+          "texte": "Passer de systèmes hiérarchiques complexes à un agent capable d’invoquer des compétences à la demande."
+        },
+        {
+          "titre": "Exécution Dynamique et Modularité",
+          "texte": "Permettre à un agent d’exécuter des scripts et d’interagir avec des serveurs distants en fonction des exigences directes de la tâche."
+        },
+        {
+          "titre": "Cas pratiques en entreprise",
+          "texte": "Comment remplacer la sur-ingénierie multi-agents par des Skills pour réduire la consommation de tokens et accélérer le déploiement ?"
+        }
+      ]
+    },
+    {
+      "titre": "Sécurité et Évaluation des Agents",
+      "points": [
+        {
+          "titre": "Harnais de Sécurité et Confiance Effective",
+          "texte": "Mettre en place un cadre rigide couvrant l’infrastructure éphémère, le chiffrement des données, l’IAM granulaire et l’observabilité."
+        },
+        {
+          "titre": "Sécurité Agentique Automatisée",
+          "texte": "Exploiter la collaboration autonome entre agents d’attaque (Red Team), de défense (Blue Team) et de réparation (Green Team)."
+        },
+        {
+          "titre": "Cas pratiques en entreprise",
+          "texte": "Comment évaluer la qualité réelle des productions agentiques à l’aide de grilles, de juges LLM et de benchmarks automatisés ?"
+        }
+      ]
+    },
+    {
+      "titre": "Spec-Driven Production Grade Development",
+      "points": [
+        {
+          "titre": "Développement Piloté par les Spécifications (SDD)",
+          "texte": "Adopter le code jetable en plaçant la spécification au centre du projet sous forme de fichiers Markdown et YAML hybrides."
+        },
+        {
+          "titre": "Protocole MCP et Sécurité Zéro-Confiance",
+          "texte": "Exploiter le Model Context Protocol comme standard universel d’intégration tout en isolant l’exécution dans des bacs à sable."
+        },
+        {
+          "titre": "Cas pratiques en entreprise",
+          "texte": "Comment moderniser les bases de code et réduire la fatigue d’approbation des équipes grâce à une architecture de révision ?"
+        }
+      ]
+    }
+  ],
+  "examen": null
+}

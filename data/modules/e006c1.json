@@ -1,0 +1,91 @@
+{
+  "code": "E006C1",
+  "famille": "education",
+  "titre": "Anglais exécutif et fluide",
+  "titre_en": "Executive & Fluent English CEFR C1",
+  "resume": "Négociez, dirigez une réunion et rédigez des documents exigeants.",
+  "pour_qui": "Personnes de niveau B2 en poste à responsabilité ou en recherche.",
+  "heures": 20,
+  "duree": "4 semaines",
+  "prix_usd": 120,
+  "fondeka": null,
+  "formulaire": "anglais",
+  "suite": "E006C2",
+  "objectifs": [
+    "Saisir les nuances et l’implicite : Comprendre des textes longs et exigeants et repérer les sous-entendus d’un discours.",
+    "Parler avec fluidité et souplesse : S’exprimer couramment sans chercher ses mots et adapter son registre à l’auditoire.",
+    "Construire des exposés complets : Analyser des sujets complexes, développer les points clés et conclure avec clarté.",
+    "Produire des écrits exigeants et se certifier : Viser C1 Advanced, IELTS ou TOEFL iBT, puis le module E006C2."
+  ],
+  "ateliers": [
+    {
+      "titre": "Lectures Denses, Implicite et Rhétorique Analytique",
+      "points": [
+        {
+          "titre": "Décoder les sous-entendus d’un discours",
+          "texte": "Comment repérer l’ironie, les présupposés, les intentions cachées et la logique d’articles spécialisés, d’essais ou de conférences."
+        },
+        {
+          "titre": "Grammaire et lexique en action",
+          "texte": "Maîtriser les collocations soutenues, les expressions idiomatiques et les nuances lexicales fines des domaines stratégiques."
+        },
+        {
+          "titre": "Anglais et réalités locales",
+          "texte": "Comment analyser un rapport international ou une étude de marché et en extraire les enjeux réels pour une décision locale ?"
+        }
+      ]
+    },
+    {
+      "titre": "Souplesse d’Expression, Registre et Interaction Stratégique",
+      "points": [
+        {
+          "titre": "Adapter son style et piloter les échanges sensibles",
+          "texte": "Comment ajuster son registre entre sphère exécutive, académique et relationnelle, et rester ferme tout en préservant la relation."
+        },
+        {
+          "titre": "Grammaire et lexique en action",
+          "texte": "Employer l’inversion après négation, les conditionnelles avancées, les verbes introducteurs nuancés et les marqueurs de diplomatie."
+        },
+        {
+          "titre": "Anglais et réalités locales",
+          "texte": "Comment négocier, recadrer une réunion ou répondre à des parties prenantes exigeantes avec calme et autorité ?"
+        }
+      ]
+    },
+    {
+      "titre": "Rédaction Académique ou Professionnelle de Haut Niveau",
+      "points": [
+        {
+          "titre": "Structurer des documents longs et nuancés",
+          "texte": "Comment bâtir un essai, une note de synthèse ou un rapport stratégique avec des points saillants clairs et des transitions fluides."
+        },
+        {
+          "titre": "Grammaire et lexique en action",
+          "texte": "Soigner la cohésion, la densité informative, la précision terminologique et la révision critique pour éliminer les lourdeurs."
+        },
+        {
+          "titre": "Anglais et réalités locales",
+          "texte": "Comment rédiger un mémoire, un dossier de financement ou un rapport de direction conforme aux standards internationaux ?"
+        }
+      ]
+    },
+    {
+      "titre": "Exposé Magistral, Examen Blanc et Certification C1",
+      "points": [
+        {
+          "titre": "Défendre une vision et maîtriser les épreuves C1",
+          "texte": "Comment soutenir un exposé complexe face à des questions pointues, garder un rythme fluide et réussir des épreuves exigeantes."
+        },
+        {
+          "titre": "Grammaire et lexique en action",
+          "texte": "Mobiliser avec justesse toutes les ressources du niveau C1 lors d’un examen blanc chronométré complet."
+        },
+        {
+          "titre": "Anglais et réalités locales",
+          "texte": "Comment transformer son examen blanc C1 en feuille de route vers C1 Advanced, IELTS Academic, TOEFL iBT ou le niveau C2 ?"
+        }
+      ]
+    }
+  ],
+  "examen": "Cambridge C1 Advanced"
+}

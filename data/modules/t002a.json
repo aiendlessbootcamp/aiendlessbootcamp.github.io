@@ -1,0 +1,91 @@
+{
+  "code": "T002A",
+  "famille": "technique",
+  "titre": "Machine Learning avancé",
+  "titre_en": "Advanced Machine Learning",
+  "resume": "Réseaux de neurones, modèles de langage et mise en production de systèmes d’IA.",
+  "pour_qui": "Personnes qui connaissent déjà les bases du Machine Learning.",
+  "heures": 15,
+  "duree": "4 semaines",
+  "prix_usd": 120,
+  "fondeka": "https://commerce.fondeka.com/stores/aiendlessbootcamp/products/t002a-advanced-machine-learning",
+  "formulaire": "ml",
+  "suite": "T004B",
+  "objectifs": [
+    "Concevoir et entraîner des réseaux de neurones multicouches en maîtrisant la rétropropagation de gradient.",
+    "Manipuler les embeddings pour transformer du texte en données vectorielles et comprendre les architectures Transformers.",
+    "Mettre en production et automatiser vos systèmes ML tout en répondant aux contraintes réelles de latence.",
+    "Auditer l’équité algorithmique pour détecter les biais discriminatoires, surveiller la dérive et garantir une IA éthique."
+  ],
+  "ateliers": [
+    {
+      "titre": "Deep Learning et réseaux de neurones",
+      "points": [
+        {
+          "titre": "Comprendre le Deep Learning",
+          "texte": "Couches cachées et fonctions d’activation : comment les réseaux de neurones captent-ils la complexité ?"
+        },
+        {
+          "titre": "Deep Optimisation",
+          "texte": "Comment entraîner un réseau de neurones multicouches par Rétropropagation de gradient?"
+        },
+        {
+          "titre": "IA et économie locale",
+          "texte": "Quels défis majeurs les modèles profonds résolvent-ils au-delà des algorithmes classiques ?"
+        }
+      ]
+    },
+    {
+      "titre": "Embeddings et introduction aux LLMs",
+      "points": [
+        {
+          "titre": "Comprendre les Embeddings",
+          "texte": "Comment transformer des concepts ou des mots en listes de nombres exploitables ?"
+        },
+        {
+          "titre": "Au cœur des Transformers",
+          "texte": "Comment fonctionnent les grands modèles de langage qui révolutionnent l’IA générative ?"
+        },
+        {
+          "titre": "IA et économie locale",
+          "texte": "Comment les entreprises peuvent-elles intégrer les LLMs pour une automatisation métier ?"
+        }
+      ]
+    },
+    {
+      "titre": "Systèmes de ML en production et AutoML",
+      "points": [
+        {
+          "titre": "Comprendre le déploiement logiciel",
+          "texte": "Comment gérer efficacement le cycle de vie et la dette technique d’un Système IA ?"
+        },
+        {
+          "titre": "AutoML ou Machine Learning Automatisé",
+          "texte": "Comment automatiser la sélection et l’optimisation des meilleurs algorithmes ?"
+        },
+        {
+          "titre": "IA et économie locale",
+          "texte": "Comment déployer une architecture prédictive dans un contexte de latence réseau ?"
+        }
+      ]
+    },
+    {
+      "titre": "ML Fairness : Construire une IA fiable",
+      "points": [
+        {
+          "titre": "Équité algorithmique",
+          "texte": "Comment détecter et éliminer les biais discriminatoires de vos données ?"
+        },
+        {
+          "titre": "Dérive des prédictions",
+          "texte": "Comment mettre en place un monitoring continu pour maintenir votre IA à jour ?"
+        },
+        {
+          "titre": "IA et économie locale",
+          "texte": "À quel besoin local spécifique la conception d’une architecture IA robuste peut-elle répondre ?"
+        }
+      ]
+    }
+  ],
+  "examen": null
+}

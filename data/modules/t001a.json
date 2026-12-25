@@ -1,0 +1,91 @@
+{
+  "code": "T001A",
+  "famille": "technique",
+  "titre": "Les fondamentaux du Machine Learning",
+  "titre_en": "Machine Learning Fundamentals",
+  "resume": "Entraînez vos premiers modèles prédictifs et apprenez à juger s’ils sont fiables.",
+  "pour_qui": "Étudiants, développeurs et analystes qui veulent entrer dans l’IA par la pratique.",
+  "heures": 15,
+  "duree": "4 semaines",
+  "prix_usd": 120,
+  "fondeka": "https://commerce.fondeka.com/stores/aiendlessbootcamp/products/t001a-machine-learning-fundamentals",
+  "formulaire": "ml",
+  "suite": "T002A",
+  "objectifs": [
+    "Construire des modèles prédictifs et maîtriser l’optimisation en utilisant la descente de gradient.",
+    "Déployer des algorithmes de classification et mesurer leur performance pour convertir des scores bruts en décisions.",
+    "Nettoyer et structurer des jeux de données brutes grâce à la normalisation et au croisement de caractéristiques.",
+    "Éviter le surapprentissage et assurer la généralisation des modèles en appliquant la régularisation."
+  ],
+  "ateliers": [
+    {
+      "titre": "Régression Linéaire et Optimisation",
+      "points": [
+        {
+          "titre": "Comprendre la régression linéaire",
+          "texte": "Comment tracer une ligne de prédiction optimale à partir de vos données historiques ?"
+        },
+        {
+          "titre": "Algorithme de descente de gradient",
+          "texte": "Comment aider votre modèle à corriger ses propres erreurs de manière itérative ?"
+        },
+        {
+          "titre": "IA et économie locale",
+          "texte": "Comment anticiper et optimiser les prévisions de rendement sur le terrain ?"
+        }
+      ]
+    },
+    {
+      "titre": "Régression Logistique et Classification",
+      "points": [
+        {
+          "titre": "Comprendre la régression logistique",
+          "texte": "Du score brut à la probabilité : comment fonctionne réellement la prise de décision d’une IA ?"
+        },
+        {
+          "titre": "Précision ou rappel",
+          "texte": "Comment mesurer l’efficacité et la rentabilité réelles d’un classificateur ?"
+        },
+        {
+          "titre": "IA et économie locale",
+          "texte": "Risques financiers et pannes : Comment l’IA peut-elle détecter automatiquement les anomalies du quotidien ?"
+        }
+      ]
+    },
+    {
+      "titre": "Gestion Des Données numériques et catégorielles",
+      "points": [
+        {
+          "titre": "Comprendre la préparation des données brutes",
+          "texte": "Quelles étapes pour nettoyer et normaliser efficacement la matière première de l’IA ?"
+        },
+        {
+          "titre": "Croisement de caractéristiques",
+          "texte": "Comment révéler des relations complexes cachées dans vos bases de données ?"
+        },
+        {
+          "titre": "IA et économie locale",
+          "texte": "Données locales incomplètes ou mal structurées : quelles stratégies pour les assainir avant l’entraînement ?"
+        }
+      ]
+    },
+    {
+      "titre": "Datasets, Généralisation et Overfitting",
+      "points": [
+        {
+          "titre": "Entraînement, validation et test",
+          "texte": "Pourquoi la séparation hermétique de vos données est-elle cruciale pour l’entraînement d’une IA ?"
+        },
+        {
+          "titre": "Overfitting, le piège du par cœur",
+          "texte": "Comment empêcher votre modèle de surapprendre et introduire la régularisation ?"
+        },
+        {
+          "titre": "IA et économie locale",
+          "texte": "De la théorie à la pratique : comment garantir qu’un modèle reste fiable face au monde réel ?"
+        }
+      ]
+    }
+  ],
+  "examen": null
+}

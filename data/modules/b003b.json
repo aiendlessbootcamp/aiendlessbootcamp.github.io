@@ -1,0 +1,91 @@
+{
+  "code": "B003B",
+  "famille": "entreprise",
+  "titre": "L’IA avancée pour les ressources humaines",
+  "titre_en": "Advanced AI for HR",
+  "resume": "Anticipez les départs, mesurez le climat social et créez un assistant RH interne.",
+  "pour_qui": "Équipes RH déjà à l’aise avec les outils d’IA.",
+  "heures": 15,
+  "duree": "4 semaines",
+  "prix_usd": 150,
+  "fondeka": null,
+  "formulaire": "rh",
+  "suite": "B001A",
+  "objectifs": [
+    "Construire des indicateurs de performance avancés et exploiter les People Analytics pour piloter le capital humain.",
+    "Anticiper les risques de départ des collaborateurs grâce aux modèles prédictifs et planifier des actions de rétention ciblées.",
+    "Évaluer en temps réel le climat social en analysant automatiquement les retours d’expérience et sondages internes.",
+    "Concevoir un agent RH virtuel sécurisé capable de répondre aux questions des employés suivant les règlements de l’entreprise."
+  ],
+  "ateliers": [
+    {
+      "titre": "People Analytics et Modélisation Prédictive",
+      "points": [
+        {
+          "titre": "Valorisation des données internes RH",
+          "texte": "Comment structurer et nettoyer vos bases de données RH pour faire émerger des insights stratégiques ?"
+        },
+        {
+          "titre": "Modéliser le risque de départ des talents",
+          "texte": "Identifier les facteurs explicatifs du désengagement et construire des modèles de prédiction simples et compréhensibles."
+        },
+        {
+          "titre": "Cas pratiques d’entreprise",
+          "texte": "Comment mettre en œuvre un plan d’action préventif pour conserver les compétences clés avant l’apparition des démissions ?"
+        }
+      ]
+    },
+    {
+      "titre": "Analyse du Climat Social et des Sentiments",
+      "points": [
+        {
+          "titre": "Traitement automatique des feedbacks textuels",
+          "texte": "Transformer les réponses ouvertes des enquêtes internes en indicateurs mesurables grâce au traitement du langage naturel."
+        },
+        {
+          "titre": "Mesure continue de la satisfaction au travail",
+          "texte": "Détecter les signaux faibles de mécontentement ou d’épuisement au sein des départements."
+        },
+        {
+          "titre": "Cas pratiques d’entreprise",
+          "texte": "Comment analyser rapidement le sentiment des équipes après une restructuration ou une phase de changement important ?"
+        }
+      ]
+    },
+    {
+      "titre": "Agents Conversationnels RH et Assistants IA",
+      "points": [
+        {
+          "titre": "Architecture d’un assistant RH interne",
+          "texte": "Comment connecter un modèle de langage avec les politiques internes, conventions et FAQ de votre organisation ?"
+        },
+        {
+          "titre": "Sécurité des données et contrôle des réponses",
+          "texte": "S’assurer que l’agent fournit des réponses précises sans divulguer d’informations confidentielles ou erronées."
+        },
+        {
+          "titre": "Cas pratiques d’entreprise",
+          "texte": "Comment déployer un guichet d’assistance RH virtuel accessible en tout temps pour répondre aux interrogations récurrentes ?"
+        }
+      ]
+    },
+    {
+      "titre": "Stratégie de Transformation et Gouvernance RH",
+      "points": [
+        {
+          "titre": "Pilotage de la transformation numérique RH",
+          "texte": "Comment mesurer le retour sur investissement des outils d’IA intégrés dans les processus RH ?"
+        },
+        {
+          "titre": "Cadre de gouvernance et responsabilité décisionnelle",
+          "texte": "Maintenir l’humain au centre des décisions finales en matière de gestion des carrières et de promotions."
+        },
+        {
+          "titre": "Cas pratiques d’entreprise",
+          "texte": "Comment élaborer une feuille de route RH intégrant l’IA pour soutenir la croissance de l’entreprise à long terme ?"
+        }
+      ]
+    }
+  ],
+  "examen": null
+}

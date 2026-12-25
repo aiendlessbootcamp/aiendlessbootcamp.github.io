@@ -1,0 +1,91 @@
+{
+  "code": "E006B2",
+  "famille": "education",
+  "titre": "Anglais professionnel et académique",
+  "titre_en": "Professional & Academic English CEFR B2",
+  "resume": "Argumentez, débattez et rédigez des rapports aux standards internationaux.",
+  "pour_qui": "Personnes de niveau B1 qui étudient ou travaillent en anglais.",
+  "heures": 20,
+  "duree": "4 semaines",
+  "prix_usd": 120,
+  "fondeka": null,
+  "formulaire": "anglais",
+  "suite": "E006C1",
+  "objectifs": [
+    "Comprendre des contenus complexes : Saisir l’essentiel d’exposés, d’articles d’analyse et de discussions techniques de son domaine.",
+    "Interagir avec spontanéité et aisance : Participer à un débat avec un interlocuteur anglophone sans tension et défendre ses positions.",
+    "Argumenter et nuancer : Exposer avantages et inconvénients, hiérarchiser ses idées et adapter son registre au contexte.",
+    "Rédiger des textes approfondis et se certifier : Viser B2 First, IELTS, TOEFL iBT ou TOEIC, puis le module E006C1."
+  ],
+  "ateliers": [
+    {
+      "titre": "Analyse de Problématiques et Nuances d’Argumentation",
+      "points": [
+        {
+          "titre": "Décrypter un enjeu et peser le pour et le contre",
+          "texte": "Comment analyser une question d’actualité ou un choix stratégique en exposant avantages, limites et hypothèses plausibles."
+        },
+        {
+          "titre": "Grammaire et lexique en action",
+          "texte": "Maîtriser les modaux de probabilité et de déduction, les conditionnelles mixtes et le lexique de l’analyse et de la décision."
+        },
+        {
+          "titre": "Anglais et réalités locales",
+          "texte": "Comment présenter une analyse de risques ou d’opportunités devant une direction, un jury ou un partenaire international ?"
+        }
+      ]
+    },
+    {
+      "titre": "Débat, Persuasion et Interaction Spontanée",
+      "points": [
+        {
+          "titre": "Soutenir une position et répondre aux objections",
+          "texte": "Comment défendre son point de vue, reformuler pour lever une ambiguïté, nuancer un désaccord et rebondir sur les propos d’autrui."
+        },
+        {
+          "titre": "Grammaire et lexique en action",
+          "texte": "Employer les connecteurs de concession et de contraste, les structures emphatiques et les tournures idiomatiques du débat."
+        },
+        {
+          "titre": "Anglais et réalités locales",
+          "texte": "Comment mener une réunion, défendre un projet entrepreneurial ou répondre à des questions exigeantes sans perdre le fil ?"
+        }
+      ]
+    },
+    {
+      "titre": "Lecture Critique, Synthèse et Rédaction Structurée",
+      "points": [
+        {
+          "titre": "Extraire l’essentiel et rédiger avec rigueur",
+          "texte": "Comment repérer la thèse et l’attitude de l’auteur d’un texte dense, puis rédiger un essai, une note de synthèse ou un rapport."
+        },
+        {
+          "titre": "Grammaire et lexique en action",
+          "texte": "Consolider les relatives complexes, les participiales de liaison, la précision lexicale et les codes des écrits professionnels."
+        },
+        {
+          "titre": "Anglais et réalités locales",
+          "texte": "Comment rédiger un rapport de mission, une proposition de partenariat ou un courriel exécutif aux standards internationaux ?"
+        }
+      ]
+    },
+    {
+      "titre": "Prise de Parole Avancée et Examen Blanc B2",
+      "points": [
+        {
+          "titre": "Présenter avec impact et maîtriser l’examen",
+          "texte": "Comment structurer un exposé détaillé, gérer le temps des épreuves chronométrées et déjouer les pièges de paraphrase."
+        },
+        {
+          "titre": "Grammaire et lexique en action",
+          "texte": "Mobiliser tous les outils grammaticaux et lexicaux du B2 dans des conditions proches de B2 First, IELTS ou TOEFL iBT."
+        },
+        {
+          "titre": "Anglais et réalités locales",
+          "texte": "Comment transformer son examen blanc B2 en plan d’action pour décrocher sa certification ou aborder le niveau C1 ?"
+        }
+      ]
+    }
+  ],
+  "examen": "Cambridge B2 First"
+}

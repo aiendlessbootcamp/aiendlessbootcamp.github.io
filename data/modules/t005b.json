@@ -1,0 +1,91 @@
+{
+  "code": "T005B",
+  "famille": "technique",
+  "titre": "Deep Learning avec PyTorch",
+  "titre_en": "Deep Learning with PyTorch",
+  "resume": "Réseaux profonds, attention et export de vos modèles vers la production.",
+  "pour_qui": "Personnes qui savent déjà entraîner un modèle avec PyTorch.",
+  "heures": 15,
+  "duree": "4 semaines",
+  "prix_usd": 120,
+  "fondeka": null,
+  "formulaire": "ml",
+  "suite": "B007A",
+  "objectifs": [
+    "Concevoir et entraîner des réseaux de neurones multicouches en maîtrisant le module torch.nn et Autograd.",
+    "Manipuler les embeddings vectoriels et comprendre la mise en œuvre des architectures Transformers en PyTorch.",
+    "Mettre en production vos modèles PyTorch via TorchScript ou ONNX et automatiser l’optimisation des hyperparamètres.",
+    "Auditer l’équité algorithmique, mesurer les biais et surveiller la dérive des modèles en environnement réel."
+  ],
+  "ateliers": [
+    {
+      "titre": "Deep Learning et Réseaux de Neurones avec PyTorch",
+      "points": [
+        {
+          "titre": "Comprendre le Deep Learning",
+          "texte": "Couches cachées et fonctions d’activation, comment les graphes dynamiques de PyTorch captent-ils la complexité ?"
+        },
+        {
+          "titre": "Deep Optimisation et Autograd",
+          "texte": "Comment entraîner un réseau de neurones multicouches par rétropropagation de gradient avec un contrôle total du calcul ?"
+        },
+        {
+          "titre": "IA et économie locale",
+          "texte": "Quels défis majeurs les modèles profonds résolvent-ils au-delà des algorithmes classiques sur le terrain ?"
+        }
+      ]
+    },
+    {
+      "titre": "Embeddings et Transformers avec PyTorch",
+      "points": [
+        {
+          "titre": "Comprendre les Embeddings",
+          "texte": "Comment transformer des concepts ou des mots en représentations vectorielles avec torch.nn.Embedding ?"
+        },
+        {
+          "titre": "Au cœur des Transformers",
+          "texte": "Comment fonctionnent l’attention multi-têtes et les grands modèles de langage sous PyTorch ?"
+        },
+        {
+          "titre": "IA et économie locale",
+          "texte": "Comment les entreprises peuvent-elles adapter et affiner des LLMs légers pour l’automatisation métier ?"
+        }
+      ]
+    },
+    {
+      "titre": "Systèmes ML en Production et AutoML",
+      "points": [
+        {
+          "titre": "Comprendre le déploiement logiciel",
+          "texte": "Comment exporter et déployer vos modèles PyTorch vers TorchScript et le format ONNX pour la production ?"
+        },
+        {
+          "titre": "AutoML et optimisation d’architecture",
+          "texte": "Comment automatiser la recherche d’hyperparamètres et la sélection des meilleures configurations ?"
+        },
+        {
+          "titre": "IA et économie locale",
+          "texte": "Comment déployer une architecture prédictive PyTorch dans un contexte de contraintes matérielles ou de latence réseau ?"
+        }
+      ]
+    },
+    {
+      "titre": "ML Fairness et IA Éthique avec PyTorch",
+      "points": [
+        {
+          "titre": "Équité algorithmique",
+          "texte": "Comment détecter et éliminer les biais discriminatoires de vos jeux de données avant l’apprentissage ?"
+        },
+        {
+          "titre": "Dérive des prédictions",
+          "texte": "Comment structurer une boucle de suivi continu pour détecter la dégradation des performances du modèle ?"
+        },
+        {
+          "titre": "IA et économie locale",
+          "texte": "À quel besoin local spécifique la conception d’une architecture IA éthique et robuste peut-elle répondre ?"
+        }
+      ]
+    }
+  ],
+  "examen": null
+}

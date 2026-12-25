@@ -1,0 +1,91 @@
+{
+  "code": "ES001A",
+  "famille": "education",
+  "titre": "Accompagnement mémoire et recherche appliquée",
+  "titre_en": "AI Thesis & Applied Research",
+  "resume": "De l’idée à la soutenance : un mentor vous aide à cadrer, construire et défendre votre travail.",
+  "pour_qui": "Étudiants en TFC, TFE ou mémoire, et chercheurs.",
+  "heures": 40,
+  "duree": "2 mois",
+  "prix_usd": 120,
+  "fondeka": "https://commerce.fondeka.com/stores/aiendlessbootcamp/products/es001a-accompagnement-academique-recherche-tfe-tfc-thesis",
+  "formulaire": "memoire",
+  "suite": "T003A",
+  "objectifs": [
+    "Formuler une problématique claire, définir les hypothèses et structurer une méthodologie conforme aux exigences universitaires.",
+    "Sélectionner les technologies adaptées et intégrer sereinement des briques d’IA grâce au module de mise à niveau offert.",
+    "Concevoir, développer et valider l’implémentation technique (Database, applications, modèles) avec l’appui d’un mentor dédié.",
+    "Rédiger un manuscrit cohérent et maîtriser l’art de la soutenance à travers des simulations pratiques en cohorte."
+  ],
+  "ateliers": [
+    {
+      "titre": "Cadrage scientifique, problématique et méthodologie de recherche",
+      "points": [
+        {
+          "titre": "De l’idée à la validation du sujet",
+          "texte": "Comment délimiter votre champ d’investigation, formuler une question de recherche pertinente et éviter le hors-sujet ?"
+        },
+        {
+          "titre": "Architecture méthodologique",
+          "texte": "Comment structurer votre revue de littérature, choisir votre approche empirique et bâtir un plan de rédaction solide ?"
+        },
+        {
+          "titre": "Cas pratique en entreprise",
+          "texte": "Comment relier votre problématique académique à une problématique concrète de terrain ou d’entreprise ?"
+        }
+      ]
+    },
+    {
+      "titre": "Choix des outils, architecture logicielle et mise à niveau IA",
+      "points": [
+        {
+          "titre": "Sélection de la stack technologique",
+          "texte": "Comment choisir les bons langages, bases de données et environnements adaptés à la complexité de votre sujet ?"
+        },
+        {
+          "titre": "Le Module IA Offert (20h pratiques)",
+          "texte": "Comment monter rapidement en compétence sur l’IA générative, le Machine Learning ou l’automatisation pour enrichir votre travail ?"
+        },
+        {
+          "titre": "Éthique et rigueur scientifique",
+          "texte": "Comment utiliser les outils d’IA comme levier d’analyse et de productivité tout en préservant l’intégrité académique ?"
+        }
+      ]
+    },
+    {
+      "titre": "Conception, implémentation technique et expérimentation",
+      "points": [
+        {
+          "titre": "Du modèle conceptuel au prototype",
+          "texte": "Comment traduire vos spécifications théoriques en une architecture logicielle ou un dispositif expérimental fonctionnel ?"
+        },
+        {
+          "titre": "Débogage et validation guidés",
+          "texte": "Comment tester vos données, corriger les erreurs d’implémentation et garantir la fiabilité de vos résultats avec votre mentor ?"
+        },
+        {
+          "titre": "Intelligence collective en cohorte",
+          "texte": "Comment tirer parti des retours d’expérience des autres pairs de votre équipe travaillant sur des thématiques connexes ?"
+        }
+      ]
+    },
+    {
+      "titre": "Structuration de la rédaction et simulation mini-défense",
+      "points": [
+        {
+          "titre": "Clarté et rigueur éditoriale",
+          "texte": "Comment structurer vos chapitres, présenter vos résultats et respecter les normes de citation académique ?"
+        },
+        {
+          "titre": "Préparation à la soutenance",
+          "texte": "Comment synthétiser des mois de recherche en un support visuel percutant et gérer votre temps de parole ?"
+        },
+        {
+          "titre": "Simulation devant jury",
+          "texte": "Mise en situation réelle face aux questions critiques de vos mentors et pairs pour aborder le jour J sans stress."
+        }
+      ]
+    }
+  ],
+  "examen": null
+}

@@ -1,0 +1,91 @@
+{
+  "code": "T004B",
+  "famille": "technique",
+  "titre": "Deep Learning avec TensorFlow",
+  "titre_en": "Deep Learning with TensorFlow",
+  "resume": "Des réseaux de neurones aux Transformers, jusqu’au déploiement avec TensorFlow Serving.",
+  "pour_qui": "Personnes qui savent déjà entraîner un modèle avec TensorFlow.",
+  "heures": 15,
+  "duree": "4 semaines",
+  "prix_usd": 120,
+  "fondeka": null,
+  "formulaire": "ml",
+  "suite": "B007A",
+  "objectifs": [
+    "Concevoir et entraîner des réseaux de neurones multicouches en maîtrisant Keras et la rétropropagation de gradient.",
+    "Manipuler les embeddings pour transformer du texte en données vectorielles et comprendre les architectures Transformers sous TF.",
+    "Mettre en production vos modèles avec TensorFlow Serving et automatiser le tuning d’architecture grâce à KerasTuner.",
+    "Auditer l’équité algorithmique pour détecter les biais discriminatoires, surveiller la dérive et garantir une IA éthique."
+  ],
+  "ateliers": [
+    {
+      "titre": "Deep Learning et Réseaux de Neurones avec Keras",
+      "points": [
+        {
+          "titre": "Comprendre le Deep Learning",
+          "texte": "Couches cachées et fonctions d’activation, comment les réseaux de neurones captent-ils la complexité sous Keras ?"
+        },
+        {
+          "titre": "Optimisation et GradientTape",
+          "texte": "Comment entraîner un réseau de neurones multicouches par rétropropagation de gradient avec les boucles personnalisées ?"
+        },
+        {
+          "titre": "IA et économie locale",
+          "texte": "Quels défis majeurs les modèles profonds résolvent-ils au-delà des algorithmes classiques sur le terrain ?"
+        }
+      ]
+    },
+    {
+      "titre": "Embeddings et Transformers avec TensorFlow",
+      "points": [
+        {
+          "titre": "Comprendre les Embeddings",
+          "texte": "Comment transformer des concepts ou des mots en listes de nombres exploitables avec les couches Keras ?"
+        },
+        {
+          "titre": "Au cœur des Transformers",
+          "texte": "Comment fonctionnent les grands modèles de langage et le mécanisme d’attention sous TensorFlow ?"
+        },
+        {
+          "titre": "IA et économie locale",
+          "texte": "Comment les entreprises peuvent-elles intégrer les LLMs pour une automatisation métier personnalisée ?"
+        }
+      ]
+    },
+    {
+      "titre": "Systèmes ML en Production et AutoML",
+      "points": [
+        {
+          "titre": "Comprendre le déploiement logiciel",
+          "texte": "Comment gérer efficacement le cycle de vie et la dette technique d’un système IA avec TensorFlow Serving et TFX ?"
+        },
+        {
+          "titre": "AutoML et KerasTuner",
+          "texte": "Comment automatiser la sélection et l’optimisation des meilleures architectures de réseaux de neurones ?"
+        },
+        {
+          "titre": "IA et économie locale",
+          "texte": "Comment déployer une architecture prédictive sous TensorFlow Lite ou TF Serving dans un contexte de latence réseau ?"
+        }
+      ]
+    },
+    {
+      "titre": "ML Fairness et IA Éthique avec TensorFlow",
+      "points": [
+        {
+          "titre": "Équité algorithmique",
+          "texte": "Comment détecter et éliminer les biais discriminatoires de vos données avec TensorFlow Data Validation ?"
+        },
+        {
+          "titre": "Dérive des prédictions",
+          "texte": "Comment mettre en place un monitoring continu sous TFX pour maintenir votre IA à jour ?"
+        },
+        {
+          "titre": "IA et économie locale",
+          "texte": "À quel besoin local spécifique la conception d’une architecture IA robuste peut-elle répondre ?"
+        }
+      ]
+    }
+  ],
+  "examen": null
+}

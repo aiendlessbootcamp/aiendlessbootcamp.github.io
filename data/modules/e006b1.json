@@ -1,0 +1,91 @@
+{
+  "code": "E006B1",
+  "famille": "education",
+  "titre": "Communication autonome en anglais",
+  "titre_en": "Independent English Communication CEFR B1",
+  "resume": "Défendez un avis, réglez un imprévu et racontez votre parcours.",
+  "pour_qui": "Personnes de niveau A2 qui veulent gagner en autonomie.",
+  "heures": 20,
+  "duree": "4 semaines",
+  "prix_usd": 120,
+  "fondeka": "https://commerce.fondeka.com/stores/aiendlessbootcamp/products/e006b1-independent-english-communication-cefr-b1",
+  "formulaire": "anglais",
+  "suite": "E006B2",
+  "objectifs": [
+    "Comprendre l’essentiel d’un discours clair : Saisir les points clés d’échanges, présentations ou podcasts sur des sujets familiers.",
+    "Raconter, expliquer et justifier : Relier ses idées avec cohérence pour exposer son parcours, ses expériences, ses projets ou ses choix.",
+    "Interagir avec autonomie : Gérer les échanges de travail ou de voyage, réagir à un imprévu et négocier.",
+    "Rédiger des textes cohérents et se certifier : Viser Cambridge B1 Preliminary et préparer le module E006B2."
+  ],
+  "ateliers": [
+    {
+      "titre": "Expériences, Parcours et Perspective Temporelle",
+      "points": [
+        {
+          "titre": "Raconter son parcours et ses réalisations",
+          "texte": "Comment présenter ses étapes clés, ses acquis et son évolution sans confondre un événement révolu et une expérience qui dure encore."
+        },
+        {
+          "titre": "Grammaire et lexique en action",
+          "texte": "Articuler présent parfait et prétérit, employer for, since, already, yet et ever, et enrichir le vocabulaire des études et des missions."
+        },
+        {
+          "titre": "Anglais et réalités locales",
+          "texte": "Comment présenter son expérience, son projet ou sa valeur ajoutée lors d’un entretien ou d’une réunion professionnelle ?"
+        }
+      ]
+    },
+    {
+      "titre": "Opinions, Accords, Désaccords et Justifications",
+      "points": [
+        {
+          "titre": "Exprimer et nuancer son point de vue",
+          "texte": "Comment donner son avis avec clarté, marquer son accord ou son désaccord avec courtoisie et expliquer les raisons de sa position."
+        },
+        {
+          "titre": "Grammaire et lexique en action",
+          "texte": "Mobiliser les connecteurs de cause, de conséquence et d’opposition, les conditionnelles courantes et les expressions de nuance."
+        },
+        {
+          "titre": "Anglais et réalités locales",
+          "texte": "Comment défendre une proposition ou discuter d’une décision d’équipe de façon constructive au travail ou en formation ?"
+        }
+      ]
+    },
+    {
+      "titre": "Résolution de Problèmes et Échanges en Situation",
+      "points": [
+        {
+          "titre": "Réagir à un imprévu et négocier une issue",
+          "texte": "Comment signaler un retard ou une panne, demander des précisions, rapporter des propos et proposer une solution."
+        },
+        {
+          "titre": "Grammaire et lexique en action",
+          "texte": "Maîtriser le discours rapporté, la voix passive, les questions indirectes polies et le vocabulaire des délais."
+        },
+        {
+          "titre": "Anglais et réalités locales",
+          "texte": "Comment gérer un malentendu, un contretemps logistique ou une demande de précision avec un client, un collègue ou un prestataire ?"
+        }
+      ]
+    },
+    {
+      "titre": "Synthèse, Récit Structuré et Évaluation B1",
+      "points": [
+        {
+          "titre": "Structurer un message écrit et une prise de parole",
+          "texte": "Comment organiser un courriel détaillé, un compte rendu simple ou une courte présentation orale avec un fil conducteur clair."
+        },
+        {
+          "titre": "Grammaire et lexique en action",
+          "texte": "Combiner les temps et structures du module, soigner la cohérence des paragraphes et appliquer les réflexes de relecture."
+        },
+        {
+          "titre": "Anglais et réalités locales",
+          "texte": "Comment aborder l’évaluation finale B1 avec méthode, repérer ses axes vers le B2 et préparer Cambridge B1 Preliminary ?"
+        }
+      ]
+    }
+  ],
+  "examen": "Cambridge B1 Preliminary"
+}

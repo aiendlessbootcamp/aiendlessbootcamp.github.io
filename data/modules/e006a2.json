@@ -1,0 +1,91 @@
+{
+  "code": "E006A2",
+  "famille": "education",
+  "titre": "Anglais pratique du quotidien",
+  "titre_en": "Practical Everyday English CEFR A2",
+  "resume": "Comparez, racontez, planifiez et écrivez des courriels courts.",
+  "pour_qui": "Personnes de niveau A1 qui veulent communiquer au quotidien.",
+  "heures": 20,
+  "duree": "4 semaines",
+  "prix_usd": 120,
+  "fondeka": "https://commerce.fondeka.com/stores/aiendlessbootcamp/products/e006a2-practical-everyday-english-cefr-a2",
+  "formulaire": "anglais",
+  "suite": "E006B1",
+  "objectifs": [
+    "Communiquer dans les échanges habituels : Parler du travail, des services, des déplacements et des achats lors d’échanges directs.",
+    "Situer les faits dans le temps : Distinguer habitude et action en cours, raconter le passé, exprimer projets et conseils.",
+    "Lire et rédiger des messages pratiques : Comprendre courriels et annonces simples, écrire des messages brefs et bien reliés.",
+    "Se préparer à la suite et à la certification : Consolider le A2, viser Cambridge A2 Key et le module E006B1."
+  ],
+  "ateliers": [
+    {
+      "titre": "Dynamiques du Présent et Comparaisons Pratiques",
+      "points": [
+        {
+          "titre": "Décrire l’action en cours et comparer",
+          "texte": "Comment expliquer ce qui se passe maintenant, le distinguer de ses habitudes et comparer clairement produits, outils, tarifs ou options."
+        },
+        {
+          "titre": "Grammaire et lexique en action",
+          "texte": "Maîtriser le présent simple face au présent continu, les comparatifs et superlatifs, et le vocabulaire du travail et des services."
+        },
+        {
+          "titre": "Anglais et réalités locales",
+          "texte": "Comment comparer deux offres, deux équipements ou deux solutions techniques devant un client ou un collègue en anglais simple et convaincant ?"
+        }
+      ]
+    },
+    {
+      "titre": "Récits au Passé et Expériences Vécues",
+      "points": [
+        {
+          "titre": "Raconter un événement ou une étape",
+          "texte": "Comment rapporter une journée de travail, un déplacement, une visite ou une expérience passée de façon chronologique et compréhensible."
+        },
+        {
+          "titre": "Grammaire et lexique en action",
+          "texte": "Employer le prétérit des verbes réguliers et irréguliers, ses formes négatives et interrogatives, et les marqueurs temporels du récit."
+        },
+        {
+          "titre": "Anglais et réalités locales",
+          "texte": "Comment faire le point sur une activité réalisée la veille ou sur le terrain lors d’un échange avec un partenaire ou un responsable ?"
+        }
+      ]
+    },
+    {
+      "titre": "Projets Futurs, Intentions et Recommandations",
+      "points": [
+        {
+          "titre": "Projeter l’avenir et conseiller",
+          "texte": "Comment annoncer une décision, un plan d’action ou un rendez-vous à venir, et donner un conseil ou exprimer une obligation légère."
+        },
+        {
+          "titre": "Grammaire et lexique en action",
+          "texte": "Utiliser going to, will et le présent continu à valeur future, les modaux should, have to et must, et les connecteurs and, but, because et so."
+        },
+        {
+          "titre": "Anglais et réalités locales",
+          "texte": "Comment présenter les prochaines étapes d’un projet ou formuler une recommandation pratique à une équipe ou un apprenant ?"
+        }
+      ]
+    },
+    {
+      "titre": "Interactions Pratiques, Courriels et Examen Blanc A2",
+      "points": [
+        {
+          "titre": "Gérer les demandes et messages écrits",
+          "texte": "Comment formuler une demande polie, réagir à un imprévu simple et rédiger un courriel court, structuré et lisible."
+        },
+        {
+          "titre": "Grammaire et lexique en action",
+          "texte": "Combiner questions usuelles, formules de politesse, vocabulaire des échanges professionnels courts et réflexes de relecture."
+        },
+        {
+          "titre": "Anglais et réalités locales",
+          "texte": "Comment passer l’examen blanc CEFR A2 avec méthode, identifier ses points à renforcer et valider sa progression vers le niveau B1 ?"
+        }
+      ]
+    }
+  ],
+  "examen": "Cambridge A2 Key"
+}

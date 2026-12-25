@@ -1,0 +1,91 @@
+{
+  "code": "T005A",
+  "famille": "technique",
+  "titre": "Machine Learning avec PyTorch",
+  "titre_en": "Machine Learning with PyTorch",
+  "resume": "Écrivez vos propres boucles d’entraînement avec les tenseurs et Autograd.",
+  "pour_qui": "Développeurs qui veulent pratiquer le Machine Learning avec PyTorch.",
+  "heures": 15,
+  "duree": "4 semaines",
+  "prix_usd": 120,
+  "fondeka": null,
+  "formulaire": "ml",
+  "suite": "T005B",
+  "objectifs": [
+    "Construire des algorithmes de régression et maîtriser la différenciation automatique avec le module Autograd.",
+    "Élaborer des modèles de classification sur mesure avec la classe torch.nn et analyser leur précision opérationnelle.",
+    "Structurer des pipelines de données efficaces grâce aux classes Dataset et DataLoader de PyTorch.",
+    "Appliquer les méthodes de régularisation et garantir la capacité de généralisation des modèles."
+  ],
+  "ateliers": [
+    {
+      "titre": "Régression Linéaire et Optimisation avec PyTorch",
+      "points": [
+        {
+          "titre": "Tenseurs PyTorch et modules linéaires",
+          "texte": "Comment manipuler la dynamique des tenseurs et construire vos premières couches prédictives avec torch.nn ?"
+        },
+        {
+          "titre": "Différenciation automatique et Autograd",
+          "texte": "Comment écrire des boucles d’entraînement personnalisées et calculer les gradients de manière explicite ?"
+        },
+        {
+          "titre": "IA et économie locale",
+          "texte": "Comment anticiper les rendements agricoles et les indicateurs économiques grâce aux prédictions PyTorch ?"
+        }
+      ]
+    },
+    {
+      "titre": "Régression Logistique et Classification",
+      "points": [
+        {
+          "titre": "Classificateurs PyTorch et fonctions de perte",
+          "texte": "Comment transformer les sorties brutes en probabilités avec BCEWithLogitsLoss et CrossEntropyLoss ?"
+        },
+        {
+          "titre": "Métriques de décision et rentabilité",
+          "texte": "Comment mesurer la précision, le rappel et le rendement opérationnel de vos classificateurs PyTorch ?"
+        },
+        {
+          "titre": "IA et économie locale",
+          "texte": "Comment filtrer les alertes et détecter les risques d’impayés dans des contextes économiques restreints ?"
+        }
+      ]
+    },
+    {
+      "titre": "Gestion des Données avec DataLoader",
+      "points": [
+        {
+          "titre": "Classes Dataset et DataLoader sur mesure",
+          "texte": "Comment créer des pipelines d’injection de données flexibles et performants sous PyTorch ?"
+        },
+        {
+          "titre": "Prétraitement et ingénierie de variables",
+          "texte": "Quelles étapes suivre pour nettoyer, normaliser et transformer vos jeux de données bruts ?"
+        },
+        {
+          "titre": "IA et économie locale",
+          "texte": "Données régionales hétérogènes, comment structurer des sources complexes avant l’entraînement ?"
+        }
+      ]
+    },
+    {
+      "titre": "Datasets, Overfitting et Généralisation",
+      "points": [
+        {
+          "titre": "Organisation des données d’entraînement",
+          "texte": "Pourquoi le découpage hermétique des jeux de données garantit-il la fiabilité de la validation dans PyTorch ?"
+        },
+        {
+          "titre": "Contrôle du surapprentissage",
+          "texte": "Comment appliquer la régularisation Weight Decay et le Dropout pour assurer la généralisation ?"
+        },
+        {
+          "titre": "IA et économie locale",
+          "texte": "Validation sur le terrain, comment vérifier la robustesse d’un modèle PyTorch face aux données réelles ?"
+        }
+      ]
+    }
+  ],
+  "examen": null
+}

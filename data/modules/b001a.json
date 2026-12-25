@@ -1,0 +1,91 @@
+{
+  "code": "B001A",
+  "famille": "entreprise",
+  "titre": "Adopter l’IA en entreprise",
+  "titre_en": "AI Adoption for Enterprises",
+  "resume": "Évaluez votre maturité, repérez les blocages et posez les règles avant d’automatiser.",
+  "pour_qui": "Dirigeants, responsables et équipes qui préparent l’arrivée de l’IA.",
+  "heures": 15,
+  "duree": "4 semaines",
+  "prix_usd": 150,
+  "fondeka": null,
+  "formulaire": "entreprise",
+  "suite": "B007A",
+  "objectifs": [
+    "Évaluer la préparation numérique de l’organisation, comprendre l’effet miroir de l’IA et sécuriser les données confidentielles.",
+    "Repérer les goulets d’étranglement quotidiens, éliminer la productivité isolée et accélérer la livraison de valeur globale.",
+    "Formaliser la charte d’usage d’entreprise, centraliser des données internes et mettre en œuvre des procédures de rollback.",
+    "Découper le travail en séries courtes, formuler des instructions contextuelles précises et déployer la revue critique collective."
+  ],
+  "ateliers": [
+    {
+      "titre": "Évaluer la Maturité de l’Entreprise face à l’IA",
+      "points": [
+        {
+          "titre": "Comprendre l’effet miroir de l’IA",
+          "texte": "Comment l’IA amplifie la performance des équipes ou automatise le chaos d’une entreprise."
+        },
+        {
+          "titre": "Diagnostic initial de maturité",
+          "texte": "Évaluation pratique du niveau numérique, de la qualité des données internes et des flux actuels."
+        },
+        {
+          "titre": "Cartographie des risques et confidentialité",
+          "texte": "Identification des données sensibles pour prévenir toute fuite d’information."
+        }
+      ]
+    },
+    {
+      "titre": "VSM et Optimisation de la Chaîne de Valeur",
+      "points": [
+        {
+          "titre": "Value Stream Map",
+          "texte": "Cartographie du flux de travail pour éviter la création d’îlots isolés de productivité augmentée par l’IA."
+        },
+        {
+          "titre": "Optimisation VSM",
+          "texte": "Identification des principaux « pain-points » quotidiens et structurer une feuille de route personnalisée."
+        },
+        {
+          "titre": "Mesure de l’impact réel",
+          "texte": "Évaluation centrée sur la valeur globale apportée à la chaîne de valeur et la vitesse du flux de travail."
+        }
+      ]
+    },
+    {
+      "titre": "Flux de Données et Gouvernance IA",
+      "points": [
+        {
+          "titre": "Co-construction de la Charte IA",
+          "texte": "Une directive explicite pour définir les usages autorisés ou interdits au sein de la chaîne de valeur."
+        },
+        {
+          "titre": "Écosystème IA",
+          "texte": "Plateforme de données internes fiables et accessibles aux assistants IA pour éliminer la friction dans le flux."
+        },
+        {
+          "titre": "Fiabilité et Rollback",
+          "texte": "Mise en place des procédures de vérification pour sécuriser l’expérience utilisateur sans bloquer la chaîne de valeur."
+        }
+      ]
+    },
+    {
+      "titre": "Utilisation Effective, Guidage et Contrôle IA",
+      "points": [
+        {
+          "titre": "Travail en Batch",
+          "texte": "Découpage des tâches en séquences courtes afin de maximiser la fluidité et diminuer l’instabilité de la chaîne de valeur."
+        },
+        {
+          "titre": "AI Red Teaming",
+          "texte": "Analyse collective des réponses générées pour éviter des erreurs subtiles ou des hallucinations IA."
+        },
+        {
+          "titre": "AI Guidance",
+          "texte": "Formulation du besoin et fourniture de contexte appliqué aux étapes clés de la chaîne de valeur."
+        }
+      ]
+    }
+  ],
+  "examen": null
+}

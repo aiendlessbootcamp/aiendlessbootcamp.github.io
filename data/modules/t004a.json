@@ -1,0 +1,91 @@
+{
+  "code": "T004A",
+  "famille": "technique",
+  "titre": "Machine Learning avec TensorFlow",
+  "titre_en": "Machine Learning with TensorFlow",
+  "resume": "Construisez, entraînez et évaluez vos modèles avec TensorFlow et Keras.",
+  "pour_qui": "Développeurs qui veulent pratiquer le Machine Learning avec TensorFlow.",
+  "heures": 15,
+  "duree": "4 semaines",
+  "prix_usd": 120,
+  "fondeka": null,
+  "formulaire": "ml",
+  "suite": "T004B",
+  "objectifs": [
+    "Construire des modèles prédictifs et maîtriser l’optimisation en utilisant les opérations natives de TensorFlow et Keras.",
+    "Déployer des algorithmes de classification, manipuler les fonctions d’activation et évaluer la performance sur des métriques.",
+    "Nettoyer, transformer et structurer les jeux de données complexes avec l’API tf.data et les couches de prétraitement Keras.",
+    "Éviter le surapprentissage et assurer la généralisation des modèles en appliquant les techniques de régularisation."
+  ],
+  "ateliers": [
+    {
+      "titre": "Régression Linéaire et Optimisation avec TensorFlow",
+      "points": [
+        {
+          "titre": "Modélisation et tenseurs Keras",
+          "texte": "Comment structurer vos données et calculer les pertes avec les opérations natives de TensorFlow ?"
+        },
+        {
+          "titre": "Optimisation et GradientTape",
+          "texte": "Comment exploiter la différenciation automatique et les optimisateurs natifs pour corriger votre modèle ?"
+        },
+        {
+          "titre": "IA et économie locale",
+          "texte": "Comment anticiper les rendements agricoles et les indicateurs économiques grâce aux prédictions TensorFlow ?"
+        }
+      ]
+    },
+    {
+      "titre": "Régression Logistique et Classification avec Keras",
+      "points": [
+        {
+          "titre": "Classification binaire et multi-classes",
+          "texte": "Du score brut aux probabilités Sigmoid et Softmax, comment calibrer la prise de décision avec Keras ?"
+        },
+        {
+          "titre": "Évaluation des performances",
+          "texte": "Matrice de confusion, précision et rappel, comment évaluer l’efficacité réelle de votre classificateur ?"
+        },
+        {
+          "titre": "IA et économie locale",
+          "texte": "Comment détecter automatiquement les anomalies financières et anticiper les pannes d’équipements sur le terrain ?"
+        }
+      ]
+    },
+    {
+      "titre": "Gestion des Données avec tf.data",
+      "points": [
+        {
+          "titre": "Pipelines de données haute performance",
+          "texte": "Quelles techniques utiliser pour charger et traiter de grands volumes avec tf.data et le format TFRecord ?"
+        },
+        {
+          "titre": "Normalisation et prétraitement",
+          "texte": "Comment transformer vos variables et créer des croisements de caractéristiques avec les Keras Preprocessing Layers ?"
+        },
+        {
+          "titre": "IA et économie locale",
+          "texte": "Bases de données locales incomplètes, quelles stratégies appliquer pour assainir vos flux d’apprentissage ?"
+        }
+      ]
+    },
+    {
+      "titre": "Datasets, Overfitting et Généralisation",
+      "points": [
+        {
+          "titre": "Organisation des données d’entraînement",
+          "texte": "Pourquoi le découpage hermétique des jeux de données garantit-il la fiabilité de la validation dans Keras ?"
+        },
+        {
+          "titre": "Maîtrise du surapprentissage",
+          "texte": "Comment combiner la régularisation L1 et L2, le Dropout et EarlyStopping pour empêcher le surapprentissage ?"
+        },
+        {
+          "titre": "IA et économie locale",
+          "texte": "De la théorie au déploiement, comment s’assurer qu’un modèle TensorFlow résiste aux contraintes du terrain ?"
+        }
+      ]
+    }
+  ],
+  "examen": null
+}

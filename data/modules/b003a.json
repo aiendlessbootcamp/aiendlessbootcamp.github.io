@@ -1,0 +1,91 @@
+{
+  "code": "B003A",
+  "famille": "entreprise",
+  "titre": "L’IA pour les ressources humaines",
+  "titre_en": "AI for HR Fundamentals",
+  "resume": "Offres d’emploi, tri des candidatures et intégration : gagnez du temps sans perdre l’humain.",
+  "pour_qui": "Équipes RH et responsables du recrutement.",
+  "heures": 15,
+  "duree": "4 semaines",
+  "prix_usd": 150,
+  "fondeka": null,
+  "formulaire": "rh",
+  "suite": "B003B",
+  "objectifs": [
+    "Maîtriser l’ingénierie de prompt appliquée aux ressources humaines pour générer des artefacts utiles.",
+    "Analyser et pré-filtrer efficacement de volumineux lots de candidatures sans perdre en qualité de recrutement.",
+    "Numériser et automatiser les étapes clés de l’intégration pour offrir une expérience fluide aux nouveaux collaborateurs.",
+    "Veiller au respect des réglementations sur la vie privée et prévenir les biais algorithmiques dans la sélection des profils."
+  ],
+  "ateliers": [
+    {
+      "titre": "Ingénierie de Prompt et Rédaction d’Annonces",
+      "points": [
+        {
+          "titre": "Structurer des requêtes efficaces pour le recrutement",
+          "texte": "Comment dialoguer avec les modèles d’intelligence artificielle pour obtenir des descriptions d’emplois ultra ciblées ?"
+        },
+        {
+          "titre": "Harmonisation des profils et compétences",
+          "texte": "Rédiger des fiches de poste attractives et adaptées aux évolutions des métiers du marché local."
+        },
+        {
+          "titre": "Cas pratiques d’entreprise",
+          "texte": "Comment produire en quelques minutes une campagne de recrutement complète pour des postes opérationnels complexes ?"
+        }
+      ]
+    },
+    {
+      "titre": "Tri des Candidatures, Analyse Comparative de CV",
+      "points": [
+        {
+          "titre": "Extraction intelligente des informations clés",
+          "texte": "Comment traiter des centaines de candidatures reçues et identifier instantanément les compétences clés ?"
+        },
+        {
+          "titre": "Alignement profil et poste",
+          "texte": "Établir des matrices de correspondance claires entre les exigences du poste et les parcours des candidats."
+        },
+        {
+          "titre": "Cas pratiques d’entreprise",
+          "texte": "Comment réduire le temps de dépouillement des dossiers de candidature lors de recrutements massifs ?"
+        }
+      ]
+    },
+    {
+      "titre": "Automatisation des Workflows RH",
+      "points": [
+        {
+          "titre": "Construction de livrets d’accueil dynamiques",
+          "texte": "Générer des guides personnalisés et des plannings d’intégration adaptés à chaque département."
+        },
+        {
+          "titre": "Fluidification des processus administratifs",
+          "texte": "Remplacer les tâches manuelles répétitives par des parcours de gestion automatisés et interactifs."
+        },
+        {
+          "titre": "Cas pratiques d’entreprise",
+          "texte": "Comment garantir le suivi et l’accompagnement des premières semaines d’un nouvel employé ?"
+        }
+      ]
+    },
+    {
+      "titre": "Éthique, Protection des Données et Conformité",
+      "points": [
+        {
+          "titre": "Gouvernance de la donnée personnelle RH",
+          "texte": "Comment exploiter les outils génératifs tout en garantissant la stricte confidentialité des dossiers des employés ?"
+        },
+        {
+          "titre": "Détection et neutralisation des biais",
+          "texte": "Identifier et corriger les stéréotypes dans les algorithmes de tri pour assurer un processus équitable."
+        },
+        {
+          "titre": "Cas pratiques d’entreprise",
+          "texte": "Comment déployer une charte d’utilisation responsable des outils génératifs au sein d’une direction des ressources humaines ?"
+        }
+      ]
+    }
+  ],
+  "examen": null
+}

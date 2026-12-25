@@ -1,0 +1,91 @@
+{
+  "code": "T003A",
+  "famille": "technique",
+  "titre": "Les fondamentaux de la Data Science",
+  "titre_en": "Data Science Fundamentals",
+  "resume": "Nettoyez, explorez et racontez vos données avec Python, Pandas et Matplotlib.",
+  "pour_qui": "Étudiants, analystes et professionnels qui travaillent avec des données.",
+  "heures": 15,
+  "duree": "4 semaines",
+  "prix_usd": 120,
+  "fondeka": "https://commerce.fondeka.com/stores/aiendlessbootcamp/products/t003a-data-science-fundamentals",
+  "formulaire": "data",
+  "suite": "T001A",
+  "objectifs": [
+    "Manipuler et explorer des jeux de données avec Python pour transformer l’intuition en certitudes.",
+    "Nettoyer et assainir des données brutes sous Pandas en gérant efficacement les valeurs manquantes, le bruit et les erreurs.",
+    "Concevoir des visualisations et tableaux de bord percutants avec Matplotlib pour repérer instantanément des insights.",
+    "Dégager des tendances prédictives et maîtriser le Data Storytelling pour transmettre vos conclusions de manière claire."
+  ],
+  "ateliers": [
+    {
+      "titre": "Introduction à la Science des Données",
+      "points": [
+        {
+          "titre": "Comprendre la Science des données",
+          "texte": "De l’intuition au jeu de données : Comment la Data Science permet-elle de révéler la structure cachée des chiffres ?"
+        },
+        {
+          "titre": "Python et Data Science",
+          "texte": "Programmer pour obtenir des réponses : écrire ses premières requêtes d’interrogation en Python sans se bloquer."
+        },
+        {
+          "titre": "IA et économie locale",
+          "texte": "Comment résoudre des énigmes de données basées sur des cas d’utilisation réels du terrain ?"
+        }
+      ]
+    },
+    {
+      "titre": "Nettoyage et Assainissement des Données",
+      "points": [
+        {
+          "titre": "Données manquantes ou bruitées",
+          "texte": "Quelles stratégies employer sous Pandas pour assainir sans déformer la réalité ?"
+        },
+        {
+          "titre": "Restructuration de tables",
+          "texte": "Transformer des formats bruts complexes en structures de données fluides et alignées."
+        },
+        {
+          "titre": "IA et économie locale",
+          "texte": "Comment traiter efficacement des fichiers du quotidien comportant des erreurs de saisie ?"
+        }
+      ]
+    },
+    {
+      "titre": "Visualisation Graphique et Data Exploration",
+      "points": [
+        {
+          "titre": "Choisir le bon graphique",
+          "texte": "Comment transformer des séries de nombres en visuels parlants avec Matplotlib ?"
+        },
+        {
+          "titre": "Détection de motifs & tendances",
+          "texte": "Utiliser la visualisation pour repérer instantanément des anomalies et des opportunités dans les données."
+        },
+        {
+          "titre": "IA et économie locale",
+          "texte": "Comment pouvons-nous exploiter la visualisation des données pour faciliter la prise de décision rapide en temps de crise (COVID-19) ?"
+        }
+      ]
+    },
+    {
+      "titre": "Modélisation et Storytelling des données",
+      "points": [
+        {
+          "titre": "Modélisation de données",
+          "texte": "Comment dégager des tendances prédictives simples sans alourdir le calcul ?"
+        },
+        {
+          "titre": "Data Storytelling",
+          "texte": "Construire un récit captivant et convaincant pour expliquer vos conclusions aux décideurs."
+        },
+        {
+          "titre": "IA et économie locale",
+          "texte": "Comment la science des données est-elle utilisée au quotidien pour résoudre les problèmes réels au niveau local ou national ?"
+        }
+      ]
+    }
+  ],
+  "examen": null
+}

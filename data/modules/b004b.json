@@ -1,0 +1,91 @@
+{
+  "code": "B004B",
+  "famille": "entreprise",
+  "titre": "L’IA avancée pour la finance",
+  "titre_en": "Advanced AI for Finance",
+  "resume": "Audit continu, prévision de trésorerie et agents reliés à vos données comptables.",
+  "pour_qui": "Équipes financières déjà à l’aise avec les outils d’IA.",
+  "heures": 15,
+  "duree": "4 semaines",
+  "prix_usd": 150,
+  "fondeka": null,
+  "formulaire": "finance",
+  "suite": "B001A",
+  "objectifs": [
+    "Analyser en continu les flux transactionnels pour repérer les incohérences et prévenir les risques de fraude.",
+    "Concevoir des modèles de prévision de trésorerie basés sur l’analyse de séries temporelles.",
+    "Interconnecter en toute sécurité des agents intelligents avec le système d’information comptable interne.",
+    "Garantir l’explicabilité des décisions algorithmiques et la conformité aux exigences réglementaires."
+  ],
+  "ateliers": [
+    {
+      "titre": "Audit Continu et Détection d’Anomalies",
+      "points": [
+        {
+          "titre": "Analyse comportementale des flux financiers",
+          "texte": "Comment surveiller en temps réel les opérations transactionnelles et repérer les schémas atypiques ?"
+        },
+        {
+          "titre": "Prévention active de la fraude et des doublons",
+          "texte": "Configurer des alertes automatisées sur les écritures non conformes ou répétitives."
+        },
+        {
+          "titre": "Cas pratiques d’entreprise",
+          "texte": "Comment déployer un système d’audit continu sur le grand livre comptable de l’entreprise ?"
+        }
+      ]
+    },
+    {
+      "titre": "Gestion de Trésorerie et Modélisation Prédictive",
+      "points": [
+        {
+          "titre": "Prévision algorithmique du besoin en fonds de roulement",
+          "texte": "Anticiper les flux futurs de trésorerie grâce aux modèles de séries temporelles."
+        },
+        {
+          "titre": "Simulation de scénarios d’impact et de liquidité",
+          "texte": "Évaluer la résistance financière face à des variations de marché ou de retard de paiement."
+        },
+        {
+          "titre": "Cas pratiques d’entreprise",
+          "texte": "Comment construire un modèle prédictif de trésorerie à trois mois réactualisé automatiquement ?"
+        }
+      ]
+    },
+    {
+      "titre": "Agents Conversationnels et Architecture RAG",
+      "points": [
+        {
+          "titre": "Interconnexion sécurisée aux bases comptables",
+          "texte": "Déployer des architectures RAG pour interroger les données financières sans risque de fuite."
+        },
+        {
+          "titre": "Contrôle des accès et confidentialité des données sensibles",
+          "texte": "Garantir l’étanchéité des informations stratégiques lors des requêtes d’analyse."
+        },
+        {
+          "titre": "Cas pratiques d’entreprise",
+          "texte": "Comment créer un agent financier d’entreprise capable de répondre aux questions internes en toute sécurité ?"
+        }
+      ]
+    },
+    {
+      "titre": "Gouvernance, Explicabilité, Cadre Réglementaire",
+      "points": [
+        {
+          "titre": "Transparence et traçabilité des décisions algorithmiques",
+          "texte": "Rendre explicables les recommandations de l’IA devant les auditeurs et régulateurs."
+        },
+        {
+          "titre": "Cadrage éthique et prévention des risques décisionnels",
+          "texte": "Mettre en place une gouvernance stricte pour responsabiliser les arbitrages stratégiques."
+        },
+        {
+          "titre": "Cas pratiques d’entreprise",
+          "texte": "Comment rédiger la charte de gouvernance de l’IA pour la direction financière et préparer les audits internes ?"
+        }
+      ]
+    }
+  ],
+  "examen": null
+}
