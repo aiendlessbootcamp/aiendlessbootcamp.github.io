@@ -108,7 +108,7 @@ def page(titre, desc, corps, base, chemin, classe="", barre="", image=None):
 {barre}
 <footer><div class="wrap">
   <p>© 2026 AI Endless Bootcamp. Tous droits réservés.<br>Lubumbashi, RD Congo</p>
-  <p class="liens"><a href="{S['whatsapp_chaine']}">Chaîne WhatsApp</a> <a href="{S['youtube']}">YouTube</a> <a href="{S['linkedin']}">LinkedIn</a> <a href="{S['boutique']}">Boutique</a></p>
+  <p class="liens"><a href="{S['whatsapp_chaine']}">Chaîne WhatsApp</a> <a href="{S['youtube']}">YouTube</a> <a href="{S['linkedin']}">LinkedIn</a> <a href="{S['boutique']}">Boutique</a> <a href="{base}confidentialite.html">Vos données</a></p>
 </div></footer>
 <script src="{base}assets/site.js?v={V}"></script>
 </body>
