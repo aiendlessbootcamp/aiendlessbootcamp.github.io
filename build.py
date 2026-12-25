@@ -3,7 +3,7 @@
 
 Un module = un fichier data/modules/<code>.json. Les pages HTML sont générées : ne pas les modifier à la main.
 """
-import hashlib, json, math, random
+import hashlib, json, math, random, re
 from html import escape as e
 from pathlib import Path
 from urllib.parse import quote
@@ -133,22 +133,35 @@ def boutons(m):
 COHORTE = '<span data-cohorte>le premier lundi de chaque mois</span>'
 
 
-def ligne(m):
-    return (f'<li data-famille="{m["famille"]}"><a href="modules/{m["code"].lower()}.html">'
-            f'<span class="code">{m["code"]}</span>'
-            f'<span class="nom"><strong>{e(m["titre"])}</strong><span>{e(m["resume"])}</span></span>'
-            f'<span class="faits">{m["heures"]} h<b>{m["prix_usd"]} $</b></span></a></li>')
+def titre_visuel(t):
+    """Titre anglais sur deux tons, comme sur les visuels Fondeka."""
+    if g := re.fullmatch(r"(.+) (CEFR \w\d)", t):
+        return f"<em>{g[2]}</em>{e(g[1])}"
+    if g := re.fullmatch(r"(Advanced) (.+)", t):
+        return f"{e(g[2])}<em>{g[1]}</em>"
+    if g := re.fullmatch(r"(.+?) (Fundamentals|with \w+|for Enterprises)", t):
+        return f"{e(g[1])}<em>{g[2]}</em>"
+    return e(t)
+
+
+def produit(m):
+    f = S["familles"][m["famille"]]["nom"]
+    h = "mentorat" if m["code"] == "ES001A" else "pratique"
+    return (f'<li class="produit" data-famille="{m["famille"]}">'
+            f'<div class="visuel" aria-hidden="true"><span class="fam">{f}</span><span class="pastille"><img src="assets/monogramme-blanc.png" alt=""></span>'
+            f'<div class="vt{' haut' if ' CEFR ' in m['titre_en'] else ''}"><p class="t" lang="en">{titre_visuel(m["titre_en"])}</p><p class="v">{len(m["ateliers"])} ateliers<br>{m["heures"]} h de {h}</p></div><span class="c">{m["code"]}</span></div>'
+            f'<div class="infos"><h3><a href="modules/{m["code"].lower()}.html">{e(m["titre"])}</a></h3><p>{e(m["resume"])}</p>'
+            f'<div class="bas"><b>{m["prix_usd"]} $</b><span class="voir" aria-hidden="true">Découvrir</span></div></div></li>')
 
 
 def accueil():
     fam = S["familles"]
     dr = [(x, i, f'<a class="drapeau" href="#modules" data-filtre="{k}">{fam[k]["nom"]}</a>')
           for (x, i), k in zip([(9, 0), (44, 1), (74, 1)], fam)]
-    groupes = "".join(
-        f'<section class="groupe" data-groupe="{k}"><div class="gt"><h3>{v["nom"]}</h3><p>{v["phrase"]}</p></div>'
-        f'<ul class="liste">{"".join(ligne(m) for m in MODS if m["famille"] == k)}</ul></section>' for k, v in fam.items())
-    filtres = '<button type="button" data-filtre="tous" aria-pressed="true">Tous</button>' + "".join(
-        f'<button type="button" data-filtre="{k}" aria-pressed="false">{v["nom"]}</button>' for k, v in fam.items())
+    produits = "".join(produit(m) for m in sorted(MODS, key=lambda m: list(fam).index(m["famille"])))
+    tout = "Technique, entreprise et éducation : choisissez votre point de départ."
+    filtres = f'<button type="button" data-filtre="tous" data-phrase="{tout}" aria-pressed="true">Tous</button>' + "".join(
+        f'<button type="button" data-filtre="{k}" data-phrase="{e(v["phrase"])}" aria-pressed="false">{v["nom"]}</button>' for k, v in fam.items())
     buts = "".join(
         f'<li><a href="modules/{c.lower()}.html"><strong>{e(t)}</strong><span>{e(M[c]["titre"])}</span></a></li>' for t, c in S["objectifs"])
     onglets = "".join(
@@ -174,7 +187,8 @@ def accueil():
 
 <section id="modules"><div class="wrap">
   <div class="tete"><h2>Nos {len(MODS)} modules</h2><div class="filtres" role="group" aria-label="Filtrer les modules">{filtres}</div></div>
-  {groupes}
+  <p class="note" id="note-modules" aria-live="polite">{tout}</p>
+  <ul class="produits">{produits}</ul>
 </div></section>
 
 <section id="deroulement" class="nuit"><div class="wrap">
@@ -211,7 +225,7 @@ def fiche(m):
     n = len(m["ateliers"])
     col = (56, 62, 74)
     xs = [12 + i * (76 / n) for i in range(n + 1)]
-    dr = [(x, 0, f'<a class="drapeau num" href="#atelier-{i+1}" aria-label="Atelier {i+1}">{i+1}</a>') for i, x in enumerate(xs[:-1])]
+    dr = [(x, 0, f'<a class="drapeau num" style="--i:{i}" href="#atelier-{i+1}" aria-label="Atelier {i+1}">{i+1}</a>') for i, x in enumerate(xs[:-1])]
     dr.append((xs[-1], 0, '<a class="drapeau fin-parcours" href="#certificat">Certificat</a>'))
     at = "".join(
         f'<details id="atelier-{i}"{" open" if i == 1 else ""}><summary><span class="n">{i}</span>{e(a["titre"])}</summary><dl>'
@@ -239,7 +253,7 @@ def fiche(m):
     <section id="certificat"><h2>Projet et certificat</h2><p>Vous terminez par une évaluation et un projet. Une fois validés, ils vous donnent droit au certificat «&nbsp;{e(m['titre_en'])}&nbsp;».{ex}</p></section>
   </div>
   <aside><dl>
-    <div class="prix"><dt>Prix</dt><dd>{m['prix_usd']} $<span>par personne</span></dd></div>
+    <div class="prix"><dt>Prix</dt><dd><b data-compte>{m['prix_usd']} $</b><span>par personne</span></dd></div>
     <div><dt>Volume</dt><dd>{h}, sur {m['duree']}</dd></div>
     <div><dt>Prochain départ</dt><dd>{COHORTE}</dd></div>
     <div><dt>Format</dt><dd>En ligne, 15 personnes au maximum</dd></div>

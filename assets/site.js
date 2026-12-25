@@ -8,15 +8,28 @@
   const txt = d < auj ? `${t}, entrée encore possible jusqu’au 15` : t;
   document.querySelectorAll('[data-cohorte]').forEach(n => { n.textContent = txt; });
 
+  const calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const monter = (n, i) => {
+    n.classList.remove('pret', 'monte'); void n.offsetWidth;
+    n.style.setProperty('--i', i); n.classList.add('monte');
+    n.querySelectorAll('[data-compte]').forEach(compter);
+  };
+
   // Filtres du catalogue
   const filtrer = f => {
-    document.querySelectorAll('button[data-filtre]').forEach(b => b.setAttribute('aria-pressed', b.dataset.filtre === f));
-    document.querySelectorAll('[data-groupe]').forEach(g => { g.hidden = f !== 'tous' && g.dataset.groupe !== f; });
+    document.querySelectorAll('button[data-filtre]').forEach(b => {
+      b.setAttribute('aria-pressed', b.dataset.filtre === f);
+      if (b.dataset.filtre === f) document.getElementById('note-modules').textContent = b.dataset.phrase;
+    });
+    let i = 0;
+    document.querySelectorAll('.produit').forEach(p => {
+      p.hidden = f !== 'tous' && p.dataset.famille !== f;
+      if (!p.hidden && !calme) monter(p, Math.min(i++, 8));
+    });
   };
   document.querySelectorAll('[data-filtre]').forEach(b => b.addEventListener('click', () => filtrer(b.dataset.filtre)));
 
   // Tarifs : un public à la fois
-  const calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
   let vu = calme;
   const compter = n => {
     const fin = n.dataset.fin ??= n.textContent, total = parseInt(fin.replace(/\D/g, ''), 10);
@@ -52,6 +65,22 @@
       o.disconnect(); vu = true; zone.classList.remove('attente');
       animer(zone.querySelector('[data-offre]:not([hidden])'));
     }, { rootMargin: '0px 0px -20% 0px' }).observe(zone.querySelector('.cartes'));
+  }
+
+  // Le reste de la page monte à mesure qu'on le découvre
+  if (!calme) {
+    const vue = new IntersectionObserver(es => {
+      let i = 0;
+      es.forEach(({ isIntersecting, target: n }) => {
+        if (!isIntersecting) return;
+        vue.unobserve(n);
+        if (n.classList.contains('pret')) monter(n, i++);
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('section h2, .buts li, .produit, .nuit .chapo, .mois > li, #questions details, .fin .deux > div, .coches li, .corps details, #certificat p, aside, .suite a').forEach(n => {
+      n.classList.add('pret'); vue.observe(n);
+    });
+    document.addEventListener('animationend', e => { if (e.target.classList.contains('monte') && !e.pseudoElement) e.target.classList.remove('monte'); });
   }
 
   // Un drapeau ouvre son atelier
