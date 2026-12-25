@@ -23,13 +23,44 @@ MODS = [M[c] for c in S["ordre"]]
 V = hashlib.sha1(b"".join((R / "assets" / n).read_bytes() for n in ("style.css", "site.js"))).hexdigest()[:8]  # évite un style périmé en cache
 
 
-def page(titre, desc, corps, base, chemin, classe=""):
+# Icônes au trait, 24 × 24
+ICONES = {
+    "accueil": '<path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',
+    "modules": '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
+    "parcours": '<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/>',
+    "tarifs": '<path d="M12.5 4H19a1 1 0 0 1 1 1v6.5l-8.3 8.200a1.5 1.5 0 0 1-2.1 0l-5.3-5.300a1.5 1.5 0 0 1 0-2.100z"/><circle cx="15.8" cy="8.2" r="1.3"/>',
+    "contact": '<path d="M20 11.5a7.5 7.5 0 0 1-11 6.600L4 19.5l1.4-4.5A7.5 7.5 0 1 1 20 11.5z"/>',
+    "memoire": '<path d="m3 9.5 9-4.5 9 4.5-9 4.5z"/><path d="M7 11.800V16c2.8 2.3 7.2 2.3 10 0v-4.200M21 9.5V15"/>',
+    "modele": '<circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="12" r="2.5"/><path d="m7.8 7 7.9 3.800M7.8 17l7.9-3.800M6 8v8"/>',
+    "donnees": '<path d="M5 20v-7M12 20V5M19 20v-10"/>',
+    "code": '<path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/>',
+    "langue": '<path d="M4 5h10a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H8l-4 3z"/><path d="M18 9h1a1 1 0 0 1 1 1v10l-3.5-3H12a1 1 0 0 1-1-1"/>',
+    "equipe": '<path d="M5 20V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15M14 10h4a1 1 0 0 1 1 1v9M3 20h18M8 8h3M8 12h3M8 16h3"/>',
+    "mail": '<rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4.5 7.5 7.5 6 7.5-6"/>',
+    "boutique": '<path d="M5.5 8h13l1 12h-15zM9 10.5V7a3 3 0 0 1 6 0v3.5"/>',
+    "certificat": '<circle cx="12" cy="9" r="5"/><path d="m9 13.5-1.5 7L12 18l4.5 2.5-1.5-7"/>',
+}
+
+
+def ic(n):
+    return f'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">{ICONES[n]}</svg>'
+
+
+def cellule(href, icone, titre, sous, teinte="bleu"):
+    """Ligne d'action, comme dans une application : icône, texte, chevron."""
+    return f'<a class="cellule" href="{href}"><span class="app {teinte}-app">{ic(icone)}</span><span class="txt"><strong>{titre}</strong><span>{sous}</span></span></a>'
+
+
+def page(titre, desc, corps, base, chemin, classe="", barre=""):
+    ici = "" if classe == "accueil" else f"{base}index.html"
+    onglets = "".join(f'<a href="{ici}#{a}"{" aria-current=true" if classe == "fiche" and a == "modules" else ""}>{ic(i)}<span>{t}</span></a>' for a, i, t in (
+        ("contenu", "accueil", "Accueil"), ("modules", "modules", "Modules"), ("parcours", "parcours", "Parcours"), ("tarifs", "tarifs", "Tarifs"), ("contact", "contact", "Contact")))
     url = f"{S['url']}/{chemin}"
     return f"""<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{e(titre)}</title>
 <meta name="description" content="{e(desc)}">
 <meta name="theme-color" content="{'#0D111D' if classe == 'accueil' else '#01228A'}">
@@ -52,16 +83,12 @@ def page(titre, desc, corps, base, chemin, classe=""):
 <a class="skip" href="#contenu">Aller au contenu</a>
 <header class="top"><div class="wrap">
   <a class="brand" href="{base}index.html"><img src="{base}assets/logo-rond.png" alt="AI Endless Bootcamp, accueil" width="60" height="60"></a>
-  <nav aria-label="Navigation principale">
-    <a href="{base}index.html#modules">Modules</a>
-    <a href="{base}index.html#deroulement">Déroulement</a>
-    <a href="{base}index.html#tarifs">Tarifs</a>
-    <a href="{base}index.html#contact">Contact</a>
-  </nav>
+  <nav aria-label="Navigation principale">{onglets}</nav>
 </div></header>
 <main id="contenu">
 {corps}
 </main>
+{barre}
 <footer><div class="wrap">
   <p>© 2026 AI Endless Bootcamp. Tous droits réservés.<br>Lubumbashi, RD Congo</p>
   <p class="liens"><a href="{S['whatsapp_chaine']}">Chaîne WhatsApp</a> <a href="{S['youtube']}">YouTube</a> <a href="{S['linkedin']}">LinkedIn</a> <a href="{S['boutique']}">Boutique</a></p>
@@ -156,8 +183,9 @@ def accueil():
     tout = "Technique, entreprise et éducation : choisissez votre point de départ."
     filtres = f'<button type="button" data-filtre="tous" data-phrase="{tout}" aria-pressed="true">Tous</button>' + "".join(
         f'<button type="button" data-filtre="{k}" data-phrase="{e(v["phrase"])}" aria-pressed="false">{v["nom"]}</button>' for k, v in fam.items())
+    dessin = {"ES001A": "memoire", "T001A": "modele", "T003A": "donnees", "B007A": "code", "E006A1": "langue", "B001A": "equipe"}
     buts = "".join(
-        f'<li><a href="modules/{c.lower()}.html"><strong>{e(t)}</strong><span>{e(M[c]["titre"])}</span></a></li>' for t, c in S["objectifs"])
+        f'<li>{cellule(f"modules/{c.lower()}.html", dessin.get(c, "modules"), e(t), e(M[c]["titre"]), COULEURS[M[c]["famille"]])}</li>' for t, c in S["objectifs"])
     onglets = "".join(
         f'<button type="button" data-tarif="{t["cle"]}" aria-pressed="{"true" if i == 0 else "false"}">{t["onglet"]}</button>' for i, t in enumerate(S["tarifs"]))
     tarifs = "".join(
@@ -185,13 +213,15 @@ def accueil():
   <ul class="produits">{produits}</ul>
 </div></section>
 
-<section id="deroulement" class="nuit"><div class="wrap">
+<section id="parcours" class="nuit"><div class="wrap">
   <h2>Un mois, un module, un projet</h2>
   <p class="chapo">Une nouvelle cohorte démarre le premier lundi de chaque mois. Prochain départ&nbsp;: {COHORTE}.</p>
+  <div class="agenda">
+  <div class="jour"><span data-mois>Chaque mois</span><b data-jour>1<sup>er</sup></b><span data-semaine>lundi</span></div>
   <ol class="mois">
     <li class="long"><strong>Semaines 1 à 3</strong><h3>Ateliers pratiques</h3><p>70&nbsp;% de pratique et 30&nbsp;% de théorie, en direct avec un mentor. Chaque séance reste disponible en replay.</p></li>
     <li><strong>Semaine 4</strong><h3>Projet et certificat</h3><p>Vous réalisez un projet concret. Une fois validé, il vous donne droit à votre certificat.</p></li>
-  </ol>
+  </ol></div>
   <p class="petit">L’accompagnement mémoire (ES001A) dure deux mois, avec 40 heures de mentorat.</p>
 </div></section>
 
@@ -201,14 +231,13 @@ def accueil():
 </div></section>
 
 <section id="questions"><div class="wrap deux">
-  <h2>Vos questions</h2><div>{faq}</div>
+  <h2>Vos questions</h2><div class="liste">{faq}</div>
 </div></section>
 
 <section id="contact" class="fin"><div class="wrap deux">
   <h2>Avancez avec nous</h2>
-  <div><p>Suivez la chaîne WhatsApp pour être prévenu des prochaines cohortes, ou écrivez-nous pour une entreprise, une école ou un groupe.</p>
-  <div class="actions"><a class="btn marine" href="{S['whatsapp_chaine']}">Suivre la chaîne WhatsApp</a></div>
-  <p><a href="mailto:{S['email']}">{S['email']}</a></p></div>
+  <div><p>Suivez la chaîne pour être prévenu des prochaines cohortes, ou écrivez-nous pour une entreprise, une école ou un groupe.</p>
+  <div class="contacts">{cellule(S['whatsapp_chaine'], "contact", "Suivre la chaîne WhatsApp", "Les cohortes et les nouveautés")}{cellule("mailto:" + S['email'], "mail", "Écrire à l’équipe", S['email'].replace("@", "<wbr>@"), "orange")}{cellule(S['boutique'], "boutique", "Ouvrir la boutique", "Réserver et payer en ligne", "blanc")}</div></div>
 </div></section>
 """
     return page("AI Endless Bootcamp : apprendre l’IA par la pratique",
@@ -229,34 +258,36 @@ def fiche(m):
     suite = ""
     if m.get("suite"):
         s = M[m["suite"]]
-        suite = f'<section class="suite"><div class="wrap"><p>Et après&nbsp;?</p><a href="{s["code"].lower()}.html"><strong>{e(s["titre"])}</strong><span>{e(s["resume"])}</span></a></div></section>'
+        suite = f'<section class="suite"><div class="wrap"><h2>Et après&nbsp;?</h2>{cellule(s["code"].lower() + ".html", "modules", e(s["titre"]), e(s["resume"]), COULEURS[s["famille"]])}</div></section>'
     h = f'{m["heures"]} heures de {"mentorat" if m["code"] == "ES001A" else "pratique"}'
     corps = f"""
 <div class="hero"><div class="wrap">
-  <p class="fil"><a href="../index.html#modules">{S['familles'][m['famille']]['nom']}</a> <span>{m['code']}</span></p>
+  <p class="fil"><a href="../index.html#modules">Modules</a> <span>{S['familles'][m['famille']]['nom']}, {m['code']}</span></p>
   <h1>{e(m['titre'])}</h1>
   <p class="chapo">{e(m['resume'])}</p>
   <div class="actions">{boutons(m)}</div>
 </div>
 {collines([col], dr)}
 </div>
-<div class="wrap corps">
+<div class="feuille"><div class="wrap corps">
   <div>
-    <section><h2>Ce que vous saurez faire</h2><ul class="coches">{"".join(f"<li>{e(o)}</li>" for o in m["objectifs"])}</ul></section>
-    <section><h2>Le programme en {n} ateliers</h2>{at}</section>
-    <section id="certificat"><h2>Projet et certificat</h2><p>Vous terminez par une évaluation et un projet. Une fois validés, ils vous donnent droit au certificat «&nbsp;{e(m['titre_en'])}&nbsp;».{ex}</p></section>
+    <section class="fc"><h2>Ce que vous saurez faire</h2><ul class="coches">{"".join(f"<li>{e(o)}</li>" for o in m["objectifs"])}</ul></section>
+    <section><h2>Le programme en {n} ateliers</h2><div class="liste">{at}</div></section>
+    <section id="certificat" class="fc"><span class="app orange-app">{ic("certificat")}</span><h2>Projet et certificat</h2><p>Vous terminez par une évaluation et un projet. Une fois validés, ils vous donnent droit au certificat «&nbsp;{e(m['titre_en'])}&nbsp;».{ex}</p></section>
   </div>
   <aside><dl>
     <div class="prix"><dt>Prix</dt><dd><b data-compte>{m['prix_usd']} $</b><span>par personne</span></dd></div>
     <div><dt>Volume</dt><dd>{h}, sur {m['duree']}</dd></div>
     <div><dt>Prochain départ</dt><dd>{COHORTE}</dd></div>
-    <div><dt>Format</dt><dd>En ligne, 15 personnes au maximum</dd></div>
-    <div><dt>Pour qui</dt><dd>{e(m['pour_qui'])}</dd></div>
+    <div class="large"><dt>Format</dt><dd>En ligne, 15 personnes au maximum</dd></div>
+    <div class="large"><dt>Pour qui</dt><dd>{e(m['pour_qui'])}</dd></div>
   </dl><div class="actions">{boutons(m)}</div></aside>
-</div>
+</div></div>
 {suite}
 """
-    return page(f"{m['titre']} ({m['code']}) | AI Endless Bootcamp", m["resume"], corps, "../", f"modules/{m['code'].lower()}.html", "fiche")
+    u, t = form_url(m)
+    barre = f'<div class="barre"><p><b>{m["prix_usd"]} $</b><span>{m["heures"]} h, {m["duree"]}</span></p><a class="btn" href="{e(u)}">{t.replace("Réserver mon cadrage", "Mon cadrage")}</a></div>'
+    return page(f"{m['titre']} ({m['code']}) | AI Endless Bootcamp", m["resume"], corps, "../", f"modules/{m['code'].lower()}.html", "fiche", barre)
 
 
 (R / "modules").mkdir(exist_ok=True)

@@ -6,6 +6,10 @@
   if (j.getDate() > 15) d = lundi(j.getFullYear(), j.getMonth() + 1);
   const t = d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   const txt = d < auj ? `${t}, entrée encore possible jusqu’au 15` : t;
+  const bloc = (cle, v) => document.querySelectorAll(`[data-${cle}]`).forEach(n => { n.textContent = v; });
+  bloc('mois', d.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' }));
+  bloc('jour', d.getDate());
+  bloc('semaine', d.toLocaleDateString('fr-FR', { weekday: 'long' }));
   document.querySelectorAll('[data-cohorte]').forEach(n => { n.textContent = txt; });
 
   const calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -52,7 +56,9 @@
   const offrir = o => {
     document.querySelectorAll('[data-tarif]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tarif === o));
     document.querySelectorAll('[data-offre]').forEach(s => { s.hidden = s.dataset.offre !== o; });
-    animer(document.querySelector(`[data-offre="${o}"]`));
+    const zone = document.querySelector(`[data-offre="${o}"]`);
+    zone.querySelector('.cartes').scrollLeft = 0;
+    animer(zone);
   };
   document.querySelectorAll('[data-tarif]').forEach(b => b.addEventListener('click', () => offrir(b.dataset.tarif)));
   const premier = document.querySelector('[data-tarif]');
@@ -77,10 +83,30 @@
         if (n.classList.contains('pret')) monter(n, i++);
       });
     }, { rootMargin: '0px 0px -8% 0px' });
-    document.querySelectorAll('section h2, .buts li, .produit, .nuit .chapo, .mois > li, #questions details, .fin .deux > div, .coches li, .corps details, #certificat p, aside, .suite a').forEach(n => {
+    document.querySelectorAll('section h2, .buts li, .produit, .nuit .chapo, .jour, .mois > li, .liste, .fin .deux p, .contacts a, .coches li, #certificat, aside, .suite a').forEach(n => {
       n.classList.add('pret'); vue.observe(n);
     });
   }
+
+  // Onglet de la section visible
+  const liens = [...document.querySelectorAll('nav a[href^="#"]')];
+  if (liens.length) {
+    const cibles = liens.map(l => l.hash === '#contenu' ? document.querySelector('.hero') : document.querySelector(l.hash));
+    const situer = () => {
+      let k = 0;
+      cibles.forEach((s, i) => { if (s.getBoundingClientRect().top <= innerHeight * .4) k = i; });
+      if (scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 4) k = liens.length - 1;
+      liens.forEach((l, i) => i === k ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'));
+    };
+    let prevu = 0;
+    addEventListener('scroll', () => { prevu ||= requestAnimationFrame(() => { prevu = 0; situer(); }); }, { passive: true });
+    situer();
+  }
+  // Le segment choisi reste visible quand la rangée défile
+  document.querySelectorAll('.filtres button').forEach(b => b.addEventListener('click', () => {
+    const r = b.parentElement;
+    r.scrollTo({ left: b.offsetLeft - r.offsetLeft - (r.clientWidth - b.offsetWidth) / 2, behavior: calme ? 'auto' : 'smooth' });
+  }));
 
   // Un drapeau ouvre son atelier
   const ouvrir = () => { const d = document.getElementById(location.hash.slice(1)); if (d && d.tagName === 'DETAILS') d.open = true; };

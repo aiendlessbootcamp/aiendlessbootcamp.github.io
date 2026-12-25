@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Deep Learning avec TensorFlow (T004B) | AI Endless Bootcamp</title>
 <meta name="description" content="Des réseaux de neurones aux Transformers, jusqu’au déploiement avec TensorFlow Serving.">
 <meta name="theme-color" content="#01228A">
@@ -19,50 +19,46 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
-<link rel="stylesheet" href="../assets/style.css?v=dc865e51">
+<link rel="stylesheet" href="../assets/style.css?v=e1f94bc2">
 </head>
 <body class="fiche">
 <a class="skip" href="#contenu">Aller au contenu</a>
 <header class="top"><div class="wrap">
   <a class="brand" href="../index.html"><img src="../assets/logo-rond.png" alt="AI Endless Bootcamp, accueil" width="60" height="60"></a>
-  <nav aria-label="Navigation principale">
-    <a href="../index.html#modules">Modules</a>
-    <a href="../index.html#deroulement">Déroulement</a>
-    <a href="../index.html#tarifs">Tarifs</a>
-    <a href="../index.html#contact">Contact</a>
-  </nav>
+  <nav aria-label="Navigation principale"><a href="../index.html#contenu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span>Accueil</span></a><a href="../index.html#modules" aria-current=true><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span>Modules</span></a><a href="../index.html#parcours"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/></svg><span>Parcours</span></a><a href="../index.html#tarifs"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 4H19a1 1 0 0 1 1 1v6.5l-8.3 8.200a1.5 1.5 0 0 1-2.1 0l-5.3-5.300a1.5 1.5 0 0 1 0-2.100z"/><circle cx="15.8" cy="8.2" r="1.3"/></svg><span>Tarifs</span></a><a href="../index.html#contact"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-11 6.600L4 19.5l1.4-4.5A7.5 7.5 0 1 1 20 11.5z"/></svg><span>Contact</span></a></nav>
 </div></header>
 <main id="contenu">
 
 <div class="hero"><div class="wrap">
-  <p class="fil"><a href="../index.html#modules">Technique</a> <span>T004B</span></p>
+  <p class="fil"><a href="../index.html#modules">Modules</a> <span>Technique, T004B</span></p>
   <h1>Deep Learning avec TensorFlow</h1>
   <p class="chapo">Des réseaux de neurones aux Transformers, jusqu’au déploiement avec TensorFlow Serving.</p>
   <div class="actions"><a class="btn plein" href="https://tally.so/r/Kp0Z9g?utm_source=site&amp;utm_medium=web&amp;utm_campaign=t004b">Tester votre niveau</a></div>
 </div>
 <div class="collines"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="g0"><stop stop-color="#FA9253"/><stop offset="1" stop-color="#FFB76D"/></linearGradient></defs><ellipse cx="56" cy="100" rx="62" ry="74" fill="url(#g0)"/></svg><div class="mat" style="left:12.0%;bottom:51.1%"><a class="drapeau num" style="--i:0" href="#atelier-1" aria-label="Atelier 1">1</a></div><div class="mat" style="left:31.0%;bottom:66.7%"><a class="drapeau num" style="--i:1" href="#atelier-2" aria-label="Atelier 2">2</a></div><div class="mat" style="left:50.0%;bottom:72.7%"><a class="drapeau num" style="--i:2" href="#atelier-3" aria-label="Atelier 3">3</a></div><div class="mat" style="left:69.0%;bottom:71.4%"><a class="drapeau num" style="--i:3" href="#atelier-4" aria-label="Atelier 4">4</a></div><div class="mat" style="left:88.0%;bottom:62.4%"><a class="drapeau fin-parcours" href="#certificat">Certificat</a></div></div>
 </div>
-<div class="wrap corps">
+<div class="feuille"><div class="wrap corps">
   <div>
-    <section><h2>Ce que vous saurez faire</h2><ul class="coches"><li>Concevoir et entraîner des réseaux de neurones multicouches en maîtrisant Keras et la rétropropagation de gradient.</li><li>Manipuler les embeddings pour transformer du texte en données vectorielles et comprendre les architectures Transformers sous TF.</li><li>Mettre en production vos modèles avec TensorFlow Serving et automatiser le tuning d’architecture grâce à KerasTuner.</li><li>Auditer l’équité algorithmique pour détecter les biais discriminatoires, surveiller la dérive et garantir une IA éthique.</li></ul></section>
-    <section><h2>Le programme en 4 ateliers</h2><details id="atelier-1" open><summary><span class="n">1</span>Deep Learning et Réseaux de Neurones avec Keras</summary><dl><dt>Comprendre le Deep Learning</dt><dd>Couches cachées et fonctions d’activation, comment les réseaux de neurones captent-ils la complexité sous Keras ?</dd><dt>Optimisation et GradientTape</dt><dd>Comment entraîner un réseau de neurones multicouches par rétropropagation de gradient avec les boucles personnalisées ?</dd><dt>IA et économie locale</dt><dd>Quels défis majeurs les modèles profonds résolvent-ils au-delà des algorithmes classiques sur le terrain ?</dd></dl></details><details id="atelier-2"><summary><span class="n">2</span>Embeddings et Transformers avec TensorFlow</summary><dl><dt>Comprendre les Embeddings</dt><dd>Comment transformer des concepts ou des mots en listes de nombres exploitables avec les couches Keras ?</dd><dt>Au cœur des Transformers</dt><dd>Comment fonctionnent les grands modèles de langage et le mécanisme d’attention sous TensorFlow ?</dd><dt>IA et économie locale</dt><dd>Comment les entreprises peuvent-elles intégrer les LLMs pour une automatisation métier personnalisée ?</dd></dl></details><details id="atelier-3"><summary><span class="n">3</span>Systèmes ML en Production et AutoML</summary><dl><dt>Comprendre le déploiement logiciel</dt><dd>Comment gérer efficacement le cycle de vie et la dette technique d’un système IA avec TensorFlow Serving et TFX ?</dd><dt>AutoML et KerasTuner</dt><dd>Comment automatiser la sélection et l’optimisation des meilleures architectures de réseaux de neurones ?</dd><dt>IA et économie locale</dt><dd>Comment déployer une architecture prédictive sous TensorFlow Lite ou TF Serving dans un contexte de latence réseau ?</dd></dl></details><details id="atelier-4"><summary><span class="n">4</span>ML Fairness et IA Éthique avec TensorFlow</summary><dl><dt>Équité algorithmique</dt><dd>Comment détecter et éliminer les biais discriminatoires de vos données avec TensorFlow Data Validation ?</dd><dt>Dérive des prédictions</dt><dd>Comment mettre en place un monitoring continu sous TFX pour maintenir votre IA à jour ?</dd><dt>IA et économie locale</dt><dd>À quel besoin local spécifique la conception d’une architecture IA robuste peut-elle répondre ?</dd></dl></details></section>
-    <section id="certificat"><h2>Projet et certificat</h2><p>Vous terminez par une évaluation et un projet. Une fois validés, ils vous donnent droit au certificat «&nbsp;Deep Learning with TensorFlow&nbsp;».</p></section>
+    <section class="fc"><h2>Ce que vous saurez faire</h2><ul class="coches"><li>Concevoir et entraîner des réseaux de neurones multicouches en maîtrisant Keras et la rétropropagation de gradient.</li><li>Manipuler les embeddings pour transformer du texte en données vectorielles et comprendre les architectures Transformers sous TF.</li><li>Mettre en production vos modèles avec TensorFlow Serving et automatiser le tuning d’architecture grâce à KerasTuner.</li><li>Auditer l’équité algorithmique pour détecter les biais discriminatoires, surveiller la dérive et garantir une IA éthique.</li></ul></section>
+    <section><h2>Le programme en 4 ateliers</h2><div class="liste"><details id="atelier-1" open><summary><span class="n">1</span>Deep Learning et Réseaux de Neurones avec Keras</summary><dl><dt>Comprendre le Deep Learning</dt><dd>Couches cachées et fonctions d’activation, comment les réseaux de neurones captent-ils la complexité sous Keras ?</dd><dt>Optimisation et GradientTape</dt><dd>Comment entraîner un réseau de neurones multicouches par rétropropagation de gradient avec les boucles personnalisées ?</dd><dt>IA et économie locale</dt><dd>Quels défis majeurs les modèles profonds résolvent-ils au-delà des algorithmes classiques sur le terrain ?</dd></dl></details><details id="atelier-2"><summary><span class="n">2</span>Embeddings et Transformers avec TensorFlow</summary><dl><dt>Comprendre les Embeddings</dt><dd>Comment transformer des concepts ou des mots en listes de nombres exploitables avec les couches Keras ?</dd><dt>Au cœur des Transformers</dt><dd>Comment fonctionnent les grands modèles de langage et le mécanisme d’attention sous TensorFlow ?</dd><dt>IA et économie locale</dt><dd>Comment les entreprises peuvent-elles intégrer les LLMs pour une automatisation métier personnalisée ?</dd></dl></details><details id="atelier-3"><summary><span class="n">3</span>Systèmes ML en Production et AutoML</summary><dl><dt>Comprendre le déploiement logiciel</dt><dd>Comment gérer efficacement le cycle de vie et la dette technique d’un système IA avec TensorFlow Serving et TFX ?</dd><dt>AutoML et KerasTuner</dt><dd>Comment automatiser la sélection et l’optimisation des meilleures architectures de réseaux de neurones ?</dd><dt>IA et économie locale</dt><dd>Comment déployer une architecture prédictive sous TensorFlow Lite ou TF Serving dans un contexte de latence réseau ?</dd></dl></details><details id="atelier-4"><summary><span class="n">4</span>ML Fairness et IA Éthique avec TensorFlow</summary><dl><dt>Équité algorithmique</dt><dd>Comment détecter et éliminer les biais discriminatoires de vos données avec TensorFlow Data Validation ?</dd><dt>Dérive des prédictions</dt><dd>Comment mettre en place un monitoring continu sous TFX pour maintenir votre IA à jour ?</dd><dt>IA et économie locale</dt><dd>À quel besoin local spécifique la conception d’une architecture IA robuste peut-elle répondre ?</dd></dl></details></div></section>
+    <section id="certificat" class="fc"><span class="app orange-app"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="m9 13.5-1.5 7L12 18l4.5 2.5-1.5-7"/></svg></span><h2>Projet et certificat</h2><p>Vous terminez par une évaluation et un projet. Une fois validés, ils vous donnent droit au certificat «&nbsp;Deep Learning with TensorFlow&nbsp;».</p></section>
   </div>
   <aside><dl>
     <div class="prix"><dt>Prix</dt><dd><b data-compte>120 $</b><span>par personne</span></dd></div>
     <div><dt>Volume</dt><dd>20 heures de pratique, sur 4 semaines</dd></div>
     <div><dt>Prochain départ</dt><dd><span data-cohorte>le premier lundi de chaque mois</span></dd></div>
-    <div><dt>Format</dt><dd>En ligne, 15 personnes au maximum</dd></div>
-    <div><dt>Pour qui</dt><dd>Personnes qui savent déjà entraîner un modèle avec TensorFlow.</dd></div>
+    <div class="large"><dt>Format</dt><dd>En ligne, 15 personnes au maximum</dd></div>
+    <div class="large"><dt>Pour qui</dt><dd>Personnes qui savent déjà entraîner un modèle avec TensorFlow.</dd></div>
   </dl><div class="actions"><a class="btn plein" href="https://tally.so/r/Kp0Z9g?utm_source=site&amp;utm_medium=web&amp;utm_campaign=t004b">Tester votre niveau</a></div></aside>
-</div>
-<section class="suite"><div class="wrap"><p>Et après&nbsp;?</p><a href="b007a.html"><strong>Ingénierie logicielle agentique</strong><span>Passez du Vibe Coding à une production logicielle rigoureuse, pilotée avec des agents de code.</span></a></div></section>
+</div></div>
+<section class="suite"><div class="wrap"><h2>Et après&nbsp;?</h2><a class="cellule" href="b007a.html"><span class="app orange-app"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></span><span class="txt"><strong>Ingénierie logicielle agentique</strong><span>Passez du Vibe Coding à une production logicielle rigoureuse, pilotée avec des agents de code.</span></span></a></div></section>
 
 </main>
+<div class="barre"><p><b>120 $</b><span>20 h, 4 semaines</span></p><a class="btn" href="https://tally.so/r/Kp0Z9g?utm_source=site&amp;utm_medium=web&amp;utm_campaign=t004b">Tester votre niveau</a></div>
 <footer><div class="wrap">
   <p>© 2026 AI Endless Bootcamp. Tous droits réservés.<br>Lubumbashi, RD Congo</p>
   <p class="liens"><a href="https://whatsapp.com/channel/0029Vb8VY07Badmfp9gG5V3o">Chaîne WhatsApp</a> <a href="https://www.youtube.com/@AIEndlessBootcamp">YouTube</a> <a href="https://www.linkedin.com/company/aiendlessbootcamp">LinkedIn</a> <a href="https://commerce.fondeka.com/stores/aiendlessbootcamp">Boutique</a></p>
 </div></footer>
-<script src="../assets/site.js?v=dc865e51"></script>
+<script src="../assets/site.js?v=e1f94bc2"></script>
 </body>
 </html>
