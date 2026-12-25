@@ -44,6 +44,8 @@ aside .vide:hover{background:#fff}
 .hero .wrap{position:relative;z-index:2}
 .hero h1{font-size:clamp(2.6rem,7.2vw,5.4rem);letter-spacing:-.025em;line-height:1;max-width:10.5em}
 .hero .chapo{color:#E6EDFB;margin-top:24px}
+@media(min-width:761px) and (max-width:1320px){.accueil .hero .chapo{max-width:min(36em,56vw)}.accueil .hero h1{font-size:clamp(2.6rem,6.4vw,5.4rem)}}
+@media(min-width:761px) and (max-width:980px){.accueil .collines{margin-top:60px}}
 .fiche .hero h1{font-size:clamp(2.2rem,5.4vw,4rem);max-width:14em}
 .fiche .hero{padding-top:130px}
 .hero.technique{background:var(--bleu)}
