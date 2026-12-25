@@ -10,14 +10,14 @@ Site statique, publié par GitHub Pages sur https://aiendlessbootcamp.github.io.
 
 Les fichiers `index.html`, `404.html`, `modules/*.html`, `sitemap.xml` et `robots.txt` sont générés : ne pas les modifier à la main.
 
-## Changer la bannière de l'accueil
+## Changer l'ouverture de l'accueil
 
-Tout est dans `data/bannieres.json`, une entrée par bannière :
+La première section de l'accueil change selon la date. Tout est dans `data/ouvertures.json`, une entrée par ouverture :
 
-- `titre`, `texte`, `bouton`, `lien` : le contenu. `{cohorte}` est remplacé par la date du prochain départ.
-- `du` et `au` (AAAA-MM-JJ, inclus) : la période d'affichage. Le visiteur voit toutes les bannières en cours ce jour-là. Une bannière sans dates s'affiche le reste du temps.
-- `decor` : `fetes` (sapin et boule de Noël, avec la boule dans l'ouverture de la page), `calendrier` (prochain départ) ou `aucun`.
-- `image` : à la place du décor et du texte, une image préparée ailleurs, par exemple `assets/bannieres/rentree.jpg`. Le `titre` devient alors son texte de remplacement.
+- `titre`, `texte`, `complement` (deuxième paragraphe, facultatif). `{cohorte}` est remplacé par la date du prochain départ.
+- `du` et `au` (AAAA-MM-JJ, inclus) : la période d'affichage. L'ouverture sans dates s'affiche le reste de l'année ; il en faut une.
+- `decor` : `nuit` (lune, dunes et drapeaux), `fetes` (sapin, boule de Noël et cadeau) ou `aucun`. Un nouveau décor s'ajoute dans `SCENES`, dans `build.py`.
+- `image` : à la place du décor, une photo ou un visuel sans texte en fond, par exemple `assets/ouvertures/rentree.jpg`.
 
 Lancer ensuite `python3 build.py`.
 
@@ -36,7 +36,7 @@ Lancer ensuite `python3 build.py`.
 |---|---|
 | Programme, prix, résumé, lien Fondeka d'un module | `data/modules/<code>.json` |
 | Formulaires, tarifs, questions, liens de contact | `data/site.json` |
-| Bannières de l'accueil | `data/bannieres.json` |
+| Ouverture de l'accueil | `data/ouvertures.json` |
 | Illustration d'un module, décor des fêtes | `dessins.py` |
 | Modèle de certificat | fonction `certificat` de `build.py` |
 | Apparence (charte graphique v0.1) | `assets/style.css` |

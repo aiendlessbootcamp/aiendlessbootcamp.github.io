@@ -1,0 +1,26 @@
+[
+  {
+    "nom": "Fêtes de fin d'année",
+    "du": "2026-12-20",
+    "au": "2026-12-31",
+    "decor": "fetes",
+    "titre": "Joyeuses fêtes !",
+    "texte": "Des modules courts, un mentor et des cas réels, pour bâtir des solutions qui améliorent l’économie locale.",
+    "complement": "Offrez-vous une nouvelle compétence pour 2027. Prochaine cohorte : {cohorte}."
+  },
+  {
+    "nom": "Nouvel an",
+    "du": "2027-01-01",
+    "au": "2027-01-10",
+    "decor": "fetes",
+    "titre": "Bonne année 2027 !",
+    "texte": "Des modules courts, un mentor et des cas réels, pour bâtir des solutions qui améliorent l’économie locale.",
+    "complement": "Commencez l’année par la pratique. Prochaine cohorte : {cohorte}."
+  },
+  {
+    "nom": "Le reste de l'année",
+    "decor": "nuit",
+    "titre": "Apprendre l’IA, par la pratique.",
+    "texte": "Des modules courts, un mentor et des cas réels, pour bâtir des solutions qui améliorent l’économie locale."
+  }
+]

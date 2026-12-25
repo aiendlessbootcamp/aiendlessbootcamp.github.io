@@ -67,7 +67,7 @@ aside .vide:hover{background:#fff}
 .fil a{color:var(--bleu);text-underline-offset:5px}
 .fil span{color:var(--ardoise)}
 .collines{position:relative;height:clamp(230px,27vw,360px);margin-top:24px}
-.collines svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.collines>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .collines ellipse{stroke:rgba(255,255,255,.85);stroke-width:1.5px;vector-effect:non-scaling-stroke}
 .mat{position:absolute;height:88px;width:3px;background:rgba(255,255,255,.75)}
 .drapeau{position:absolute;left:3px;top:0;display:flex;align-items:center;min-height:44px;padding:4px 16px;background:#2F6BE8;color:#fff;font-weight:600;text-decoration:none;border-radius:0 10px 10px 0;white-space:nowrap}
@@ -170,7 +170,7 @@ details[open]>p,details[open]>dl{animation:deplier .35s cubic-bezier(.2,.8,.3,1)
 .hero h1,.hero .chapo,.hero .actions,.hero .fil{animation:monter .7s cubic-bezier(.2,.8,.3,1) backwards}
 .hero .chapo{animation-delay:.1s}.hero .actions{animation-delay:.2s}
 .lune{animation:lever 1.1s cubic-bezier(.2,.8,.3,1) .15s backwards}
-.collines svg{animation:lever .9s cubic-bezier(.2,.8,.3,1) backwards}
+.collines>svg{animation:lever .9s cubic-bezier(.2,.8,.3,1) backwards}
 .mat{transform-origin:bottom;animation:planter .5s cubic-bezier(.3,1.4,.5,1) .7s backwards}
 .mat:nth-of-type(2){animation-delay:.8s}.mat:nth-of-type(3){animation-delay:.9s}.mat:nth-of-type(4){animation-delay:1s}.mat:nth-of-type(5){animation-delay:1.1s}.mat:nth-of-type(n+6){animation-delay:1.2s}
 @keyframes lever{from{opacity:0;transform:translateY(70px)}}
@@ -274,28 +274,29 @@ footer a{color:#fff;display:inline-block;padding:8px 0;margin-right:20px}
 .produit:hover .dessin{transform:scale(1.06)}
 .produit h3{margin-top:14px;font-size:1.4rem}
 
-/* Bannières : contenu et dates dans data/bannieres.json */
-.annonces{background:var(--brume)}
-.accueil main>.annonces{padding:48px 0 80px}
-.annonces .wrap{display:grid;gap:24px}
-.banniere{position:relative;display:flex;align-items:center;justify-content:space-between;gap:32px;overflow:hidden;min-height:340px;padding:40px 56px;border-radius:28px;background:var(--nuit);color:#fff;box-shadow:0 24px 44px -26px rgba(1,34,138,.8)}
-.banniere .mots{position:relative;z-index:1;flex:0 1 500px}
-.banniere h2{color:#fff;font-size:clamp(2.3rem,5vw,4rem);line-height:1}
-.banniere p{margin:18px 0 26px;font-size:1.15rem;line-height:1.5;color:#E6EDFB}
-.banniere .btn{background:#FFB76D;color:var(--marine)}
-.banniere .btn:hover{background:#fff}
-.banniere .decor{position:absolute;right:0;bottom:0;height:100%;width:54%;overflow:visible}
-.banniere .jour{flex:0 0 220px;min-height:230px;margin-right:4%}
-.banniere.image{display:block;min-height:0;padding:0}
-.banniere.image img{display:block;width:100%;height:auto}
-.boule{transform-origin:110px -400px;animation:balancer 5s ease-in-out infinite alternate}
 .lueur{animation:luire 2.4s ease-in-out calc(var(--i)*.4s) infinite alternate}
-@keyframes balancer{from{transform:rotate(-.9deg)}to{transform:rotate(.9deg)}}
+@keyframes balancer{from{transform:rotate(-1.4deg)}to{transform:rotate(1.4deg)}}
 @keyframes luire{from{opacity:.45}}
-/* Période des fêtes : la lune de l'ouverture devient une boule de Noël */
-.saison-fetes .lune{background:linear-gradient(45deg,#F08A4B,#F6BC78)}
-.saison-fetes .lune::before{content:"";position:absolute;left:calc(50% - 1px);bottom:100%;width:2px;height:400px;background:#F3CFA0}
-.saison-fetes .lune::after{content:"";position:absolute;left:41%;top:-9%;width:18%;height:13%;border-radius:4px;background:#fff}
+/* Ouvertures de l'accueil : textes et dates dans data/ouvertures.json */
+.hero .plus{margin-top:14px;color:#FFCE81;font-weight:500}
+.plus [data-cohorte]{white-space:nowrap}
+.accueil .s-fetes{background:var(--nuit)}
+.accueil:has(.s-fetes:not([hidden])) .brand img{border-radius:50%;box-shadow:0 0 0 2px #fff}
+.s-fetes h1{max-width:6.4em!important}
+.accueil .s-fetes .chapo{max-width:min(31em,44vw)}
+.s-fetes .plein{background:#FFB76D;color:var(--marine)}
+.s-fetes .plein:hover{background:#fff}
+.ciel{position:absolute;inset:0;width:100%;height:100%}
+.accueil .s-fetes .collines{margin-top:36px}
+.accueil .s-fetes .collines ellipse{stroke:#fff;stroke-width:3px}
+.pied{position:absolute;width:clamp(250px,27vw,400px);translate:-50% 0;animation:monter .9s cubic-bezier(.2,.8,.3,1) .45s backwards}
+.sapin{display:block;width:100%;height:auto;overflow:visible}
+.boule{position:absolute;z-index:1;top:0;left:60%;width:clamp(110px,11.5vw,165px);transform-origin:50% 0;animation:balancer 4.5s ease-in-out infinite alternate}
+.boule i{display:block;width:2px;height:clamp(150px,15vw,220px);margin:0 auto;background:#FFCE81}
+.boule span{position:relative;display:grid;place-items:center;aspect-ratio:1;border-radius:50%;background:linear-gradient(45deg,#FF7A3C,#FFCE81)}
+.boule span::before{content:"";position:absolute;left:41%;top:-8%;width:18%;height:12%;border-radius:4px;background:#fff}
+.boule img{width:68%}
+.accueil .s-image{min-height:min(820px,92svh);padding-bottom:120px;background:linear-gradient(90deg,rgba(1,20,84,.9),rgba(1,20,84,.25)),var(--photo) center/cover}
 
 /* Page d'un module : ouverture claire, illustration et progression */
 .fiche .hero{padding:124px 0 80px;background:linear-gradient(#E3EBFB,#F6F8FD);color:var(--marine)}
@@ -431,13 +432,12 @@ footer a{color:#fff;display:inline-block;padding:8px 0;margin-right:20px}
   aside .actions .btn{flex:none}
   .drapeau{padding:4px 12px;font-size:15px;min-height:40px}
   .produit .visuel{margin:-16px -14px 12px}
-  .accueil main>.annonces{padding:28px 0 64px}
-  .banniere{flex-direction:column;align-items:stretch;gap:0;min-height:0;padding:28px 22px;border-radius:22px}
-  .banniere .mots{flex:none}
-  .banniere.fetes{padding-bottom:250px}
-  .banniere .decor{width:100%;height:auto;left:0;overflow:hidden}
-  .banniere .jour{flex:none;min-height:0;margin:22px 0 0}
-  .saison-fetes .lune::before{height:26px}
+  .accueil .s-fetes .chapo{max-width:none}
+  .ciel{top:auto;height:325px}
+  .accueil .s-fetes .collines{height:335px;margin-top:0}
+  .pied{width:156px;margin-left:-10px}
+  .boule{top:auto;bottom:158px;left:9%;width:88px}
+  .boule i{height:56px}
   .fiche .hero{padding:92px 0 60px}
   .presente{grid-template-columns:minmax(0,1fr);gap:28px}
   .presente .visuel{order:-1;padding:8px;border-radius:22px}

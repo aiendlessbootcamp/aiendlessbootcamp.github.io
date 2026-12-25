@@ -1,4 +1,4 @@
-"""Dessins vectoriels du site : une illustration par module, le décor des bannières et le sceau du certificat.
+"""Dessins vectoriels du site : une illustration par module, le décor des fêtes et le sceau du certificat.
 
 Les couleurs viennent de assets/style.css (classes fa, fb, fc, fd pour les fonds, sa, sb, sc pour les traits) :
 un même dessin s'adapte ainsi à la carte bleue, orange ou blanche.
@@ -174,8 +174,8 @@ def etoile(x, y, r, k=.28):
     return "M" + "L".join(p) + "Z"
 
 
-def decor_fetes(base=""):
-    """Sapin d'un seul fil et logo en boule de Noël, comme sur les cartes de vœux 2026."""
+def sapin():
+    """Sapin d'un seul fil et son cadeau, comme sur les cartes de vœux 2026."""
     cx, haut, bas, demi, tours, n = 330, 62, 300, 118, 6.25, 700
 
     def pt(t):
@@ -192,19 +192,25 @@ def decor_fetes(base=""):
     arriere = "".join(f'<path d="{d(c)}" stroke="#7E97E6" stroke-width="2.5" opacity=".75"/>' for f, c in suites if not f)
     avant = "".join(f'<path d="{d(c)}" stroke="#FFA766" stroke-width="9"/><path d="{d(c)}" stroke="#01228A" stroke-width="3.2"/>' for f, c in suites if f)
     boules = "".join(f'<circle class="lueur" style="--i:{k}" cx="{x:.0f}" cy="{y:.0f}" r="{5.5 + k}" fill="#fff"/>' for k, (x, y, _) in enumerate(pt((k + 1 + o) / tours + .02) for k, o in enumerate((.1, -.17, .2, -.08, .13))))
-    h, ciel = random.Random(5), ""
-    for k in range(16):
-        x, y = h.uniform(10, 510), h.uniform(12, 200)
-        if abs(x - cx) > 105 and abs(x - 110) > 62:
-            ciel += f'<path d="{etoile(x, y, 9)}" fill="#FFCE81"/>' if k % 4 == 0 else f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{h.choice((1.6, 2.2, 2.8))}" fill="#fff" opacity=".6"/>'
     cadeau = ('<path d="M470 246C452 206 408 212 420 238C426 250 454 248 470 246C488 206 532 212 520 238C514 250 486 248 470 246z" fill="none" stroke="#FFB76D" stroke-width="8" stroke-linejoin="round"/>'
               '<rect x="432" y="246" width="76" height="66" rx="9" fill="#fff"/><path d="M470 246V312M432 272H508" stroke="#FF9457" stroke-width="9"/>')
-    return (f'<svg class="decor" viewBox="0 0 540 380" preserveAspectRatio="xMidYMax meet" aria-hidden="true">{ciel}'
-            '<path d="M110 -400V100" stroke="#FFCE81" stroke-width="2.5"/>'
-            '<ellipse cx="350" cy="1100" rx="1500" ry="804" fill="#FFA766" stroke="#fff" stroke-width="3"/>'
-            f'<g fill="none" stroke-linecap="round" stroke-linejoin="round">{arriere}{avant}</g>{boules}<path d="{etoile(cx, 52, 28, .3)}" fill="#fff"/>{cadeau}'
-            '<g class="boule"><rect x="99" y="92" width="22" height="18" rx="4" fill="#fff"/><circle cx="110" cy="168" r="62" fill="#FF9F5C"/>'
-            f'<image href="{base}assets/monogramme-blanc.png" x="65" y="146" width="90" height="44"/></g></svg>')
+    return ('<svg class="sapin" viewBox="195 12 335 302" aria-hidden="true">'
+            f'<g fill="none" stroke-linecap="round" stroke-linejoin="round">{arriere}{avant}</g>{boules}<path d="{etoile(cx, 52, 28, .3)}" fill="#fff"/>{cadeau}</svg>')
+
+
+def ciel_fetes():
+    """Points blancs et étoiles à quatre branches, hors de la zone du texte."""
+    h, s, n = random.Random(12), "", 0
+    while n < 54:
+        x, y = h.uniform(1, 99), h.uniform(2, 78)
+        if x < 52 and 14 < y < 74:
+            continue
+        n += 1
+        if n % 6 == 0:
+            s += f'<svg x="{x:.1f}%" y="{y:.1f}%" overflow="visible"><path class="lueur" style="--i:{n // 6}" d="{etoile(0, 0, 9)}" fill="#FFCE81"/></svg>'
+        else:
+            s += f'<circle cx="{x:.1f}%" cy="{y:.1f}%" r="{h.choice((1.4, 2, 2.6))}" fill="#fff" opacity=".55"/>'
+    return f'<svg class="ciel" aria-hidden="true">{s}</svg>'
 
 
 def rosace(rayon=100, petales=17, k=.36):

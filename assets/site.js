@@ -83,7 +83,7 @@
         if (n.classList.contains('pret')) monter(n, i++);
       });
     }, { rootMargin: '0px 0px -8% 0px' });
-    document.querySelectorAll('section:not(.annonces) h2, .banniere, .buts li, .produit, .nuit .chapo, .jour, .mois > li, .liste, .fin .deux p, .contacts a, .coches li, #certificat, aside, .suite a').forEach(n => {
+    document.querySelectorAll('section h2, .buts li, .produit, .nuit .chapo, .jour, .mois > li, .liste, .fin .deux p, .contacts a, .coches li, #certificat, aside, .suite a').forEach(n => {
       n.classList.add('pret'); vue.observe(n);
     });
   }
@@ -91,7 +91,7 @@
   // Onglet de la section visible
   const liens = [...document.querySelectorAll('nav a[href^="#"]')];
   if (liens.length) {
-    const cibles = liens.map(l => l.hash === '#contenu' ? document.querySelector('.hero') : document.querySelector(l.hash));
+    const cibles = liens.map(l => l.hash === '#contenu' ? document.querySelector('.hero:not([hidden])') : document.querySelector(l.hash));
     const situer = () => {
       let k = 0;
       cibles.forEach((s, i) => { if (s.getBoundingClientRect().top <= innerHeight * .4) k = i; });

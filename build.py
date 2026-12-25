@@ -3,16 +3,16 @@
 
 Un module = un fichier data/modules/<code>.json. Les pages HTML sont générées : ne pas les modifier à la main.
 """
-import hashlib, json, math, random
+import hashlib, json, math, random, re
 from html import escape as e
 from pathlib import Path
 from urllib.parse import quote
 
-from dessins import decor_fetes, illustration, rosace
+from dessins import ciel_fetes, illustration, rosace, sapin
 
 R = Path(__file__).resolve().parent
 S = json.loads((R / "data/site.json").read_text("utf-8"))
-BANNIERES = json.loads((R / "data/bannieres.json").read_text("utf-8"))
+OUVERTURES = json.loads((R / "data/ouvertures.json").read_text("utf-8"))
 M = {}
 for f in (R / "data/modules").glob("*.json"):
     d = json.loads(f.read_text("utf-8"))
@@ -158,26 +158,51 @@ def boutons(m):
 COHORTE = '<span data-cohorte>le premier lundi de chaque mois</span>'
 
 
-CALENDRIER = '<div class="jour"><span data-mois>Chaque mois</span><b data-jour>1<sup>er</sup></b><span data-semaine>lundi</span></div>'
+def scene_nuit(cle):
+    """Lune, dunes et drapeaux : l'ouverture habituelle."""
+    fam = S["familles"]
+    dr = [(x, i, f'<a class="drapeau" href="#modules" data-filtre="{k}">{fam[k]["nom"]}</a>')
+          for (x, i), k in zip([(9, 0), (44, 1), (74, 1)], fam)]
+    return etoiles(), '<div class="lune" aria-hidden="true"><img src="assets/monogramme-blanc.png" alt=""></div>' + collines([(14, 34, 34), (66, 52, 56)], dr)
 
 
-def banniere(b):
-    """Une bannière de data/bannieres.json. Sans dates, elle s'affiche quand aucune bannière datée n'est en cours."""
-    dates = f' data-du="{b["du"]}" data-au="{b["au"]}" hidden' if "du" in b else ""
-    titre = e(b["titre"]).replace(" !", "&nbsp;!").replace(" ?", "&nbsp;?")
-    if b.get("image"):
-        return f'<a class="banniere image" href="{e(b["lien"])}"{dates}><img src="{e(b["image"])}" alt="{titre}"></a>'
-    decor = {"fetes": decor_fetes, "calendrier": lambda: CALENDRIER, "aucun": str}[b.get("decor", "aucun")]()
-    return (f'<div class="banniere {b.get("decor", "aucun")}"{dates}><div class="mots"><h2>{titre}</h2><p>{e(b["texte"]).replace("{cohorte}", COHORTE)}</p>'
-            f'<a class="btn" href="{e(b["lien"])}">{e(b["bouton"])}</a></div>{decor}</div>')
+def scene_fetes(cle):
+    """Nuit bleue, boule de Noël, sapin et collines orange : le dessin des cartes de vœux."""
+    gauche, droite, x = (18, 40, 40), (74, 64, 60), 78
+    sol = "".join(f'<ellipse cx="{cx}" cy="100" rx="{rx}" ry="{ry}" fill="url(#{cle}{i})"/>' for i, (cx, rx, ry) in enumerate((gauche, droite)))
+    grad = "".join(f'<linearGradient id="{cle}{i}"><stop stop-color="{a}"/><stop offset="1" stop-color="{z}"/></linearGradient>' for i, (a, z) in enumerate((("#FF8A47", "#FF9C58"), ("#FFA05C", "#FFBE78"))))
+    return ciel_fetes(), (
+        '<div class="boule" aria-hidden="true"><i></i><span><img src="assets/monogramme-blanc.png" alt=""></span></div>'
+        f'<div class="collines" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><defs>{grad}</defs>{sol}</svg>'
+        f'<div class="pied" style="left:{x}%;bottom:{y(*droite, x) - 3:.1f}%">{sapin()}</div></div>')
 
 
-# Choisit les bannières du jour avant l'affichage de la page
+SCENES = {"nuit": scene_nuit, "fetes": scene_fetes, "aucun": lambda cle: ("", "")}
+
+
+def ouverture(rang, o):
+    """Une ouverture de data/ouvertures.json. Sans dates, elle s'affiche quand aucune ouverture datée n'est en cours."""
+    dates = f' data-du="{o["du"]}" data-au="{o["au"]}" hidden' if "du" in o else ""
+    decor = "image" if o.get("image") else o["decor"]
+    fond = f""" style="--photo:url('{e(o['image'])}')\"""" if o.get("image") else ""
+    ciel, scene = SCENES.get(decor, SCENES["aucun"])(f"s{rang}-")
+    titre = re.sub(r" ([!?])", r"&nbsp;\1", e(o["titre"])).replace("par la pratique", "par&nbsp;la&nbsp;pratique")
+    plus = f'<p class="chapo plus">{e(o["complement"]).replace(" :", "&nbsp;:").replace("{cohorte}", COHORTE)}</p>' if o.get("complement") else ""
+    return f"""<div class="hero s-{decor}"{fond}{dates}>{ciel}<div class="wrap">
+  <h1>{titre}</h1>
+  <p class="chapo">{e(o["texte"])}</p>{plus}
+  <div class="actions"><a class="btn plein" href="#modules">Choisir mon module</a><a class="btn vide" href="#tarifs">Voir les tarifs</a></div>
+</div>
+{scene}
+</div>"""
+
+
+# Choisit l'ouverture du jour avant l'affichage de la page
 CHOIX = """<script>{
   const t = new Date(), j = [t.getFullYear(), t.getMonth() + 1, t.getDate()].map(n => String(n).padStart(2, '0')).join('-');
-  const b = [...document.querySelectorAll('.banniere')], jour = b.filter(n => n.dataset.du <= j && j <= n.dataset.au);
-  if (jour.length) b.forEach(n => { n.hidden = !jour.includes(n); });
-  if (jour.some(n => n.classList.contains('fetes'))) document.documentElement.classList.add('saison-fetes');
+  const o = [...document.querySelectorAll('.hero')], jour = o.find(n => n.dataset.du <= j && j <= n.dataset.au);
+  if (jour) o.forEach(n => { n.hidden = n !== jour; });
+  if (jour?.classList.contains('s-fetes')) document.querySelector('meta[name=theme-color]').content = '#01228A';
 }</script>"""
 
 
@@ -198,8 +223,6 @@ def produit(m):
 
 def accueil():
     fam = S["familles"]
-    dr = [(x, i, f'<a class="drapeau" href="#modules" data-filtre="{k}">{fam[k]["nom"]}</a>')
-          for (x, i), k in zip([(9, 0), (44, 1), (74, 1)], fam)]
     produits = "".join(produit(m) for m in sorted(MODS, key=lambda m: list(fam).index(m["famille"])))
     tout = "Technique, entreprise et éducation : choisissez votre point de départ."
     filtres = f'<button type="button" data-filtre="tous" data-phrase="{tout}" aria-pressed="true">Tous</button>' + "".join(
@@ -214,16 +237,7 @@ def accueil():
         for t in S["tarifs"])
     faq = "".join(f"<details><summary>{q}</summary><p>{r}</p></details>" for q, r in S["questions"]).replace(" ?", "&nbsp;?")
     corps = f"""
-<div class="hero">{etoiles()}<div class="wrap">
-  <h1>Apprendre l’IA, par&nbsp;la&nbsp;pratique.</h1>
-  <p class="chapo">Des modules courts, un mentor et des cas réels, pour bâtir des solutions qui améliorent l’économie locale.</p>
-  <div class="actions"><a class="btn plein" href="#modules">Choisir mon module</a><a class="btn vide" href="#tarifs">Voir les tarifs</a></div>
-</div>
-<div class="lune" aria-hidden="true"><img src="assets/monogramme-blanc.png" alt=""></div>
-{collines([(14, 34, 34), (66, 52, 56)], dr)}
-</div>
-
-<section class="annonces" aria-label="À la une"><div class="wrap">{"".join(map(banniere, BANNIERES))}</div>{CHOIX}</section>
+{"".join(ouverture(i, o) for i, o in enumerate(OUVERTURES))}{CHOIX}
 
 <section class="buts"><div class="wrap">
   <h2>Que voulez-vous réussir&nbsp;?</h2>
@@ -240,7 +254,7 @@ def accueil():
   <h2>Un mois, un module, un projet</h2>
   <p class="chapo">Une nouvelle cohorte démarre le premier lundi de chaque mois. Prochain départ&nbsp;: {COHORTE}.</p>
   <div class="agenda">
-  {CALENDRIER}
+  <div class="jour"><span data-mois>Chaque mois</span><b data-jour>1<sup>er</sup></b><span data-semaine>lundi</span></div>
   <ol class="mois">
     <li class="long"><strong>Semaines 1 à 3</strong><h3>Ateliers pratiques</h3><p>70&nbsp;% de pratique et 30&nbsp;% de théorie, en direct avec un mentor. Chaque séance reste disponible en replay.</p></li>
     <li><strong>Semaine 4</strong><h3>Projet et certificat</h3><p>Vous réalisez un projet concret. Une fois validé, il vous donne droit à votre certificat.</p></li>
