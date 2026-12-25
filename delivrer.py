@@ -84,8 +84,8 @@ REMPLIR = """x => {
   n.querySelector('.c-qr img').src = x.qr;
   n.querySelector('.c-qr p').firstChild.textContent = x.numero;
   if (x.signature) {
-    const s = new Image(); s.src = x.signature; s.style.cssText = 'display:block;height:100%;width:auto;margin-left:1cqw';
-    n.querySelector('.c-bas b').append(s);
+    const s = new Image(); s.src = x.signature; s.style.cssText = 'position:absolute;bottom:.2cqw;left:.5cqw;height:155%;width:auto;max-width:none';
+    const b = n.querySelector('.c-bas b'); b.style.position = 'relative'; b.append(s);
   }
   document.body.className = ''; document.body.replaceChildren(n);
   document.title = `Certificat ${x.numero}`;
