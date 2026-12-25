@@ -285,7 +285,7 @@ footer a{color:#fff;display:inline-block;padding:8px 0;margin-right:20px}
 /* Ouvertures de l'accueil : textes et dates dans data/ouvertures.json */
 .hero .plus{color:#fff;font-weight:600}
 .hero .plus+.chapo{margin-top:14px}
-.plus [data-cohorte]{white-space:nowrap}
+.plus [data-cohorte]{white-space:nowrap;text-transform:capitalize}
 .accueil .s-fetes{background:var(--nuit)}
 .accueil:has(.s-fetes:not([hidden])) .brand img{border-radius:50%;box-shadow:0 0 0 2px #fff}
 .s-fetes h1{max-width:6.4em!important}
