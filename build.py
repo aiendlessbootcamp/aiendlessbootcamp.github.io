@@ -3,24 +3,16 @@
 
 Un module = un fichier data/modules/<code>.json. Les pages HTML sont générées : ne pas les modifier à la main.
 """
-import hashlib, json, math, random, re
+import hashlib, json, math, random, re, sys
 from html import escape as e
 from pathlib import Path
 from urllib.parse import quote
 
 from dessins import ciel_fetes, illustration, rosace, sapin
 
-R = Path(__file__).resolve().parent
-S = json.loads((R / "data/site.json").read_text("utf-8"))
-OUVERTURES = json.loads((R / "data/ouvertures.json").read_text("utf-8"))
-M = {}
-for f in (R / "data/modules").glob("*.json"):
-    d = json.loads(f.read_text("utf-8"))
-    M[d["code"]] = d
-absents = set(M) ^ set(S["ordre"])
-if absents:
-    raise SystemExit(f"data/site.json « ordre » et data/modules ne correspondent pas : {sorted(absents)}")
-MODS = [M[c] for c in S["ordre"]]
+from donnees import COULEURS, M, MODS, OUVERTURES, R, S, habillage, image_accueil, image_module, ouverture_du_jour
+
+JOUR = ouverture_du_jour()  # saison en cours : elle choisit les images d'aperçu (les réseaux sociaux ne lisent pas le JavaScript)
 
 
 V = hashlib.sha1(b"".join((R / "assets" / n).read_bytes() for n in ("style.css", "site.js", "verifier.js"))).hexdigest()[:8]  # évite un style périmé en cache
@@ -54,11 +46,24 @@ def cellule(href, icone, titre, sous, teinte="bleu"):
     return f'<a class="cellule" href="{href}"><span class="app {teinte}-app">{ic(icone)}</span><span class="txt"><strong>{titre}</strong><span>{sous}</span></span></a>'
 
 
-def page(titre, desc, corps, base, chemin, classe="", barre=""):
+def apercu(rel, alt):
+    """Image d'aperçu de partage (1200 × 630), suivie de son empreinte pour que les réseaux sociaux la rechargent."""
+    f = R / rel
+    if not f.exists():
+        print(f"Aperçu manquant : {rel}. Lancer python3 apercus.py ; image par défaut en attendant.", file=sys.stderr)
+        f, rel, alt = R / "assets/partage.jpg", "assets/partage.jpg", "AI Endless Bootcamp : apprendre l’IA par la pratique"
+    return f"{S['url']}/{rel}?v={hashlib.sha1(f.read_bytes()).hexdigest()[:8]}", alt
+
+
+APERCU_ACCUEIL = apercu(image_accueil(JOUR), f"AI Endless Bootcamp : {JOUR['titre']}")
+
+
+def page(titre, desc, corps, base, chemin, classe="", barre="", image=None):
     ici = "" if classe == "accueil" else f"{base}index.html"
     onglets = "".join(f'<a href="{ici}#{a}"{" aria-current=true" if classe == "fiche" and a == "modules" else ""}>{ic(i)}<span>{t}</span></a>' for a, i, t in (
         ("contenu", "accueil", "Accueil"), ("modules", "modules", "Modules"), ("parcours", "parcours", "Parcours"), ("tarifs", "tarifs", "Tarifs"), ("contact", "contact", "Contact")))
     url = f"{S['url']}/{chemin}"
+    img, alt = image or APERCU_ACCUEIL
     html = f"""<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -74,8 +79,17 @@ def page(titre, desc, corps, base, chemin, classe="", barre=""):
 <meta property="og:title" content="{e(titre)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{S['url']}/assets/partage.jpg">
+<meta property="og:image" content="{e(img)}">
+<meta property="og:image:secure_url" content="{e(img)}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{e(alt)}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{e(titre)}">
+<meta name="twitter:description" content="{e(desc)}">
+<meta name="twitter:image" content="{e(img)}">
+<meta name="twitter:image:alt" content="{e(alt)}">
 <link rel="icon" href="{base}assets/icone.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -211,7 +225,6 @@ CHOIX = """<script>{
 }</script>"""
 
 
-COULEURS = {"technique": "bleu", "entreprise": "orange", "education": "blanc"}
 
 
 def produit(m):
@@ -363,7 +376,8 @@ def fiche(m):
 """
     u, t = form_url(m)
     barre = f'<div class="barre"><p><b>{m["prix_usd"]} $</b><span>{m["heures"]} h, {m["duree"]}</span></p><a class="btn" href="{e(u)}">{t.replace("Réserver mon cadrage", "Mon cadrage")}</a></div>'
-    return page(f"{m['titre']} ({m['code']}) | AI Endless Bootcamp", m["resume"], corps, "../", f"modules/{m['code'].lower()}.html", "fiche", barre)
+    return page(f"{m['titre']} ({m['code']}) | AI Endless Bootcamp", m["resume"], corps, "../", f"modules/{m['code'].lower()}.html", "fiche", barre,
+                apercu(image_module(m, habillage(JOUR)), f"{m['titre']} ({m['code']}), module AI Endless Bootcamp"))
 
 
 (R / "modules").mkdir(exist_ok=True)
@@ -387,4 +401,4 @@ urls = [""] + [f"modules/{m['code'].lower()}.html" for m in MODS]
 (R / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"<url><loc>{S['url']}/{u}</loc></url>\n" for u in urls) + "</urlset>\n", "utf-8")
 (R / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {S['url']}/sitemap.xml\n", "utf-8")
-print(f"{len(MODS)} modules, {len(urls) + 2} pages")
+print(f"{len(MODS)} modules, {len(urls) + 2} pages, aperçus de la saison « {JOUR['nom']} »")

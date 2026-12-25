@@ -8,7 +8,7 @@ Site statique, publié par GitHub Pages sur https://aiendlessbootcamp.github.io.
 2. Pour un nouveau module, ajouter son code dans la liste `ordre` de `data/site.json`.
 3. Lancer `python3 build.py`, puis committer. Aucune dépendance à installer.
 
-Les fichiers `index.html`, `404.html`, `modules/*.html`, `sitemap.xml` et `robots.txt` sont générés : ne pas les modifier à la main.
+Les fichiers `index.html`, `404.html`, `modules/*.html`, `sitemap.xml`, `robots.txt` et `assets/apercus/` sont générés : ne pas les modifier à la main.
 
 ## Changer l'ouverture de l'accueil
 
@@ -20,6 +20,18 @@ La première section de l'accueil change selon la date. Tout est dans `data/ouve
 - `image` : à la place du décor, un visuel de saison sans texte, au format 16:9 avec les personnages à droite, par exemple `assets/saisons/2027-s1-elan.webp`.
 
 Lancer ensuite `python3 build.py`.
+
+## Aperçus de partage
+
+Quand on partage une page sur WhatsApp, Facebook, LinkedIn ou X, l'aperçu vient de sa balise `og:image`. Les réseaux sociaux ne lisent pas le JavaScript : `build.py` choisit donc l'image de la saison en cours le jour où il tourne (heure de Lubumbashi).
+
+- Accueil : une image par ouverture de `data/ouvertures.json`, avec son titre et son décor (`assets/apercus/accueil-*.jpg`). L'ouverture sans dates reprend `assets/partage.jpg`.
+- Module : une image par module et par décor de saison, avec sa famille, son titre, son résumé, son prix et son dessin (`assets/apercus/modules/<code>-<saison>.jpg`).
+- `python3 apercus.py` prépare ces images (dépendances : `python3 -m pip install -r requirements.txt`, et la bibliothèque cairo, `brew install cairo` sur Mac). Il ne refait que celles dont les données ont changé et ignore les saisons passées. Lancer ensuite `python3 build.py`.
+- `AIEB_DATE=2027-01-11 python3 build.py` montre les aperçus d'une saison à venir, pour vérifier.
+- Le workflow `.github/workflows/apercus.yml` fait tout cela chaque nuit et après chaque changement des données : l'aperçu de l'accueil change de lui-même avec la saison.
+- Les polices des aperçus sont dans `assets/polices` (licence SIL OFL).
+- Les réseaux gardent un aperçu en cache. Pour le rafraîchir : [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/) (« Scrape Again »), [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/). WhatsApp n'a pas d'outil : partager l'adresse avec un paramètre nouveau, par exemple `…/modules/e006a1.html?v=2`.
 
 ## Certificats
 
@@ -38,6 +50,7 @@ Lancer ensuite `python3 build.py`.
 | Formulaires, tarifs, questions, liens de contact | `data/site.json` |
 | Ouverture de l'accueil | `data/ouvertures.json` |
 | Illustration d'un module, décor des fêtes | `dessins.py` |
+| Image d'aperçu de partage | `apercus.py`, puis `build.py` |
 | Modèle de certificat | fonction `certificat` de `build.py` |
 | Apparence (charte graphique v0.1) | `assets/style.css` |
 | Structure des pages | `build.py` |

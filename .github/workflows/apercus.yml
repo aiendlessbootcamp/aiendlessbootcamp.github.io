@@ -1,0 +1,53 @@
+# Garde les images d'aperçu (WhatsApp, Facebook, LinkedIn, X) à jour sans geste manuel :
+# - chaque nuit à 00:05, heure de Lubumbashi, pour suivre la saison de data/ouvertures.json ;
+# - après chaque changement des données, des dessins ou des visuels de saison sur main.
+# Le robot ne committe que des fichiers générés (assets/apercus, pages HTML), et seulement s'ils ont changé.
+name: Aperçus de partage
+
+on:
+  schedule:
+    - cron: "5 22 * * *"
+  push:
+    branches: [main]
+    paths:
+      - "data/**"
+      - "assets/saisons/**"
+      - "dessins.py"
+      - "donnees.py"
+      - "apercus.py"
+      - "build.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apercus
+  cancel-in-progress: false
+
+jobs:
+  apercus:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Installer cairo et les dépendances
+        run: |
+          sudo apt-get install -y -qq libcairo2 > /dev/null
+          python3 -m pip install -q -r requirements.txt
+      - name: Préparer les aperçus et regénérer le site
+        run: |
+          python3 apercus.py
+          python3 build.py
+      - name: Publier si quelque chose a changé
+        run: |
+          git add -A assets/apercus index.html 404.html verifier.html modules sitemap.xml robots.txt
+          if git diff --cached --quiet; then
+            echo "Rien n'a changé."
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Aperçus de partage : saison du $(TZ=Africa/Lubumbashi date +%F)"
+          git push
