@@ -95,7 +95,7 @@ REMPLIR = """x => {
     const trait = document.createRange(); trait.selectNodeContents(nom);
     const trop = () => trait.getBoundingClientRect().width > n.clientWidth * .54;
     nom.style.whiteSpace = 'nowrap';
-    for (let c = 3.6; trop() && c > 2; c -= .1) nom.style.fontSize = `${c}cqw`;
+    for (let c = 3.6; trop() && c > 1.8; c -= .1) nom.style.fontSize = `${c}cqw`;
     return t.scrollHeight <= t.clientHeight && !trop();
   });
 }"""
