@@ -59,7 +59,7 @@ def page(titre, desc, corps, base, chemin, classe="", barre=""):
     onglets = "".join(f'<a href="{ici}#{a}"{" aria-current=true" if classe == "fiche" and a == "modules" else ""}>{ic(i)}<span>{t}</span></a>' for a, i, t in (
         ("contenu", "accueil", "Accueil"), ("modules", "modules", "Modules"), ("parcours", "parcours", "Parcours"), ("tarifs", "tarifs", "Tarifs"), ("contact", "contact", "Contact")))
     url = f"{S['url']}/{chemin}"
-    return f"""<!DOCTYPE html>
+    html = f"""<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -100,6 +100,8 @@ def page(titre, desc, corps, base, chemin, classe="", barre=""):
 </body>
 </html>
 """
+    # Tout lien vers un autre site s'ouvre dans un nouvel onglet : le visiteur garde celui d'AIEB.
+    return re.sub(r'<a (?=[^>]*href="https?://)', '<a target="_blank" rel="noopener" ', html)
 
 
 def y(cx, rx, ry, x):
