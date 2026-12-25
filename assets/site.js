@@ -80,7 +80,6 @@
     document.querySelectorAll('section h2, .buts li, .produit, .nuit .chapo, .mois > li, #questions details, .fin .deux > div, .coches li, .corps details, #certificat p, aside, .suite a').forEach(n => {
       n.classList.add('pret'); vue.observe(n);
     });
-    document.addEventListener('animationend', e => { if (e.target.classList.contains('monte') && !e.pseudoElement) e.target.classList.remove('monte'); });
   }
 
   // Un drapeau ouvre son atelier

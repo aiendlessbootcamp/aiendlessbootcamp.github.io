@@ -3,7 +3,7 @@
 
 Un module = un fichier data/modules/<code>.json. Les pages HTML sont générées : ne pas les modifier à la main.
 """
-import hashlib, json, math, random, re
+import hashlib, json, math, random
 from html import escape as e
 from pathlib import Path
 from urllib.parse import quote
@@ -110,7 +110,7 @@ def carte(t, c, i):
     else:
         lien = f'href="#modules" data-filtre="{c["lien"]}"'
     rec = c.get("recommande")
-    return (f'<li class="carte" style="--i:{i}">' + ('<span class="badge">Recommandé</span>' if rec else "")
+    return (f'<li class="carte {("blanc", "bleu", "orange")[i]}" style="--i:{i}">' + ('<span class="badge">Recommandé</span>' if rec else "")
             + f'<h4>{c["nom"]}</h4><p class="montant">{c["prix"]}</p><p class="detail">{c["detail"]}</p>'
             f'<ul>{"".join(f'<li style="--j:{j}">{x}</li>' for j, x in enumerate(c["inclus"]))}</ul><a class="btn" {lien}>{c["action"]}</a></li>')
 
@@ -133,25 +133,19 @@ def boutons(m):
 COHORTE = '<span data-cohorte>le premier lundi de chaque mois</span>'
 
 
-def titre_visuel(t):
-    """Titre anglais sur deux tons, comme sur les visuels Fondeka."""
-    if g := re.fullmatch(r"(.+) (CEFR \w\d)", t):
-        return f"<em>{g[2]}</em>{e(g[1])}"
-    if g := re.fullmatch(r"(Advanced) (.+)", t):
-        return f"{e(g[2])}<em>{g[1]}</em>"
-    if g := re.fullmatch(r"(.+?) (Fundamentals|with \w+|for Enterprises)", t):
-        return f"{e(g[1])}<em>{g[2]}</em>"
-    return e(t)
+COULEURS = {"technique": "bleu", "entreprise": "orange", "education": "blanc"}
 
 
 def produit(m):
-    f = S["familles"][m["famille"]]["nom"]
+    """Carte d'un module, sur le modèle des cartes de tarifs ; une couleur par famille."""
     h = "mentorat" if m["code"] == "ES001A" else "pratique"
-    return (f'<li class="produit" data-famille="{m["famille"]}">'
-            f'<div class="visuel" aria-hidden="true"><span class="fam">{f}</span><span class="pastille"><img src="assets/monogramme-blanc.png" alt=""></span>'
-            f'<div class="vt{' haut' if ' CEFR ' in m['titre_en'] else ''}"><p class="t" lang="en">{titre_visuel(m["titre_en"])}</p><p class="v">{len(m["ateliers"])} ateliers<br>{m["heures"]} h de {h}</p></div><span class="c">{m["code"]}</span></div>'
-            f'<div class="infos"><h3><a href="modules/{m["code"].lower()}.html">{e(m["titre"])}</a></h3><p>{e(m["resume"])}</p>'
-            f'<div class="bas"><b>{m["prix_usd"]} $</b><span class="voir" aria-hidden="true">Découvrir</span></div></div></li>')
+    inclus = [f"{len(m['ateliers'])} ateliers", f"{m['heures']} h de {h}", f"{m['duree'].capitalize()}, en ligne", "Projet et certificat"]
+    return (f'<li class="carte produit {COULEURS[m["famille"]]}" data-famille="{m["famille"]}">'
+            f'<p class="entete"><span>{S["familles"][m["famille"]]["nom"]}</span><span class="code">{m["code"]}</span></p>'
+            f'<h3><a href="modules/{m["code"].lower()}.html">{e(m["titre"])}</a></h3>'
+            f'<p class="montant" data-compte>{m["prix_usd"]} $</p><p class="detail">{e(m["resume"])}</p>'
+            f'<ul>{"".join(f'<li style="--j:{j}">{x}</li>' for j, x in enumerate(inclus))}</ul>'
+            f'<span class="btn" aria-hidden="true">Découvrir</span></li>')
 
 
 def accueil():

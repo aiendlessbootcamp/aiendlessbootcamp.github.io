@@ -78,37 +78,7 @@ section{padding:88px 0}
 .filtres button:hover{border-color:var(--bleu)}
 .filtres [aria-pressed=true]{background:var(--bleu);border-color:var(--bleu);color:#fff}
 .note{margin-top:20px;color:var(--ardoise);font-size:1.1rem}
-/* Modules en cartes : le visuel reprend celui de la boutique */
 .produits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:32px}
-.produit{position:relative;display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 10px 30px -14px rgba(1,34,138,.35);transition:transform .3s cubic-bezier(.2,.8,.3,1),box-shadow .3s}
-.produit:hover,.produit:focus-within{transform:translateY(-8px);box-shadow:0 26px 44px -18px rgba(1,34,138,.5)}
-.visuel{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1;background:#01228A;color:#fff}
-.visuel::before,.visuel::after{content:"";position:absolute;z-index:-1;border-radius:50%;transition:transform .6s cubic-bezier(.2,.8,.3,1)}
-.visuel::before{width:46%;aspect-ratio:1;left:-22%;top:-22%;background:#1F3F9E}
-.visuel::after{width:74%;aspect-ratio:1;right:-22%;top:74%;background:linear-gradient(120deg,#FA9253,#FFC27F);box-shadow:0 0 0 1.5px #fff}
-.produit:hover .visuel::before,.produit:focus-within .visuel::before{transform:scale(1.35)}
-.produit:hover .visuel::after,.produit:focus-within .visuel::after{transform:translateY(-9%)}
-.fam{position:absolute;right:7%;top:6%;font-size:max(12px,5cqw);font-weight:500}
-.pastille{position:absolute;right:7%;top:17%;width:17%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:linear-gradient(140deg,#FA9253,#FFC27F);box-shadow:0 0 0 2.2cqw rgba(255,255,255,.12);transition:transform .6s cubic-bezier(.2,.8,.3,1)}
-.pastille img{width:62%}
-.produit:hover .pastille,.produit:focus-within .pastille{transform:scale(1.14)}
-.vt{position:absolute;left:8%;right:8%;top:37%}
-.vt.haut{top:30%}
-.vt .t{font:700 8.4cqw/1.12 var(--titre);letter-spacing:-.01em}
-.vt em{display:block;font-style:normal;color:#FFB76D}
-.vt .v{margin-top:4cqw;font-size:max(12px,5cqw);line-height:1.45}
-.visuel .c{position:absolute;left:8%;bottom:7%;font-size:max(12px,5cqw);font-weight:600}
-.infos{display:flex;flex-direction:column;flex:1;padding:20px 20px 20px}
-.infos h3{font-size:1.15rem;line-height:1.25}
-.infos h3 a{color:var(--marine);text-decoration:none}
-.infos h3 a::after{content:"";position:absolute;inset:0;border-radius:20px}
-.infos h3 a:focus-visible{outline:0}
-.infos h3 a:focus-visible::after{outline:3px solid var(--orange);outline-offset:-3px}
-.infos p{margin:8px 0 18px;color:var(--ardoise);font-size:16px;line-height:1.45}
-.bas{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
-.bas b{font:700 1.5rem/1 var(--titre);color:var(--marine);white-space:nowrap}
-.voir{padding:9px 14px;border-radius:10px;background:var(--bleu);color:#fff;font-size:16px;font-weight:600;transition:background .2s}
-.produit:hover .voir{background:var(--nuit)}
 
 .nuit{background:var(--nuit);color:#fff}
 .nuit h2{color:#fff}
@@ -128,26 +98,42 @@ section{padding:88px 0}
 /* Trois couleurs de la marque : blanc, bleu vif (offre recommandée), orange des catalogues */
 .carte{--texte-doux:#4A5568;--coche:var(--bleu);--disque:#E3EBFF;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;padding:36px 32px 32px;border-radius:20px;background:#fff;color:var(--marine);box-shadow:0 10px 30px -14px rgba(1,34,138,.35);transition:transform .3s cubic-bezier(.2,.8,.3,1),box-shadow .3s}
 .carte::before{content:"";position:absolute;z-index:-1;width:210px;height:210px;right:-80px;top:-90px;border-radius:50%;background:var(--disque);transition:transform .6s cubic-bezier(.2,.8,.3,1)}
-.carte:nth-child(2){--texte-doux:#DCE6FF;--coche:#FFC56B;--disque:#2C5BEB;background:linear-gradient(165deg,#0A41E6,#0637D2 55%,#0329A8);color:#fff}
-.carte:nth-child(3){--texte-doux:#33304A;--coche:var(--nuit);--disque:#FFD08A;background:linear-gradient(150deg,#FF9457,#FFB95C)}
+.bleu{--texte-doux:#DCE6FF;--coche:#FFC56B;--disque:#2C5BEB;background:linear-gradient(165deg,#0A41E6,#0637D2 55%,#0329A8);color:#fff}
+.orange{--texte-doux:#33304A;--coche:var(--nuit);--disque:#FFD08A;background:linear-gradient(150deg,#FF9457,#FFB95C)}
 .carte:hover,.carte:focus-within{transform:translateY(-8px);box-shadow:0 26px 44px -18px rgba(1,34,138,.5)}
 .carte:hover::before,.carte:focus-within::before{transform:scale(1.45)}
 .badge{position:absolute;top:18px;right:18px;padding:4px 12px;border-radius:8px;background:#FFC56B;color:var(--marine);font-size:15px;font-weight:600}
 .carte h4{margin:12px 0 0;font:700 1.25rem/1.2 var(--titre)}
 .montant{margin:8px 0 10px;font:700 clamp(2.4rem,3.8vw,3.2rem)/1.1 var(--titre);letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
-.carte:first-child .montant{color:var(--bleu)}
+.blanc .montant{color:var(--bleu)}
 .detail{color:var(--texte-doux);min-height:3.2em}
 .carte ul{margin:22px 0 28px;flex:1}
 .carte li{position:relative;padding:6px 0 6px 30px}
 .carte li::before{content:"";position:absolute;left:4px;top:11px;width:6px;height:11px;border:solid var(--coche);border-width:0 2.5px 2.5px 0;transform:rotate(42deg)}
 .carte .btn{padding:12px 14px;transition:background .2s,color .2s}
-.carte:first-child .btn{border-color:var(--bleu);color:var(--bleu)}
-.carte:first-child .btn:hover{background:var(--bleu);color:#fff}
-.carte:nth-child(2) .btn{background:#fff;color:var(--nuit)}
-.carte:nth-child(2) .btn:hover{background:#FFC56B;color:var(--marine)}
-.carte:nth-child(3) .btn{background:var(--marine);color:#fff}
-.carte:nth-child(3) .btn:hover{background:var(--nuit)}
+.blanc .btn{border-color:var(--bleu);color:var(--bleu)}
+.blanc .btn:hover,.blanc.produit:hover .btn{background:var(--bleu);color:#fff}
+.bleu .btn{background:#fff;color:var(--nuit)}
+.bleu .btn:hover,.bleu.produit:hover .btn{background:#FFC56B;color:var(--marine)}
+.orange .btn{background:var(--marine);color:#fff}
+.orange .btn:hover,.orange.produit:hover .btn{background:var(--nuit)}
 @media(max-width:400px){.carte h4{margin-top:26px}}
+/* Modules : même carte que les tarifs, une couleur par famille */
+.produit{padding:22px 24px 24px}
+.produit::before{width:170px;height:170px;right:-70px;top:-80px}
+.entete{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:15px;font-weight:500;color:var(--texte-doux)}
+.entete .code{font-weight:600;color:var(--marine)}
+.bleu .entete .code{color:#fff}
+.produit h3{margin:22px 0 0;font-size:1.25rem;line-height:1.2;text-wrap:wrap}
+.produit h3 a{color:inherit;text-decoration:none}
+.produit h3 a::after{content:"";position:absolute;inset:0;border-radius:20px}
+.produit h3 a:focus-visible{outline:0}
+.produit h3 a:focus-visible::after{outline:3px solid var(--marine);outline-offset:-6px}
+.bleu h3 a:focus-visible::after{outline-color:#fff}
+.produit .montant{font-size:2.6rem}
+.produit .detail{font-size:16px;line-height:1.45;min-height:0}
+.produit ul{margin:16px 0 22px;flex:none}
+.produit .btn{margin-top:auto}
 /* Entrée : les cartes montent l'une après l'autre, puis les coches se posent */
 .attente .carte{opacity:0}
 .entree .carte{animation:monter .6s cubic-bezier(.2,.8,.3,1) backwards;animation-delay:calc(var(--i)*.11s)}
@@ -156,6 +142,7 @@ section{padding:88px 0}
 .pret{opacity:0}
 .monte{animation:monter .6s cubic-bezier(.2,.8,.3,1) backwards;animation-delay:calc(var(--i,0)*.08s)}
 .mois .monte{animation-name:derouler;animation-duration:.8s;animation-delay:calc(var(--i,0)*.45s)}
+.produit.monte li::before{animation:cocher .35s cubic-bezier(.3,1.6,.5,1) backwards;animation-delay:calc(var(--i,0)*.08s + .3s + var(--j)*.07s)}
 .coches .monte::before{animation:cocher .35s cubic-bezier(.3,1.6,.5,1) backwards;animation-delay:calc(var(--i,0)*.08s + .3s)}
 details[open]>p,details[open]>dl{animation:deplier .35s cubic-bezier(.2,.8,.3,1)}
 .buts strong,.buts span{display:block;transition:transform .3s cubic-bezier(.2,.8,.3,1),color .2s}
@@ -266,11 +253,12 @@ footer a{color:#fff;display:inline-block;padding:8px 0;margin-right:20px}
   .buts ul,.deux,.mois{grid-template-columns:minmax(0,1fr)}
   .mois li,.mois li+li{border-radius:16px}
   .produits{gap:14px}
-  .infos{padding:14px}
-  .infos h3{font-size:.97rem}
-  .infos p,.voir{display:none}
-  .bas{padding-top:10px}
-  .bas b{font-size:1.25rem}
+  .produit{padding:16px 14px 14px}
+  .entete{font-size:13px}
+  .produit h3{font-size:1rem;margin-top:16px}
+  .produit .montant{font-size:1.9rem}
+  .produit .detail,.produit ul{display:none}
+  .produit .btn{min-height:44px;padding:8px}
   .actions .btn{flex:1 1 100%}
   aside .actions .btn{flex:none}
   .drapeau{padding:4px 12px;font-size:15px;min-height:40px}
@@ -278,9 +266,8 @@ footer a{color:#fff;display:inline-block;padding:8px 0;margin-right:20px}
   details dl{padding:4px 0 20px}
 }
 @media(min-width:961px) and (max-width:1180px){.produits{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(min-width:351px) and (max-width:560px){.vt .v{display:none}}
-@media(min-width:351px) and (max-width:389px){.infos{padding:12px 10px}.infos h3{font-size:.9rem}}
+@media(min-width:351px) and (max-width:389px){.produit{padding:14px 10px 10px}.produit h3{font-size:.93rem}.entete{font-size:12px}}
 @media(max-width:350px){.produits{grid-template-columns:minmax(0,1fr)}}
 @media print{.pret,.attente .carte{opacity:1}}
 @media(max-width:380px){.accueil .drapeau{padding:4px 8px;font-size:13px}.top nav{gap:14px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.produit:hover,.produit:focus-within,.produit:hover .pastille,.produit:hover .visuel::before,.produit:hover .visuel::after,.buts a:hover strong,.buts a:hover span{transform:none}.carte,.carte::before,.carte li::before{animation:none!important;transition:none}.carte:hover,.carte:focus-within,.carte:hover::before,.carte:focus-within::before{transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.buts a:hover strong,.buts a:hover span{transform:none}.carte,.carte::before,.carte li::before{animation:none!important;transition:none}.carte:hover,.carte:focus-within,.carte:hover::before,.carte:focus-within::before{transform:none}}
