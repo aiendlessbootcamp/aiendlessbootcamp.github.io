@@ -383,7 +383,10 @@ for m in MODS:
 <p class="aide">Un doute&nbsp;? Écrivez-nous à <a href="mailto:{S['email']}">{S['email']}</a>. Le nom saisi reste sur votre appareil.</p></div></div>
 <script>const MODULES = {json.dumps({m["code"]: m["titre_en"] for m in MODS}, ensure_ascii=False)}</script>
 <script src="assets/verifier.js?v={V}" defer></script>""", "", "verifier.html"), "utf-8")
+(R / "confidentialite.html").write_text(page("Vos données | AI Endless Bootcamp", "Ce qu’AI Endless Bootcamp recueille, pourquoi, combien de temps, et comment le corriger ou le faire supprimer.",
+    (R / "data/confidentialite.html").read_text("utf-8").replace("{{email}}", S["email"]), "", "confidentialite.html"), "utf-8")
 urls = [""] + [f"modules/{m['code'].lower()}.html" for m in MODS]
+urls.append("confidentialite.html")
 (R / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"<url><loc>{S['url']}/{u}</loc></url>\n" for u in urls) + "</urlset>\n", "utf-8")
 (R / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {S['url']}/sitemap.xml\n", "utf-8")
