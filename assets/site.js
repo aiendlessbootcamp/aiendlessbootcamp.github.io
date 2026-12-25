@@ -32,6 +32,12 @@
     });
   };
   document.querySelectorAll('[data-filtre]').forEach(b => b.addEventListener('click', () => filtrer(b.dataset.filtre)));
+  // Choisie en plein défilement, une catégorie se lit depuis son premier module
+  document.querySelectorAll('.flottant button').forEach(b => b.addEventListener('click', () => {
+    const f = b.closest('.flottant'), debut = document.querySelector('.produits').getBoundingClientRect().top + scrollY;
+    const y = debut - parseFloat(getComputedStyle(f).top) - f.offsetHeight - 20;
+    if (scrollY > y) scrollTo({ top: y, behavior: 'instant' });
+  }));
 
   // Tarifs : un public à la fois
   let vu = calme;

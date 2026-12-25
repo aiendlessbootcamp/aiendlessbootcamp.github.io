@@ -246,7 +246,8 @@ def accueil():
 </div></section>
 
 <section id="modules"><div class="wrap">
-  <div class="tete"><h2>Nos {len(MODS)} modules</h2><div class="filtres" role="group" aria-label="Filtrer les modules">{filtres}</div></div>
+  <h2>Nos {len(MODS)} modules</h2>
+  <div class="flottant"><div class="filtres" role="group" aria-label="Filtrer les modules">{filtres}</div></div>
   <p class="note" id="note-modules" aria-live="polite">{tout}</p>
   <ul class="produits">{produits}</ul>
 </div></section>
