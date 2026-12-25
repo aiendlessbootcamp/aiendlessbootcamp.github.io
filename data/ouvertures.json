@@ -18,6 +18,15 @@
     "complement": "Commencez l’année par la pratique. Prochaine cohorte : {cohorte}."
   },
   {
+    "nom": "Saison 1 : prenez votre élan",
+    "du": "2027-01-11",
+    "au": "2027-02-28",
+    "image": "assets/saisons/2027-s1-elan.webp",
+    "titre": "Prenez votre élan.",
+    "texte": "Des modules courts, un mentor et des cas réels, pour bâtir des solutions qui améliorent l’économie locale.",
+    "complement": "Prochaine cohorte : {cohorte}."
+  },
+  {
     "nom": "Le reste de l'année",
     "decor": "nuit",
     "titre": "Apprendre l’IA, par la pratique.",

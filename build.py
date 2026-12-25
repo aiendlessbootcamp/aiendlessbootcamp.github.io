@@ -178,6 +178,11 @@ def scene_fetes(cle):
         f'<div class="pied" style="left:{x}%;bottom:{y(*droite, x) - 3:.1f}%">{sapin()}</div></div>')
 
 
+def scene_image(chemin):
+    """Visuel de saison sans texte (16:9, personnages à droite) sous un ciel qui bouge."""
+    return f'<img class="saison" src="{e(chemin)}" alt="" loading="lazy">' + ciel_fetes(), ""
+
+
 SCENES = {"nuit": scene_nuit, "fetes": scene_fetes, "aucun": lambda cle: ("", "")}
 
 
@@ -185,11 +190,10 @@ def ouverture(rang, o):
     """Une ouverture de data/ouvertures.json. Sans dates, elle s'affiche quand aucune ouverture datée n'est en cours."""
     dates = f' data-du="{o["du"]}" data-au="{o["au"]}" hidden' if "du" in o else ""
     decor = "image" if o.get("image") else o["decor"]
-    fond = f""" style="--photo:url('{e(o['image'])}')\"""" if o.get("image") else ""
-    ciel, scene = SCENES.get(decor, SCENES["aucun"])(f"s{rang}-")
+    ciel, scene = scene_image(o["image"]) if decor == "image" else SCENES.get(decor, SCENES["aucun"])(f"s{rang}-")
     titre = re.sub(r" ([!?])", r"&nbsp;\1", e(o["titre"])).replace("par la pratique", "par&nbsp;la&nbsp;pratique")
     plus = f'<p class="chapo plus">{e(o["complement"]).replace(" :", "&nbsp;:").replace("{cohorte}", COHORTE)}</p>' if o.get("complement") else ""
-    return f"""<div class="hero s-{decor}"{fond}{dates}>{ciel}<div class="wrap">
+    return f"""<div class="hero s-{decor}"{dates}>{ciel}<div class="wrap">
   <h1>{titre}</h1>
   {plus}<p class="chapo">{e(o["texte"])}</p>
   <div class="actions"><a class="btn plein" href="#modules">Choisir mon module</a><a class="btn vide" href="#tarifs">Voir les tarifs</a></div>
@@ -203,7 +207,7 @@ CHOIX = """<script>{
   const t = new Date(), j = [t.getFullYear(), t.getMonth() + 1, t.getDate()].map(n => String(n).padStart(2, '0')).join('-');
   const o = [...document.querySelectorAll('.hero')], jour = o.find(n => n.dataset.du <= j && j <= n.dataset.au);
   if (jour) o.forEach(n => { n.hidden = n !== jour; });
-  if (jour?.classList.contains('s-fetes')) document.querySelector('meta[name=theme-color]').content = '#01228A';
+  if (jour?.matches('.s-fetes, .s-image')) document.querySelector('meta[name=theme-color]').content = '#01228A';
 }</script>"""
 
 

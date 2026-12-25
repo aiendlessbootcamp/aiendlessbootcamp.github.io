@@ -11,6 +11,7 @@
   bloc('jour', d.getDate());
   bloc('semaine', d.toLocaleDateString('fr-FR', { weekday: 'long' }));
   document.querySelectorAll('[data-cohorte]').forEach(n => { n.textContent = txt; });
+  document.querySelectorAll('.plus [data-cohorte]').forEach(n => { n.textContent = txt.replace(t, t.replace(/(^| )\p{L}/gu, c => c.toUpperCase())); });
 
   const calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const monter = (n, i) => {

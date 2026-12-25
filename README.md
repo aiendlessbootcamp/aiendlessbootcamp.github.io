@@ -17,7 +17,7 @@ La première section de l'accueil change selon la date. Tout est dans `data/ouve
 - `titre`, `texte`, `complement` (paragraphe mis en avant au-dessus du texte, facultatif). `{cohorte}` est remplacé par la date du prochain départ.
 - `du` et `au` (AAAA-MM-JJ, inclus) : la période d'affichage. L'ouverture sans dates s'affiche le reste de l'année ; il en faut une.
 - `decor` : `nuit` (lune, dunes et drapeaux), `fetes` (sapin, boule de Noël et cadeau) ou `aucun`. Un nouveau décor s'ajoute dans `SCENES`, dans `build.py`.
-- `image` : à la place du décor, une photo ou un visuel sans texte en fond, par exemple `assets/ouvertures/rentree.jpg`.
+- `image` : à la place du décor, un visuel de saison sans texte, au format 16:9 avec les personnages à droite, par exemple `assets/saisons/2027-s1-elan.webp`.
 
 Lancer ensuite `python3 build.py`.
 

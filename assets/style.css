@@ -289,13 +289,13 @@ footer a{color:#fff;display:inline-block;padding:8px 0;margin-right:20px}
 /* Ouvertures de l'accueil : textes et dates dans data/ouvertures.json */
 .hero .plus{color:#fff;font-weight:600}
 .hero .plus+.chapo{margin-top:14px}
-.plus [data-cohorte]{white-space:nowrap;text-transform:capitalize}
+.accueil .hero .chapo{text-wrap:balance}
 .accueil .s-fetes{background:var(--nuit)}
-.accueil:has(.s-fetes:not([hidden])) .brand img{border-radius:50%;box-shadow:0 0 0 2px #fff}
+.accueil:has(:is(.s-fetes,.s-image):not([hidden])) .brand img{border-radius:50%;box-shadow:0 0 0 2px #fff}
 .s-fetes h1{max-width:6.4em!important}
 .accueil .s-fetes .chapo{max-width:min(31em,44vw)}
-.s-fetes .plein{background:#FFB76D;color:var(--marine)}
-.s-fetes .plein:hover{background:#fff}
+:is(.s-fetes,.s-image) .plein{background:#FFB76D;color:var(--marine)}
+:is(.s-fetes,.s-image) .plein:hover{background:#fff}
 .ciel{position:absolute;inset:0;width:100%;height:100%}
 .accueil .s-fetes .collines{margin-top:36px}
 .accueil .s-fetes .collines ellipse{stroke:#fff;stroke-width:3px}
@@ -306,7 +306,13 @@ footer a{color:#fff;display:inline-block;padding:8px 0;margin-right:20px}
 .boule span{position:relative;display:grid;place-items:center;aspect-ratio:1;border-radius:50%;background:linear-gradient(45deg,#FF7A3C,#FFCE81)}
 .boule span::before{content:"";position:absolute;left:41%;top:-8%;width:18%;height:12%;border-radius:4px;background:#fff}
 .boule img{width:68%}
-.accueil .s-image{min-height:min(820px,92svh);padding-bottom:120px;background:linear-gradient(90deg,rgba(1,20,84,.9),rgba(1,20,84,.25)),var(--photo) center/cover}
+/* Visuel de saison : le haut de l'image se fond dans la nuit, les personnages restent à droite du texte */
+.accueil .s-image{min-height:min(56vw,96svh);padding-bottom:120px;background:#01248E}
+.saison{position:absolute;right:0;bottom:0;width:100%;aspect-ratio:16/9;-webkit-mask:linear-gradient(transparent,#000 22%);mask:linear-gradient(transparent,#000 22%)}
+.s-image .ciel{-webkit-mask:linear-gradient(90deg,#000 34%,transparent 46%);mask:linear-gradient(90deg,#000 34%,transparent 46%)}
+.accueil .s-image h1{max-width:6.4em}
+.accueil .s-image .chapo{max-width:min(25em,42vw)}
+@media(min-width:761px) and (max-width:920px){.s-image .actions{flex-direction:column;width:36vw}}
 
 /* Page d'un module : ouverture claire, illustration et progression */
 .fiche .hero{padding:124px 0 80px;background:linear-gradient(#E3EBFB,#F6F8FD);color:var(--marine)}
@@ -446,6 +452,10 @@ footer a{color:#fff;display:inline-block;padding:8px 0;margin-right:20px}
   .accueil .s-fetes .chapo{max-width:none}
   .ciel{top:auto;height:325px}
   .accueil .s-fetes .collines{height:335px;margin-top:0}
+  .accueil .s-image{min-height:0;padding-bottom:86vw}
+  .accueil .s-image .chapo{max-width:none}
+  .saison{right:auto;left:-75vw;width:175vw;max-width:none}
+  .s-image .ciel{top:0;-webkit-mask:none;mask:none}
   .pied{width:156px;margin-left:-10px}
   .boule{top:auto;bottom:158px;left:9%;width:88px}
   .boule i{height:56px}
