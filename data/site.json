@@ -20,14 +20,15 @@
     "tensorflow": {"id": "Qo0aGl", "publie": true, "bouton": "Tester votre niveau"},
     "tensorflow-avance": {"id": "9NlgeK", "publie": true, "bouton": "Tester votre niveau"},
     "pytorch": {"id": "e5EjbJ", "publie": true, "bouton": "Tester votre niveau"},
-    "pytorch-avance": {"id": "WJ0k4L", "publie": true, "bouton": "Tester votre niveau"}
+    "pytorch-avance": {"id": "WJ0k4L", "publie": true, "bouton": "Tester votre niveau"},
+    "reseau": {"id": "", "publie": false, "bouton": "Tester votre niveau"}
   },
   "familles": {
     "technique": {"nom": "Technique", "phrase": "Comprendre et construire des modèles d’IA."},
     "entreprise": {"nom": "Entreprise", "phrase": "Mettre l’IA au travail dans vos équipes."},
     "education": {"nom": "Éducation", "phrase": "Réussir votre mémoire et parler anglais."}
   },
-  "ordre": ["T001A","T002A","T003A","T004A","T004B","T005A","T005B","B001A","B003A","B003B","B004A","B004B","B007A","ES001A","E006A1","E006A2","E006B1","E006B2","E006C1","E006C2"],
+  "ordre": ["T001A","T002A","T003A","T004A","T004B","T005A","T005B","T008A1","T008A2","T008A3","B001A","B003A","B003B","B004A","B004B","B007A","ES001A","E006A1","E006A2","E006B1","E006B2","E006C1","E006C2"],
   "objectifs": [
     ["Finir mon mémoire et réussir ma soutenance", "ES001A"],
     ["Construire mon premier modèle d’IA", "T001A"],

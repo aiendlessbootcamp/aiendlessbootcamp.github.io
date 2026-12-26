@@ -1,0 +1,92 @@
+{
+  "code": "T008A3",
+  "famille": "technique",
+  "titre": "Réseaux d’entreprise, sécurité et automatisation (CCNA 3)",
+  "titre_en": "Enterprise Networking, Security and Automation, CCNA 3",
+  "resume": "Routez avec OSPF, sécurisez, reliez des sites distants et automatisez le réseau.",
+  "pour_qui": "Ceux qui ont suivi T008A2 et visent la certification CCNA.",
+  "heures": 20,
+  "duree": "4 semaines",
+  "prix_usd": 120,
+  "fondeka": "",
+  "formulaire": "reseau",
+  "suite": null,
+  "objectifs": [
+    "Router un réseau d’entreprise : Configurer et vérifier le routage dynamique OSPF.",
+    "Sécuriser l’accès : Filtrer le trafic avec des listes de contrôle d’accès et traduire les adresses avec NAT.",
+    "Relier des sites distants : Comprendre les liaisons étendues, les VPN et la qualité de service.",
+    "Administrer et automatiser : Superviser le réseau, découvrir la virtualisation et piloter les équipements par API."
+  ],
+  "ateliers": [
+    {
+      "titre": "Routage dynamique avec OSPF",
+      "points": [
+        {
+          "titre": "Comment les routeurs apprennent les routes",
+          "texte": "Pourquoi un protocole de routage remplace des dizaines de routes saisies à la main ?"
+        },
+        {
+          "titre": "Configurer OSPF",
+          "texte": "Comment mettre en place et vérifier OSPF sur un réseau à plusieurs routeurs ?"
+        },
+        {
+          "titre": "Réseaux et réalité locale",
+          "texte": "Comment relier les agences d’une banque ou d’une entreprise minière ?"
+        }
+      ]
+    },
+    {
+      "titre": "Sécurité du réseau",
+      "points": [
+        {
+          "titre": "Menaces et principes de défense",
+          "texte": "Quelles menaces visent un réseau d’entreprise et comment les classer ?"
+        },
+        {
+          "titre": "Listes de contrôle d’accès",
+          "texte": "Comment autoriser ce qui doit passer et bloquer le reste ?"
+        },
+        {
+          "titre": "NAT",
+          "texte": "Comment des centaines de postes partagent-ils quelques adresses publiques ?"
+        }
+      ]
+    },
+    {
+      "titre": "Réseaux étendus, VPN et qualité de service",
+      "points": [
+        {
+          "titre": "Liaisons étendues",
+          "texte": "Comment une entreprise relie-t-elle ses sites, d’une ville à l’autre ?"
+        },
+        {
+          "titre": "VPN",
+          "texte": "Comment faire passer un trafic privé et chiffré par Internet ?"
+        },
+        {
+          "titre": "Qualité de service",
+          "texte": "Comment donner la priorité à la voix et à la vidéo quand la bande passante est rare ?"
+        }
+      ]
+    },
+    {
+      "titre": "Administration, virtualisation et automatisation",
+      "points": [
+        {
+          "titre": "Superviser le réseau",
+          "texte": "Comment suivre l’état des équipements avec la journalisation, l’heure réseau et la supervision ?"
+        },
+        {
+          "titre": "Virtualisation et réseaux pilotés par logiciel",
+          "texte": "Que changent les contrôleurs et le cloud dans la façon de construire un réseau ?"
+        },
+        {
+          "titre": "Automatiser et préparer l’examen",
+          "texte": "Comment piloter des équipements par API, puis se préparer à l’examen CCNA ?"
+        }
+      ]
+    }
+  ],
+  "examen": "CCNA 200-301 de Cisco",
+  "depart": "Date annoncée bientôt"
+}

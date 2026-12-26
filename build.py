@@ -374,7 +374,7 @@ def fiche(m):
   <aside><dl>
     <div class="prix"><dt>Prix</dt><dd><b data-compte>{m['prix_usd']} $</b><span>par personne</span></dd></div>
     <div><dt>Volume</dt><dd>{h}, sur {m['duree']}</dd></div>
-    <div><dt>Prochain départ</dt><dd>{COHORTE}</dd></div>
+    <div><dt>Prochain départ</dt><dd>{e(m['depart']) if m.get('depart') else COHORTE}</dd></div>
     <div class="large"><dt>Format</dt><dd>En ligne, 15 personnes au maximum</dd></div>
     <div class="large"><dt>Pour qui</dt><dd>{e(m['pour_qui'])}</dd></div>
   </dl><div class="actions">{boutons(m)}</div></aside>
