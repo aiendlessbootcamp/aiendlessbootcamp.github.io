@@ -157,6 +157,18 @@ def memoire():
     return s + trace("M200 46L262 54V88", "sa", 4) + rond(262, 92, 6, "fa")
 
 
+def reseau(niveau):
+    """Série CCNA : un routeur, deux commutateurs et leurs postes ; le badge donne le niveau."""
+    r, sw, postes = (176, 52), ((92, 120), (260, 120)), [(52, 182), (116, 182), (220, 182), (284, 182)]
+    s = "".join(ligne(*r, x + 30, y, "sc", 3) for x, y in sw)
+    s += "".join(ligne(sw[i // 2][0] + 30, sw[i // 2][1] + 24, x + 16, y, "sc", 2.5) for i, (x, y) in enumerate(postes))
+    s += trace(f"M{postes[0][0] + 16} {postes[0][1]}L{sw[0][0] + 30} {sw[0][1] + 24}L{r[0]} {r[1]}L{sw[1][0] + 30} {sw[1][1]}L{postes[3][0] + 16} {postes[3][1]}", "sb", 5)
+    s += "".join(boite(x, y, 60, 24, "fa", 7) + "".join(rond(x + 12 + k * 12, y + 12, 3, "fd") for k in range(4)) for x, y in sw)
+    s += "".join(boite(x, y, 32, 24, "fc", 5) for x, y in postes)
+    s += rond(*r, 22, "fb") + '<path d="M164 46H188M182 40L188 46L182 52M188 58H164M170 52L164 58L170 64" class="sd" stroke-width="3"/>'
+    return s + boite(318, 34, 56, 44, "fb", 14) + mot(346, 64, f"N{niveau}", "ft", 24)
+
+
 MOTIFS = {
     "T001A": regression, "T002A": neurones, "T003A": graphiques, "T004A": logistique, "T004B": attention, "T005A": descente, "T005B": convolution,
     "B001A": maturite, "B003A": candidatures, "B003B": equipes, "B004A": tableur, "B004B": anomalie, "B007A": agents, "ES001A": memoire,
@@ -165,7 +177,7 @@ MOTIFS = {
 
 def illustration(code):
     """Dessin du module ; un nouveau module sans dessin reçoit le réseau de neurones."""
-    d = langue(code[4:]) if code.startswith("E006") else MOTIFS.get(code, neurones)()
+    d = langue(code[4:]) if code.startswith("E006") else reseau(code[-1]) if code.startswith("T008") else MOTIFS.get(code, neurones)()
     return f'<svg class="dessin" viewBox="0 0 {L} {H}" aria-hidden="true">{d}</svg>'
 
 

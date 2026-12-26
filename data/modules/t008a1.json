@@ -1,0 +1,91 @@
+{
+  "code": "T008A1",
+  "famille": "technique",
+  "titre": "Les fondamentaux des réseaux (CCNA 1)",
+  "titre_en": "Networking Fundamentals, CCNA 1",
+  "resume": "Comprenez comment circulent les données et configurez vos premiers routeurs et commutateurs.",
+  "pour_qui": "Étudiants en réseaux et télécoms, techniciens et curieux qui partent de zéro.",
+  "heures": 20,
+  "duree": "4 semaines",
+  "prix_usd": 120,
+  "fondeka": "",
+  "formulaire": "reseau",
+  "suite": "T008A2",
+  "objectifs": [
+    "Expliquer le chemin d’une donnée : Décrire les modèles OSI et TCP/IP et le rôle de chaque couche, du câble à l’application.",
+    "Configurer ses premiers équipements : Mettre en service un commutateur et un routeur, et sécuriser leur accès.",
+    "Concevoir un plan d’adressage : Calculer des sous-réseaux IPv4 et lire un adressage IPv6.",
+    "Construire et dépanner un petit réseau : Relier des postes, vérifier la connectivité et trouver l’origine d’une panne."
+  ],
+  "ateliers": [
+    {
+      "titre": "Architecture des réseaux, modèles OSI et TCP/IP",
+      "points": [
+        {
+          "titre": "Comprendre un réseau de bout en bout",
+          "texte": "Que se passe-t-il entre l’envoi d’un message et son arrivée à l’autre bout du monde ?"
+        },
+        {
+          "titre": "Modèles OSI et TCP/IP",
+          "texte": "Comment les couches se partagent-elles le travail, et pourquoi ce découpage aide à dépanner ?"
+        },
+        {
+          "titre": "Réseaux et réalité locale",
+          "texte": "À quoi ressemble le réseau d’une PME ou d’un campus de Lubumbashi ?"
+        }
+      ]
+    },
+    {
+      "titre": "Ethernet et premiers équipements",
+      "points": [
+        {
+          "titre": "Trames, adresses MAC et commutation",
+          "texte": "Comment un commutateur sait-il à quel poste envoyer chaque trame ?"
+        },
+        {
+          "titre": "Premières commandes d’un routeur et d’un commutateur",
+          "texte": "Comment nommer, configurer et protéger un équipement dès sa mise en service ?"
+        },
+        {
+          "titre": "Réseaux et réalité locale",
+          "texte": "Câblage, coupures de courant, équipements partagés : comment garder un réseau simple et sûr ?"
+        }
+      ]
+    },
+    {
+      "titre": "Adressage IPv4 et IPv6",
+      "points": [
+        {
+          "titre": "Adresses IPv4 et masques",
+          "texte": "Comment lire une adresse, son réseau et son masque sans se tromper ?"
+        },
+        {
+          "titre": "Calcul de sous-réseaux",
+          "texte": "Comment découper un réseau d’entreprise en services, sans gaspiller d’adresses ?"
+        },
+        {
+          "titre": "IPv6, l’adressage de demain",
+          "texte": "Comment lire et attribuer une adresse IPv6, et pourquoi elle arrive partout ?"
+        }
+      ]
+    },
+    {
+      "titre": "Construire et dépanner un petit réseau",
+      "points": [
+        {
+          "titre": "Transport et services",
+          "texte": "TCP, UDP, DNS et DHCP : comment un poste obtient son adresse et trouve un site ?"
+        },
+        {
+          "titre": "Méthode de dépannage",
+          "texte": "Comment trouver une panne avec ping, traceroute et les commandes de vérification ?"
+        },
+        {
+          "titre": "Projet",
+          "texte": "Concevoir, configurer et documenter le réseau d’une petite entreprise sur simulateur."
+        }
+      ]
+    }
+  ],
+  "examen": null
+}

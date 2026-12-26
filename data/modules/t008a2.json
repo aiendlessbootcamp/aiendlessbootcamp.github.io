@@ -1,0 +1,91 @@
+{
+  "code": "T008A2",
+  "famille": "technique",
+  "titre": "Commutation, routage et sans-fil (CCNA 2)",
+  "titre_en": "Switching, Routing and Wireless, CCNA 2",
+  "resume": "Segmentez un réseau en VLAN, rendez-le fiable et sûr, puis ajoutez le Wi-Fi.",
+  "pour_qui": "Ceux qui ont suivi T008A1 ou savent déjà adresser et configurer un petit réseau.",
+  "heures": 20,
+  "duree": "4 semaines",
+  "prix_usd": 120,
+  "fondeka": "",
+  "formulaire": "reseau",
+  "suite": "T008A3",
+  "objectifs": [
+    "Segmenter un réseau : Créer des VLAN, des liaisons trunk et le routage entre VLAN.",
+    "Rendre le réseau fiable : Mettre en place la redondance avec STP, EtherChannel et une passerelle de secours.",
+    "Protéger le réseau local : Distribuer les adresses par DHCP et bloquer les attaques courantes sur les ports.",
+    "Relier et étendre : Configurer un réseau sans fil et des routes statiques, puis dépanner l’ensemble."
+  ],
+  "ateliers": [
+    {
+      "titre": "VLAN et liaisons entre commutateurs",
+      "points": [
+        {
+          "titre": "Pourquoi segmenter",
+          "texte": "Comment séparer la comptabilité, les étudiants et les invités sur le même matériel ?"
+        },
+        {
+          "titre": "Trunks et routage inter-VLAN",
+          "texte": "Comment faire circuler plusieurs VLAN sur un seul câble et les faire communiquer ?"
+        },
+        {
+          "titre": "Réseaux et réalité locale",
+          "texte": "Comment organiser le réseau d’une école ou d’un hôpital qui grandit ?"
+        }
+      ]
+    },
+    {
+      "titre": "Redondance et haute disponibilité",
+      "points": [
+        {
+          "titre": "Spanning Tree",
+          "texte": "Comment éviter qu’une boucle de câbles ne paralyse tout le réseau ?"
+        },
+        {
+          "titre": "EtherChannel",
+          "texte": "Comment additionner plusieurs liaisons pour gagner en débit et en sécurité ?"
+        },
+        {
+          "titre": "Passerelle de secours",
+          "texte": "Que se passe-t-il quand le routeur principal tombe, et comment ne rien perdre ?"
+        }
+      ]
+    },
+    {
+      "titre": "Services et sécurité du réseau local",
+      "points": [
+        {
+          "titre": "DHCPv4 et adressage automatique IPv6",
+          "texte": "Comment attribuer les adresses sans les saisir poste par poste ?"
+        },
+        {
+          "titre": "Sécurité des ports",
+          "texte": "Comment empêcher un appareil inconnu de se brancher sur votre réseau ?"
+        },
+        {
+          "titre": "Réseaux et réalité locale",
+          "texte": "Quelles attaques visent vraiment les réseaux des PME, et comment s’en protéger ?"
+        }
+      ]
+    },
+    {
+      "titre": "Sans-fil et routage statique",
+      "points": [
+        {
+          "titre": "Réseaux sans fil",
+          "texte": "Comment configurer et sécuriser un réseau Wi-Fi d’entreprise ?"
+        },
+        {
+          "titre": "Routes statiques",
+          "texte": "Comment indiquer à un routeur le chemin vers les autres réseaux ?"
+        },
+        {
+          "titre": "Projet",
+          "texte": "Concevoir et configurer le réseau d’un campus sur simulateur, VLAN, redondance et Wi-Fi compris."
+        }
+      ]
+    }
+  ],
+  "examen": null
+}
