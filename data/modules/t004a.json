@@ -1,5 +1,6 @@
 {
-  "code": "T004A",
+  "id": "T004A",
+  "code": "T06-004A",
   "famille": "technique",
   "titre": "Machine Learning avec TensorFlow",
   "titre_en": "Machine Learning with TensorFlow",

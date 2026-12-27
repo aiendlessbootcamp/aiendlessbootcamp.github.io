@@ -4,11 +4,20 @@ Site statique, publié par GitHub Pages sur https://aiendlessbootcamp.github.io.
 
 ## Ajouter ou modifier un module
 
-1. Créer ou modifier `data/modules/<code>.json` (copier un module existant).
-2. Pour un nouveau module, ajouter son code dans la liste `ordre` de `data/site.json`.
+1. Créer ou modifier `data/modules/<id>.json` (copier un module existant).
+2. Pour un nouveau module, ajouter son `id` dans la liste `ordre` de `data/site.json`.
 3. Lancer `python3 build.py`, puis committer. Aucune dépendance à installer.
 
 Les fichiers `index.html`, `404.html`, `modules/*.html`, `sitemap.xml`, `robots.txt` et `assets/apercus/` sont générés : ne pas les modifier à la main.
+
+## Identifiant et code d'un module
+
+Chaque fiche a deux clés :
+
+- `id` : l'identifiant fixe du module (par exemple `T001A`). Il donne le nom du fichier, l'adresse de la page (`modules/t001a.html`), le dessin et l'image d'aperçu. Il ne change jamais, pour que les liens déjà partagés restent valables.
+- `code` : le code public, selon la nomenclature des écoles (par exemple `T06-001A`), affiché sur le site, les aperçus et les certificats. Règle complète : `aieb-catalogs/schools/schools-and-chairs.md`.
+
+`suite`, `ordre` et `objectifs` (dans `data/site.json`) désignent un module par son `id`. `delivrer.py` accepte l'un ou l'autre.
 
 ## Changer l'ouverture de l'accueil
 

@@ -162,7 +162,7 @@ def carte(t, c, i):
 def form_url(m):
     f = S["formulaires"][m["formulaire"]]
     if f["publie"]:
-        return f"https://tally.so/r/{f['id']}?utm_source=site&utm_medium=web&utm_campaign={m['code'].lower()}", f["bouton"]
+        return f"https://tally.so/r/{f['id']}?utm_source=site&utm_medium=web&utm_campaign={m['id'].lower()}", f["bouton"]
     return f"mailto:{S['email']}?subject=Module%20{m['code']}", "Écrire à l’équipe"
 
 
@@ -236,11 +236,11 @@ CHOIX = """<script>{
 
 def produit(m):
     """Carte d'un module, sur le modèle des cartes de tarifs ; une couleur par famille."""
-    h = "mentorat" if m["code"] == "ES001A" else "pratique"
+    h = "mentorat" if m["id"] == "ES001A" else "pratique"
     inclus = [f"{len(m['ateliers'])} ateliers", f"{m['heures']} h de {h}", f"{m['duree'].capitalize()}, en ligne", "Projet et certificat"]
     return (f'<li class="carte produit {COULEURS[m["famille"]]}" data-famille="{m["famille"]}">'
-            f'<div class="visuel">{illustration(m["code"])}</div><p class="entete"><span>{S["familles"][m["famille"]]["nom"]}</span><span class="code">{m["code"]}</span></p>'
-            f'<h3><a href="modules/{m["code"].lower()}.html">{e(m["titre"])}</a></h3>'
+            f'<div class="visuel">{illustration(m["id"])}</div><p class="entete"><span>{S["familles"][m["famille"]]["nom"]}</span><span class="code">{m["code"]}</span></p>'
+            f'<h3><a href="modules/{m["id"].lower()}.html">{e(m["titre"])}</a></h3>'
             f'<p class="montant" data-compte>{m["prix_usd"]} $</p><p class="detail">{e(m["resume"])}</p>'
             f'<ul>{"".join(f'<li style="--j:{j}">{x}</li>' for j, x in enumerate(inclus))}</ul>'
             f'<span class="btn" aria-hidden="true">Découvrir</span></li>')
@@ -285,7 +285,7 @@ def accueil():
     <li class="long"><strong>Semaines 1 à 3</strong><h3>Ateliers pratiques</h3><p>70&nbsp;% de pratique et 30&nbsp;% de théorie, en direct avec un mentor. Chaque séance reste disponible en replay.</p></li>
     <li><strong>Semaine 4</strong><h3>Projet et certificat</h3><p>Vous réalisez un projet concret. Une fois validé, il vous donne droit à votre certificat.</p></li>
   </ol></div>
-  <p class="petit">L’accompagnement mémoire (ES001A) dure deux mois, avec 40 heures de mentorat.</p>
+  <p class="petit">L’accompagnement mémoire (E01-S001A) dure deux mois, avec 40 heures de mentorat.</p>
 </div></section>
 
 <section id="tarifs"><div class="wrap">
@@ -316,7 +316,7 @@ def certificat(m, partenaire=None):
 
     partenaire (facultatif, clé « partenaire » de la fiche du module) : nom, logo, signataire, titre.
     """
-    mentorat = m["code"] == "ES001A"
+    mentorat = m["id"] == "ES001A"
     p = partenaire
     logo = "" if not p else f'<span>avec</span><img src="{e(p["logo"])}" alt="">' if p.get("logo") else f'<span>avec</span><i>{e(p["nom"])}</i>'
     return f"""<div class="certif" role="img" aria-label="Exemple de certificat pour le module {e(m['titre'])}">
@@ -348,8 +348,8 @@ def fiche(m):
     suite = ""
     if m.get("suite"):
         s = M[m["suite"]]
-        suite = f'<section class="suite"><div class="wrap"><h2>Et après&nbsp;?</h2>{cellule(s["code"].lower() + ".html", "modules", e(s["titre"]), e(s["resume"]), COULEURS[s["famille"]])}</div></section>'
-    h = f'{m["heures"]} heures de {"mentorat" if m["code"] == "ES001A" else "pratique"}'
+        suite = f'<section class="suite"><div class="wrap"><h2>Et après&nbsp;?</h2>{cellule(s["id"].lower() + ".html", "modules", e(s["titre"]), e(s["resume"]), COULEURS[s["famille"]])}</div></section>'
+    h = f'{m["heures"]} heures de {"mentorat" if m["id"] == "ES001A" else "pratique"}'
     corps = f"""
 <div class="hero"><div class="wrap">
   <div class="presente">
@@ -359,7 +359,7 @@ def fiche(m):
       <p class="chapo">{e(m['resume'])}</p>
       <div class="actions">{boutons(m)}</div>
     </div>
-    <div class="visuel {COULEURS[m['famille']]}">{illustration(m['code'])}</div>
+    <div class="visuel {COULEURS[m['famille']]}">{illustration(m['id'])}</div>
   </div>
   <ol class="etapes" aria-label="Votre progression">{etapes}<li style="--i:{n + 1}"><a class="etape but" href="#certificat"><b>{ic("certificat")}</b><span>Projet et certificat</span></a></li></ol>
 </div></div>
@@ -383,7 +383,7 @@ def fiche(m):
 """
     u, t = form_url(m)
     barre = f'<div class="barre"><p><b>{m["prix_usd"]} $</b><span>{m["heures"]} h, {m["duree"]}</span></p><a class="btn" href="{e(u)}">{t.replace("Réserver mon cadrage", "Mon cadrage")}</a></div>'
-    return page(f"{m['titre']} ({m['code']}) | AI Endless Bootcamp", m["resume"], corps, "../", f"modules/{m['code'].lower()}.html", "fiche", barre,
+    return page(f"{m['titre']} ({m['code']}) | AI Endless Bootcamp", m["resume"], corps, "../", f"modules/{m['id'].lower()}.html", "fiche", barre,
                 apercu(image_module(m, habillage(JOUR)), f"{m['titre']} ({m['code']}), module AI Endless Bootcamp"))
 
 
@@ -392,7 +392,7 @@ for vieux in (R / "modules").glob("*.html"):
     vieux.unlink()
 (R / "index.html").write_text(accueil(), "utf-8")
 for m in MODS:
-    (R / f"modules/{m['code'].lower()}.html").write_text(fiche(m), "utf-8")
+    (R / f"modules/{m['id'].lower()}.html").write_text(fiche(m), "utf-8")
 (R / "404.html").write_text(page("Page introuvable | AI Endless Bootcamp", "Cette page n’existe pas.",
     '<div class="hero"><div class="wrap"><h1>Cette page n’existe pas.</h1><p class="chapo">Le module a peut-être changé d’adresse. Retrouvez-le dans le catalogue.</p><div class="actions"><a class="btn plein" href="/index.html#modules">Voir les modules</a></div></div></div>', "/", "404.html"), "utf-8")
 (R / "verifier.html").write_text(page("Vérifier un certificat | AI Endless Bootcamp", "Contrôlez l’authenticité d’un certificat AI Endless Bootcamp avec son numéro et le nom inscrit.",
@@ -402,7 +402,7 @@ for m in MODS:
 <label>Prénom et nom du titulaire<input name="nom" required autocomplete="off"></label>
 <button class="btn" type="submit">Vérifier</button><div id="resultat" role="status"></div></form>
 <p class="aide">Un doute&nbsp;? Écrivez-nous à <a href="mailto:{S['email']}">{S['email']}</a>. Le nom saisi reste sur votre appareil.</p></div></div>
-<script>const MODULES = {json.dumps({m["code"]: m["titre_en"] for m in MODS}, ensure_ascii=False)}</script>
+<script>const MODULES = {json.dumps({**{m["id"]: m["titre_en"] for m in MODS}, **{m["code"]: m["titre_en"] for m in MODS}}, ensure_ascii=False)}</script>
 <script src="assets/verifier.js?v={V}" defer></script>""", "", "verifier.html"), "utf-8")
 def vie_privee():
     """Page « Vos données » : l'ouverture de la saison en cours, puis le texte de data/confidentialite.html."""
@@ -419,7 +419,7 @@ def vie_privee():
 
 
 (R / "confidentialite.html").write_text(vie_privee(), "utf-8")
-urls = [""] + [f"modules/{m['code'].lower()}.html" for m in MODS]
+urls = [""] + [f"modules/{m['id'].lower()}.html" for m in MODS]
 urls.append("confidentialite.html")
 (R / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"<url><loc>{S['url']}/{u}</loc></url>\n" for u in urls) + "</urlset>\n", "utf-8")

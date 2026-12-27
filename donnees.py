@@ -9,7 +9,7 @@ OUVERTURES = json.loads((R / "data/ouvertures.json").read_text("utf-8"))
 M = {}
 for f in (R / "data/modules").glob("*.json"):
     d = json.loads(f.read_text("utf-8"))
-    M[d["code"]] = d
+    M[d["id"]] = d  # id : identifiant fixe (ancien code), code : code public de la nomenclature
 absents = set(M) ^ set(S["ordre"])
 if absents:
     raise SystemExit(f"data/site.json « ordre » et data/modules ne correspondent pas : {sorted(absents)}")
@@ -51,4 +51,4 @@ def image_accueil(o):
 
 
 def image_module(m, hab):
-    return f"assets/apercus/modules/{m['code'].lower()}-{hab}.jpg"
+    return f"assets/apercus/modules/{m['id'].lower()}-{hab}.jpg"

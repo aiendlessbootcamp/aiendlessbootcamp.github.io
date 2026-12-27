@@ -1,5 +1,6 @@
 {
-  "code": "T004B",
+  "id": "T004B",
+  "code": "T06-004B",
   "famille": "technique",
   "titre": "Deep Learning avec TensorFlow",
   "titre_en": "Deep Learning with TensorFlow",

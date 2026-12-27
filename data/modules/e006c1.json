@@ -1,5 +1,6 @@
 {
-  "code": "E006C1",
+  "id": "E006C1",
+  "code": "E02-006C1",
   "famille": "education",
   "titre": "Anglais exécutif et fluide",
   "titre_en": "Executive & Fluent English CEFR C1",
@@ -15,7 +16,7 @@
     "Saisir les nuances et l’implicite : Comprendre des textes longs et exigeants et repérer les sous-entendus d’un discours.",
     "Parler avec fluidité et souplesse : S’exprimer couramment sans chercher ses mots et adapter son registre à l’auditoire.",
     "Construire des exposés complets : Analyser des sujets complexes, développer les points clés et conclure avec clarté.",
-    "Produire des écrits exigeants et se certifier : Viser C1 Advanced, IELTS ou TOEFL iBT, puis le module E006C2."
+    "Produire des écrits exigeants et se certifier : Viser C1 Advanced, IELTS ou TOEFL iBT, puis le module E02-006C2."
   ],
   "ateliers": [
     {

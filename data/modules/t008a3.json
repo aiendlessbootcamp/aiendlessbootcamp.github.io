@@ -1,10 +1,11 @@
 {
-  "code": "T008A3",
+  "id": "T008A3",
+  "code": "T06-008A3",
   "famille": "technique",
   "titre": "Réseaux d’entreprise, sécurité et automatisation (CCNA 3)",
   "titre_en": "Enterprise Networking, Security and Automation, CCNA 3",
   "resume": "Routez avec OSPF, sécurisez, reliez des sites distants et automatisez le réseau.",
-  "pour_qui": "Ceux qui ont suivi T008A2 et visent la certification CCNA.",
+  "pour_qui": "Ceux qui ont suivi T06-008A2 et visent la certification CCNA.",
   "heures": 20,
   "duree": "4 semaines",
   "prix_usd": 120,

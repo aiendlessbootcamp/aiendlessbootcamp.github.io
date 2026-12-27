@@ -1,5 +1,6 @@
 {
-  "code": "T005B",
+  "id": "T005B",
+  "code": "T06-005B",
   "famille": "technique",
   "titre": "Deep Learning avec PyTorch",
   "titre_en": "Deep Learning with PyTorch",

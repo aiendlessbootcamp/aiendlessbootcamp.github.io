@@ -19,6 +19,11 @@ ADRESSE = json.loads((R / "data/site.json").read_text("utf-8"))["url"] + "/verif
 ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ"  # sans 0, 1, I, O : pas de confusion à la lecture
 MOIS = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split()
 COLONNES = ["nom", "email", "module", "date", "numero", "verification", "pdf"]
+# Un module se désigne par son code public (T06-001A) ou par son identifiant fixe (T001A, nom de sa page).
+MODULES = {}
+for f in (R / "data/modules").glob("*.json"):
+    d = json.loads(f.read_text("utf-8"))
+    MODULES[d["id"]] = MODULES[d["code"]] = d
 
 
 def empreinte(t):
@@ -56,12 +61,14 @@ def lire(chemin):
         lignes = [{k: (v or "").strip() for k, v in x.items() if k} for x in csv.DictReader(f)]
     erreurs, vus = [], set()
     for i, x in enumerate(lignes, 2):
-        x["module"] = x.get("module", "").upper()
+        m = MODULES.get(x.get("module", "").upper())
+        x["module"] = m["code"] if m else x.get("module", "").upper()
+        x["page"] = m["id"].lower() if m else ""
         if not normal(x.get("nom", "")):
             erreurs.append(f"ligne {i} : nom vide ou sans lettre latine")
         if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", x.get("email", "")):
             erreurs.append(f"ligne {i} : e-mail incorrect")
-        if not (R / f"modules/{x['module'].lower()}.html").exists() or not x["module"]:
+        if not m or not (R / f"modules/{x['page']}.html").exists():
             erreurs.append(f"ligne {i} : module inconnu « {x['module']} »")
         try:
             date.fromisoformat(x.get("date", ""))
@@ -127,7 +134,7 @@ def main():
             x["numero"] = numero(x["module"])
             x["verification"] = ADRESSE + x["numero"]
             x["pdf"] = f"certificat-{x['numero']}.pdf"
-            onglet.goto((R / f"modules/{x['module'].lower()}.html").as_uri())
+            onglet.goto((R / f"modules/{x['page']}.html").as_uri())
             onglet.add_style_tag(content=STYLE)
             tient = onglet.evaluate(REMPLIR, {"nom": x["nom"], "jour": en_clair(x["date"]), "qr": qr(x["verification"]), "numero": x["numero"], "signature": signature})
             if not tient:
