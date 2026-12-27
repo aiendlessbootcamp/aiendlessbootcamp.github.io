@@ -21,7 +21,7 @@
     "tensorflow-avance": {"id": "9NlgeK", "publie": true, "bouton": "Tester votre niveau"},
     "pytorch": {"id": "e5EjbJ", "publie": true, "bouton": "Tester votre niveau"},
     "pytorch-avance": {"id": "WJ0k4L", "publie": true, "bouton": "Tester votre niveau"},
-    "reseau": {"id": "", "publie": false, "bouton": "Tester votre niveau"}
+    "reseau": {"id": "vX28B8", "publie": true, "bouton": "Tester votre niveau"}
   },
   "familles": {
     "technique": {"nom": "Technique", "phrase": "Comprendre et construire des modèles d’IA."},
