@@ -240,7 +240,7 @@ def produit(m):
     inclus = [f"{len(m['ateliers'])} ateliers", f"{m['heures']} h de {h}", f"{m['duree'].capitalize()}, en ligne", "Projet et certificat"]
     return (f'<li class="carte produit {COULEURS[m["famille"]]}" data-famille="{m["famille"]}">'
             f'<div class="visuel">{illustration(m["id"])}</div><p class="entete"><span>{S["familles"][m["famille"]]["nom"]}</span><span class="code">{m["code"]}</span></p>'
-            f'<h3><a href="modules/{m["id"].lower()}.html">{e(m["titre"])}</a></h3>'
+            f'<h3><a href="modules/{m["slug"]}.html">{e(m["titre"])}</a></h3>'
             f'<p class="montant" data-compte>{m["prix_usd"]} $</p><p class="detail">{e(m["resume"])}</p>'
             f'<ul>{"".join(f'<li style="--j:{j}">{x}</li>' for j, x in enumerate(inclus))}</ul>'
             f'<span class="btn" aria-hidden="true">Découvrir</span></li>')
@@ -254,7 +254,7 @@ def accueil():
         f'<button type="button" data-filtre="{k}" data-phrase="{e(v["phrase"])}" aria-pressed="false">{v["nom"]}</button>' for k, v in fam.items())
     dessin = {"ES001A": "memoire", "T001A": "modele", "T003A": "donnees", "B007A": "code", "E006A1": "langue", "B001A": "equipe"}
     buts = "".join(
-        f'<li>{cellule(f"modules/{c.lower()}.html", dessin.get(c, "modules"), e(t), e(M[c]["titre"]), COULEURS[M[c]["famille"]])}</li>' for t, c in S["objectifs"])
+        f'<li>{cellule(f"modules/{M[c]['slug']}.html", dessin.get(c, "modules"), e(t), e(M[c]["titre"]), COULEURS[M[c]["famille"]])}</li>' for t, c in S["objectifs"])
     onglets = "".join(
         f'<button type="button" data-tarif="{t["cle"]}" aria-pressed="{"true" if i == 0 else "false"}">{t["onglet"]}</button>' for i, t in enumerate(S["tarifs"]))
     tarifs = "".join(
@@ -348,7 +348,7 @@ def fiche(m):
     suite = ""
     if m.get("suite"):
         s = M[m["suite"]]
-        suite = f'<section class="suite"><div class="wrap"><h2>Et après&nbsp;?</h2>{cellule(s["id"].lower() + ".html", "modules", e(s["titre"]), e(s["resume"]), COULEURS[s["famille"]])}</div></section>'
+        suite = f'<section class="suite"><div class="wrap"><h2>Et après&nbsp;?</h2>{cellule(s["slug"] + ".html", "modules", e(s["titre"]), e(s["resume"]), COULEURS[s["famille"]])}</div></section>'
     h = f'{m["heures"]} heures de {"mentorat" if m["id"] == "ES001A" else "pratique"}'
     corps = f"""
 <div class="hero"><div class="wrap">
@@ -383,8 +383,22 @@ def fiche(m):
 """
     u, t = form_url(m)
     barre = f'<div class="barre"><p><b>{m["prix_usd"]} $</b><span>{m["heures"]} h, {m["duree"]}</span></p><a class="btn" href="{e(u)}">{t.replace("Réserver mon cadrage", "Mon cadrage")}</a></div>'
-    return page(f"{m['titre']} ({m['code']}) | AI Endless Bootcamp", m["resume"], corps, "../", f"modules/{m['id'].lower()}.html", "fiche", barre,
+    return page(f"{m['titre']} ({m['code']}) | AI Endless Bootcamp", m["resume"], corps, "../", f"modules/{m['slug']}.html", "fiche", barre,
                 apercu(image_module(m, habillage(JOUR)), f"{m['titre']} ({m['code']}), module AI Endless Bootcamp"))
+
+
+def redirection(m):
+    """Ancienne adresse d'un module : renvoie vers son slug actuel (data/slugs.json), sans être indexée."""
+    cible = f"{S['url']}/modules/{m['slug']}.html"
+    return f"""<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>{e(m['titre'])} ({m['code']}) | AI Endless Bootcamp</title>
+<link rel="canonical" href="{cible}">
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url={m['slug']}.html">
+<script>location.replace("{m['slug']}.html" + location.search + location.hash)</script>
+</head><body><p>Cette page a changé d’adresse : <a href="{m['slug']}.html">{e(m['titre'])}</a>.</p></body></html>
+"""
 
 
 (R / "modules").mkdir(exist_ok=True)
@@ -392,7 +406,9 @@ for vieux in (R / "modules").glob("*.html"):
     vieux.unlink()
 (R / "index.html").write_text(accueil(), "utf-8")
 for m in MODS:
-    (R / f"modules/{m['id'].lower()}.html").write_text(fiche(m), "utf-8")
+    (R / f"modules/{m['slug']}.html").write_text(fiche(m), "utf-8")
+    for ancien in m["anciens"]:
+        (R / f"modules/{ancien}.html").write_text(redirection(m), "utf-8")
 (R / "404.html").write_text(page("Page introuvable | AI Endless Bootcamp", "Cette page n’existe pas.",
     '<div class="hero"><div class="wrap"><h1>Cette page n’existe pas.</h1><p class="chapo">Le module a peut-être changé d’adresse. Retrouvez-le dans le catalogue.</p><div class="actions"><a class="btn plein" href="/index.html#modules">Voir les modules</a></div></div></div>', "/", "404.html"), "utf-8")
 (R / "verifier.html").write_text(page("Vérifier un certificat | AI Endless Bootcamp", "Contrôlez l’authenticité d’un certificat AI Endless Bootcamp avec son numéro et le nom inscrit.",
@@ -419,7 +435,7 @@ def vie_privee():
 
 
 (R / "confidentialite.html").write_text(vie_privee(), "utf-8")
-urls = [""] + [f"modules/{m['id'].lower()}.html" for m in MODS]
+urls = [""] + [f"modules/{m['slug']}.html" for m in MODS]
 urls.append("confidentialite.html")
 (R / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"<url><loc>{S['url']}/{u}</loc></url>\n" for u in urls) + "</urlset>\n", "utf-8")

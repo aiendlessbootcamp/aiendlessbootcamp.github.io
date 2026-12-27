@@ -24,6 +24,7 @@ MODULES = {}
 for f in (R / "data/modules").glob("*.json"):
     d = json.loads(f.read_text("utf-8"))
     MODULES[d["id"]] = MODULES[d["code"]] = d
+SLUGS = json.loads((R / "data/slugs.json").read_text("utf-8"))["modules"]
 
 
 def empreinte(t):
@@ -63,7 +64,7 @@ def lire(chemin):
     for i, x in enumerate(lignes, 2):
         m = MODULES.get(x.get("module", "").upper())
         x["module"] = m["code"] if m else x.get("module", "").upper()
-        x["page"] = m["id"].lower() if m else ""
+        x["page"] = SLUGS[m["id"]]["slug"] if m else ""
         if not normal(x.get("nom", "")):
             erreurs.append(f"ligne {i} : nom vide ou sans lettre latine")
         if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", x.get("email", "")):

@@ -15,6 +15,20 @@ if absents:
     raise SystemExit(f"data/site.json « ordre » et data/modules ne correspondent pas : {sorted(absents)}")
 MODS = [M[c] for c in S["ordre"]]
 
+# Adresses web (slugs) : data/slugs.json, modifié seulement par PR. Voir le README.
+SLUGS = json.loads((R / "data/slugs.json").read_text("utf-8"))["modules"]
+_vus = {}
+for c, m in M.items():
+    if c not in SLUGS:
+        raise SystemExit(f"data/slugs.json : pas de slug pour le module {c}")
+    m["slug"], m["anciens"] = SLUGS[c]["slug"], SLUGS[c].get("anciens", [])
+    for s in [m["slug"], *m["anciens"]]:
+        if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", s):
+            raise SystemExit(f"data/slugs.json : slug invalide « {s} » ({c})")
+        if s in _vus:
+            raise SystemExit(f"data/slugs.json : « {s} » sert à {_vus[s]} et à {c}")
+        _vus[s] = c
+
 COULEURS = {"technique": "bleu", "entreprise": "orange", "education": "blanc"}
 
 LUBUMBASHI = timezone(timedelta(hours=2))  # pas d'heure d'été
