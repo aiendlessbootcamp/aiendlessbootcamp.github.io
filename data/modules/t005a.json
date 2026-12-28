@@ -1,5 +1,6 @@
 {
-  "code": "T005A",
+  "id": "T005A",
+  "code": "T06-005A",
   "famille": "technique",
   "titre": "Machine Learning avec PyTorch",
   "titre_en": "Machine Learning with PyTorch",

@@ -231,7 +231,7 @@ def carte_module(m, hab):
     """Carte d'un module : sa famille, son titre, son résumé, son prix et son dessin, sur le décor de la saison."""
     teinte = COULEURS[m["famille"]]
     cx, cy, cl, ch = 700, 150, 450, 300
-    img = raster(f'<svg xmlns="http://www.w3.org/2000/svg" width="{L}" height="{H}">{fond_module(hab)}{carte_dessin(m["code"], teinte, cx, cy, cl, ch)}</svg>')
+    img = raster(f'<svg xmlns="http://www.w3.org/2000/svg" width="{L}" height="{H}">{fond_module(hab)}{carte_dessin(m["id"], teinte, cx, cy, cl, ch)}</svg>')
     d = ImageDraw.Draw(img)
     logo(img, 48, 40, 52, cerne=True)
     d.text((114, 66), "AI Endless Bootcamp", font=GRAS(22), fill="#FFFFFF", anchor="lm")
@@ -249,7 +249,7 @@ def carte_module(m, hab):
     bas = H - 150
     place = max(1, min(3, int((bas - 46 - 34 - y) // 33)))
     ecrire(d, (48, y), m["resume"], TEXTE(24), "#E6EDFB", 590, place, 1.38)
-    h = "mentorat" if m["code"] == "ES001A" else "pratique"
+    h = "mentorat" if m["id"] == "ES001A" else "pratique"
     d.text((48, bas), f"{m['prix_usd']} $", font=TITRE(46), fill="#FFFFFF", anchor="ls")
     lprix = d.textlength(f"{m['prix_usd']} $", font=TITRE(46))
     d.text((48 + lprix + 18, bas - 4), f"{m['heures']} h de {h}, {m['duree']}, en ligne", font=TEXTE(22), fill="#E6EDFB", anchor="ls")

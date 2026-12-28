@@ -4,11 +4,28 @@ Site statique, publié par GitHub Pages sur https://aiendlessbootcamp.github.io.
 
 ## Ajouter ou modifier un module
 
-1. Créer ou modifier `data/modules/<code>.json` (copier un module existant).
-2. Pour un nouveau module, ajouter son code dans la liste `ordre` de `data/site.json`.
+1. Créer ou modifier `data/modules/<id>.json` (copier un module existant).
+2. Pour un nouveau module, ajouter son `id` dans la liste `ordre` de `data/site.json`.
 3. Lancer `python3 build.py`, puis committer. Aucune dépendance à installer.
 
 Les fichiers `index.html`, `404.html`, `modules/*.html`, `sitemap.xml`, `robots.txt` et `assets/apercus/` sont générés : ne pas les modifier à la main.
+
+## Identifiant et code d'un module
+
+Chaque fiche a deux clés :
+
+- `id` : l'identifiant fixe du module (par exemple `T001A`). Il donne le nom du fichier de données, le dessin et l'image d'aperçu ; l'ancienne adresse `modules/t001a.html` redirige vers la page du module. Il ne change jamais, pour que les liens déjà partagés restent valables.
+- `code` : le code public, selon la nomenclature des écoles (par exemple `T06-001A`), affiché sur le site, les aperçus et les certificats. Règle complète : `aieb-catalogs/schools/schools-and-chairs.md`.
+
+`suite`, `ordre` et `objectifs` (dans `data/site.json`) désignent un module par son `id`. `delivrer.py` accepte l'un ou l'autre.
+
+## Adresse web d'un module (slug)
+
+L'adresse d'une fiche est `modules/<slug>.html`, avec un slug parlant pour les moteurs de recherche : le code public en minuscules, puis le titre anglais (par exemple `e02-006b1-independent-english-communication-cefr-b1`).
+
+- Tous les slugs sont dans `data/slugs.json`, rangés par `id`. On ne les change que par une PR.
+- Changer un slug : écrire le nouveau dans `slug` et garder l'ancien dans `anciens`. `build.py` fait de chaque ancienne adresse une page de redirection, non indexée, pour que les liens déjà partagés (messages, QR codes, formulaires Tally) restent valables.
+- Nouveau module : ajouter son entrée dans `data/slugs.json`. `build.py` s'arrête si un module n'a pas de slug, si un slug est mal formé (lettres a-z, chiffres, tirets) ou s'il sert à deux modules.
 
 ## Changer l'ouverture de l'accueil
 
@@ -46,7 +63,8 @@ Quand on partage une page sur WhatsApp, Facebook, LinkedIn ou X, l'aperçu vient
 
 | Besoin | Où |
 |---|---|
-| Programme, prix, résumé, lien Fondeka d'un module | `data/modules/<code>.json` |
+| Programme, prix, résumé, lien Fondeka d'un module | `data/modules/<id>.json` |
+| Adresse web (slug) d'un module | `data/slugs.json` |
 | Formulaires, tarifs, questions, liens de contact | `data/site.json` |
 | Ouverture de l'accueil | `data/ouvertures.json` |
 | Illustration d'un module, décor des fêtes | `dessins.py` |

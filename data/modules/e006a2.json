@@ -1,5 +1,6 @@
 {
-  "code": "E006A2",
+  "id": "E006A2",
+  "code": "E02-006A2",
   "famille": "education",
   "titre": "Anglais pratique du quotidien",
   "titre_en": "Practical Everyday English CEFR A2",
@@ -15,7 +16,7 @@
     "Communiquer dans les échanges habituels : Parler du travail, des services, des déplacements et des achats lors d’échanges directs.",
     "Situer les faits dans le temps : Distinguer habitude et action en cours, raconter le passé, exprimer projets et conseils.",
     "Lire et rédiger des messages pratiques : Comprendre courriels et annonces simples, écrire des messages brefs et bien reliés.",
-    "Se préparer à la suite et à la certification : Consolider le A2, viser Cambridge A2 Key et le module E006B1."
+    "Se préparer à la suite et à la certification : Consolider le A2, viser Cambridge A2 Key et le module E02-006B1."
   ],
   "ateliers": [
     {

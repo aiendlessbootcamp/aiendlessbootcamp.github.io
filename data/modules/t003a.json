@@ -1,5 +1,6 @@
 {
-  "code": "T003A",
+  "id": "T003A",
+  "code": "T06-003A",
   "famille": "technique",
   "titre": "Les fondamentaux de la Data Science",
   "titre_en": "Data Science Fundamentals",

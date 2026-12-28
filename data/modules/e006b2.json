@@ -1,5 +1,6 @@
 {
-  "code": "E006B2",
+  "id": "E006B2",
+  "code": "E02-006B2",
   "famille": "education",
   "titre": "Anglais professionnel et académique",
   "titre_en": "Professional & Academic English CEFR B2",
@@ -15,7 +16,7 @@
     "Comprendre des contenus complexes : Saisir l’essentiel d’exposés, d’articles d’analyse et de discussions techniques de son domaine.",
     "Interagir avec spontanéité et aisance : Participer à un débat avec un interlocuteur anglophone sans tension et défendre ses positions.",
     "Argumenter et nuancer : Exposer avantages et inconvénients, hiérarchiser ses idées et adapter son registre au contexte.",
-    "Rédiger des textes approfondis et se certifier : Viser B2 First, IELTS, TOEFL iBT ou TOEIC, puis le module E006C1."
+    "Rédiger des textes approfondis et se certifier : Viser B2 First, IELTS, TOEFL iBT ou TOEIC, puis le module E02-006C1."
   ],
   "ateliers": [
     {

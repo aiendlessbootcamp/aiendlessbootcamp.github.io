@@ -1,0 +1,155 @@
+{
+  "_regle": "Adresse web de chaque module : modules/<slug>.html. Clé = id fixe du module. Pour changer un slug, ouvrir une PR et garder l'ancien dans « anciens » : build.py en fait une page de redirection, pour que les liens déjà partagés restent valables. Format : code public en minuscules, puis titre anglais, lettres a-z, chiffres et tirets.",
+  "modules": {
+    "T001A": {
+      "slug": "t06-001a-machine-learning-fundamentals",
+      "anciens": [
+        "t001a"
+      ]
+    },
+    "T002A": {
+      "slug": "t06-001b-advanced-machine-learning",
+      "anciens": [
+        "t002a"
+      ]
+    },
+    "T003A": {
+      "slug": "t06-003a-data-science-fundamentals",
+      "anciens": [
+        "t003a"
+      ]
+    },
+    "T004A": {
+      "slug": "t06-004a-machine-learning-with-tensorflow",
+      "anciens": [
+        "t004a"
+      ]
+    },
+    "T004B": {
+      "slug": "t06-004b-deep-learning-with-tensorflow",
+      "anciens": [
+        "t004b"
+      ]
+    },
+    "T005A": {
+      "slug": "t06-005a-machine-learning-with-pytorch",
+      "anciens": [
+        "t005a"
+      ]
+    },
+    "T005B": {
+      "slug": "t06-005b-deep-learning-with-pytorch",
+      "anciens": [
+        "t005b"
+      ]
+    },
+    "T008A1": {
+      "slug": "t06-008a1-networking-fundamentals-ccna-1",
+      "anciens": [
+        "t008a1"
+      ]
+    },
+    "T008A2": {
+      "slug": "t06-008a2-switching-routing-and-wireless-ccna-2",
+      "anciens": [
+        "t008a2"
+      ]
+    },
+    "T008A3": {
+      "slug": "t06-008a3-enterprise-networking-security-and-automation-ccna-3",
+      "anciens": [
+        "t008a3"
+      ]
+    },
+    "B001A": {
+      "slug": "b06-001a-ai-adoption-for-enterprises",
+      "anciens": [
+        "b001a"
+      ]
+    },
+    "B003A": {
+      "slug": "b06-003a-ai-for-hr-fundamentals",
+      "anciens": [
+        "b003a"
+      ]
+    },
+    "B003B": {
+      "slug": "b06-003b-advanced-ai-for-hr",
+      "anciens": [
+        "b003b"
+      ]
+    },
+    "B004A": {
+      "slug": "b06-004a-ai-for-finance-fundamentals",
+      "anciens": [
+        "b004a"
+      ]
+    },
+    "B004B": {
+      "slug": "b06-004b-advanced-ai-for-finance",
+      "anciens": [
+        "b004b"
+      ]
+    },
+    "B007A": {
+      "slug": "b06-007a-agentic-software-engineering",
+      "anciens": [
+        "b007a"
+      ]
+    },
+    "ES001A": {
+      "slug": "e01-s001a-ai-thesis-applied-research",
+      "anciens": [
+        "es001a"
+      ]
+    },
+    "E006A1": {
+      "slug": "e02-006a1-english-foundations-cefr-a1",
+      "anciens": [
+        "e006a1"
+      ]
+    },
+    "E006A2": {
+      "slug": "e02-006a2-practical-everyday-english-cefr-a2",
+      "anciens": [
+        "e006a2"
+      ]
+    },
+    "E006B1": {
+      "slug": "e02-006b1-independent-english-communication-cefr-b1",
+      "anciens": [
+        "e006b1"
+      ]
+    },
+    "E006B2": {
+      "slug": "e02-006b2-professional-academic-english-cefr-b2",
+      "anciens": [
+        "e006b2"
+      ]
+    },
+    "E006C1": {
+      "slug": "e02-006c1-executive-fluent-english-cefr-c1",
+      "anciens": [
+        "e006c1"
+      ]
+    },
+    "E006C2": {
+      "slug": "e02-006c2-english-mastery-eloquence-cefr-c2",
+      "anciens": [
+        "e006c2"
+      ]
+    },
+    "B009A": {
+      "slug": "b06-009a-ai-for-marketing-social-media-and-design",
+      "anciens": []
+    },
+    "B010A": {
+      "slug": "b06-010a-ai-for-customer-relationship-prospecting-and-customer-service",
+      "anciens": []
+    },
+    "B011A": {
+      "slug": "b06-011a-ai-for-the-business-leaders-organization",
+      "anciens": []
+    }
+  }
+}

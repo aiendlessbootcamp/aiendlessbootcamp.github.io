@@ -1,10 +1,11 @@
 {
-  "code": "T008A2",
+  "id": "T008A2",
+  "code": "T06-008A2",
   "famille": "technique",
   "titre": "Commutation, routage et sans-fil (CCNA 2)",
   "titre_en": "Switching, Routing and Wireless, CCNA 2",
   "resume": "Segmentez un réseau en VLAN, rendez-le fiable et sûr, puis ajoutez le Wi-Fi.",
-  "pour_qui": "Ceux qui ont suivi T008A1 ou savent déjà adresser et configurer un petit réseau.",
+  "pour_qui": "Ceux qui ont suivi T06-008A1 ou savent déjà adresser et configurer un petit réseau.",
   "heures": 20,
   "duree": "4 semaines",
   "prix_usd": 120,

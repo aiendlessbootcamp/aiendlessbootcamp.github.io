@@ -1,5 +1,6 @@
 {
-  "code": "T001A",
+  "id": "T001A",
+  "code": "T06-001A",
   "famille": "technique",
   "titre": "Les fondamentaux du Machine Learning",
   "titre_en": "Machine Learning Fundamentals",

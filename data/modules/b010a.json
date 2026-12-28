@@ -1,0 +1,109 @@
+{
+  "id": "B010A",
+  "code": "B06-010A",
+  "famille": "entreprise",
+  "titre": "L’IA pour la relation client : prospection et service client",
+  "titre_en": "AI for Customer Relationship: Prospecting and Customer Service",
+  "resume": "Trouvez de nouveaux clients et répondez vite, avec un assistant qui vous passe la main.",
+  "pour_qui": "Dirigeants, commerciaux et équipes du service client.",
+  "heures": 20,
+  "duree": "5 semaines",
+  "prix_usd": 150,
+  "fondeka": null,
+  "formulaire": "entreprise",
+  "suite": "B011A",
+  "objectifs": [
+    "Décrire le parcours de ses clients, du premier contact à la fidélité.",
+    "Trouver et qualifier des prospects avec l’IA, dans le respect du consentement et des données personnelles.",
+    "Mettre en place un assistant qui répond aux clients et passe la main à un humain quand il le faut.",
+    "Mesurer les délais de réponse, les conversions et la satisfaction."
+  ],
+  "ateliers": [
+    {
+      "titre": "Parcours client et cadrage du projet",
+      "points": [
+        {
+          "titre": "Le parcours de vos clients",
+          "texte": "Du premier contact au client fidèle : où les perdez-vous ?"
+        },
+        {
+          "titre": "Critères mesurables",
+          "texte": "Délai de réponse, taux de conversion, satisfaction : choisir ce qu’on suivra."
+        },
+        {
+          "titre": "Revue en séance",
+          "texte": "La fiche projet de votre entreprise et ses critères."
+        }
+      ]
+    },
+    {
+      "titre": "Prospection assistée par l’IA",
+      "points": [
+        {
+          "titre": "Trouver et qualifier des prospects",
+          "texte": "Où les chercher, et comment savoir lesquels valent la peine ?"
+        },
+        {
+          "titre": "Des messages personnalisés et consentis",
+          "texte": "Écrire à la bonne personne, avec son accord, sans envoyer de spam."
+        },
+        {
+          "titre": "Revue de fin de sprint 1",
+          "texte": "Une liste qualifiée et un suivi simple de vos prospects."
+        }
+      ]
+    },
+    {
+      "titre": "Service client avec un assistant",
+      "points": [
+        {
+          "titre": "Votre base de réponses",
+          "texte": "Questions fréquentes, prix, délais : ce que l’assistant doit savoir."
+        },
+        {
+          "titre": "Un assistant qui passe la main",
+          "texte": "WhatsApp ou chat : il répond, et vous prévient pour les cas qu’il ne doit pas traiter seul."
+        },
+        {
+          "titre": "Revue en séance",
+          "texte": "L’assistant essayé sur vos vrais cas."
+        }
+      ]
+    },
+    {
+      "titre": "Évaluer et ajuster",
+      "points": [
+        {
+          "titre": "Les cas difficiles",
+          "texte": "Réclamations, questions imprévues, clients mécontents : tester l’assistant."
+        },
+        {
+          "titre": "Mesurer",
+          "texte": "Délais, conversions et satisfaction face aux critères de l’atelier 1."
+        },
+        {
+          "titre": "Revue de fin de sprint 2",
+          "texte": "Les ajustements décidés, et ce que vous gardez."
+        }
+      ]
+    },
+    {
+      "titre": "Communiquer ses résultats",
+      "points": [
+        {
+          "titre": "Avant et après",
+          "texte": "Ce qui a changé pour vos clients, preuves à l’appui."
+        },
+        {
+          "titre": "Démonstration",
+          "texte": "Chaque apprenant présente son projet devant la cohorte."
+        },
+        {
+          "titre": "Et après",
+          "texte": "Le plan de suivi de vos clients pour les mois suivants."
+        }
+      ]
+    }
+  ],
+  "examen": null
+}
