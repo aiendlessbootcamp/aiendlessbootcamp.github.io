@@ -172,6 +172,7 @@ def reseau(niveau):
 MOTIFS = {
     "T001A": regression, "T002A": neurones, "T003A": graphiques, "T004A": logistique, "T004B": attention, "T005A": descente, "T005B": convolution,
     "B001A": maturite, "B003A": candidatures, "B003B": equipes, "B004A": tableur, "B004B": anomalie, "B007A": agents, "ES001A": memoire,
+    "B009A": graphiques, "B010A": equipes, "B011A": tableur,
 }
 
 

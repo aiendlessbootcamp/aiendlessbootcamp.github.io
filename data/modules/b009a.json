@@ -1,0 +1,109 @@
+{
+  "id": "B009A",
+  "code": "B06-009A",
+  "famille": "entreprise",
+  "titre": "L’IA pour le marketing : réseaux et design",
+  "titre_en": "AI for Marketing: Social Media and Design",
+  "resume": "Publiez chaque semaine des contenus à votre image, qui font venir des clients.",
+  "pour_qui": "Dirigeants, entrepreneurs, commerçants et responsables communication.",
+  "heures": 20,
+  "duree": "5 semaines",
+  "prix_usd": 150,
+  "fondeka": null,
+  "formulaire": "entreprise",
+  "suite": "B010A",
+  "objectifs": [
+    "Définir sa cible, sa promesse et des objectifs de marketing mesurables.",
+    "Créer une identité visuelle et des visuels à sa charte avec l’IA, dans le respect des droits d’auteur.",
+    "Tenir un calendrier éditorial et rédiger des publications adaptées à chaque réseau.",
+    "Mesurer les résultats de ses publications et décider de ce qu’on garde."
+  ],
+  "ateliers": [
+    {
+      "titre": "Stratégie et cadrage du projet",
+      "points": [
+        {
+          "titre": "Cible et promesse",
+          "texte": "Pour qui publiez-vous, et que leur promettez-vous ?"
+        },
+        {
+          "titre": "Objectifs mesurables",
+          "texte": "Messages reçus, clients venus des réseaux, ventes : choisir ce qu’on suivra."
+        },
+        {
+          "titre": "Revue en séance",
+          "texte": "La fiche projet de votre entreprise et ses critères, écrits avant de publier."
+        }
+      ]
+    },
+    {
+      "titre": "Charte et design avec l’IA",
+      "points": [
+        {
+          "titre": "Votre identité visuelle",
+          "texte": "Couleurs, polices, logo et ton, réunis dans une charte simple."
+        },
+        {
+          "titre": "Visuels à votre charte",
+          "texte": "Créer avec l’IA générative et des gabarits, puis retoucher à la main."
+        },
+        {
+          "titre": "Revue de fin de sprint 1",
+          "texte": "Votre kit de marque et vos premiers visuels, commentés par la cohorte."
+        }
+      ]
+    },
+    {
+      "titre": "Calendrier éditorial et rédaction",
+      "points": [
+        {
+          "titre": "Un mois de publications",
+          "texte": "Planifier les sujets, les formats et les jours de publication."
+        },
+        {
+          "titre": "Un texte par réseau",
+          "texte": "Facebook, Instagram, TikTok, WhatsApp, LinkedIn : adapter le message, toujours relu par vous."
+        },
+        {
+          "titre": "Revue en séance",
+          "texte": "Le calendrier lancé et les premières publications en ligne."
+        }
+      ]
+    },
+    {
+      "titre": "Mesurer et ajuster",
+      "points": [
+        {
+          "titre": "Lire les statistiques",
+          "texte": "Portée, réactions, messages et clients : ce que disent vos chiffres."
+        },
+        {
+          "titre": "Ajuster sa ligne",
+          "texte": "Garder ce qui marche, arrêter ce qui ne marche pas."
+        },
+        {
+          "titre": "Revue de fin de sprint 2",
+          "texte": "Vos mesures face aux critères de l’atelier 1."
+        }
+      ]
+    },
+    {
+      "titre": "Communiquer ses résultats",
+      "points": [
+        {
+          "titre": "Avant et après",
+          "texte": "Montrer l’évolution de vos réseaux, preuves à l’appui."
+        },
+        {
+          "titre": "Démonstration",
+          "texte": "Chaque apprenant présente son projet devant la cohorte."
+        },
+        {
+          "titre": "Et après",
+          "texte": "Le calendrier des trois mois suivants."
+        }
+      ]
+    }
+  ],
+  "examen": null
+}

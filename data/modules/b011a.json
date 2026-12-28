@@ -1,0 +1,109 @@
+{
+  "id": "B011A",
+  "code": "B06-011A",
+  "famille": "entreprise",
+  "titre": "L’IA pour l’organisation du dirigeant",
+  "titre_en": "AI for the Business Leader’s Organization",
+  "resume": "Agenda, e-mails, tâches et réunions : reprenez la main sur votre temps.",
+  "pour_qui": "Dirigeants, entrepreneurs, cadres et assistants de direction.",
+  "heures": 20,
+  "duree": "5 semaines",
+  "prix_usd": 150,
+  "fondeka": null,
+  "formulaire": "entreprise",
+  "suite": null,
+  "objectifs": [
+    "Mesurer où va son temps et fixer ses priorités.",
+    "Organiser son agenda et trier ses e-mails avec un assistant.",
+    "Suivre ses tâches, ses réunions et ses décisions sans rien oublier.",
+    "Piloter son entreprise avec un tableau de bord et une revue chaque semaine."
+  ],
+  "ateliers": [
+    {
+      "titre": "Où va votre temps",
+      "points": [
+        {
+          "titre": "Le relevé d’une semaine",
+          "texte": "Réunions, e-mails, imprévus : où partent vos heures ?"
+        },
+        {
+          "titre": "Priorités et critères",
+          "texte": "Heures gagnées, délais tenus : choisir ce qu’on suivra."
+        },
+        {
+          "titre": "Revue en séance",
+          "texte": "La fiche projet et ses critères."
+        }
+      ]
+    },
+    {
+      "titre": "Agenda et e-mails",
+      "points": [
+        {
+          "titre": "Un agenda qui vous protège",
+          "texte": "Rendez-vous, temps de travail au calme et invitations bien préparées."
+        },
+        {
+          "titre": "Trier et répondre aux e-mails",
+          "texte": "Un assistant qui trie, résume et prépare des brouillons que vous relisez."
+        },
+        {
+          "titre": "Revue de fin de sprint 1",
+          "texte": "Votre agenda et votre boîte réorganisés."
+        }
+      ]
+    },
+    {
+      "titre": "Tâches, réunions et délégation",
+      "points": [
+        {
+          "titre": "Vos tâches sur un tableau",
+          "texte": "Ce qui est à faire, en cours et fait, et ce que vous déléguez."
+        },
+        {
+          "titre": "Comptes rendus de réunion",
+          "texte": "Décisions et actions notées et suivies, sans tout réécrire."
+        },
+        {
+          "titre": "Revue en séance",
+          "texte": "Votre tableau et vos réunions de la semaine."
+        }
+      ]
+    },
+    {
+      "titre": "Le tableau de bord du dirigeant",
+      "points": [
+        {
+          "titre": "Les chiffres qui comptent",
+          "texte": "Ventes, trésorerie, clients : quelques indicateurs suivis chaque semaine."
+        },
+        {
+          "titre": "La revue de la semaine",
+          "texte": "Un rendez-vous avec vous-même pour décider."
+        },
+        {
+          "titre": "Revue de fin de sprint 2",
+          "texte": "Le temps gagné, face aux critères de l’atelier 1."
+        }
+      ]
+    },
+    {
+      "titre": "Communiquer ses résultats",
+      "points": [
+        {
+          "titre": "Avant et après",
+          "texte": "Votre semaine type, avant et après."
+        },
+        {
+          "titre": "Démonstration",
+          "texte": "Chaque apprenant présente son projet devant la cohorte."
+        },
+        {
+          "titre": "Et après",
+          "texte": "Votre routine de dirigeant pour les mois suivants."
+        }
+      ]
+    }
+  ],
+  "examen": null
+}
