@@ -1,0 +1,68 @@
+<style>
+.texte .hero h1{max-width:8em}
+#choix{color:var(--peche);font-weight:600}
+.trois{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px;counter-reset:etape}
+.trois li{display:flex;flex-direction:column;gap:10px;padding:24px;border-radius:20px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.trois b{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#FFC56B;color:var(--marine);font:700 1.15rem var(--titre)}
+.trois h3{font-size:1.3rem}
+.trois p{color:#DCE6FF}
+.buts h2+p{margin-top:12px;color:#DCE6FF;max-width:40em}
+#payer{background:#E4EBF9}
+#payer .note{max-width:44em}
+#payer .carte .detail{min-height:0}
+#payer .carte.choisi{outline:4px solid var(--orange);outline-offset:4px}
+#payer .groupe{margin-top:28px;color:#3D475A}
+#code .contacts{max-width:640px}
+#dons{background:var(--marine);color:#fff}
+#dons .dons{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center}
+#dons h2{color:#fff}
+#dons .chapo{margin-top:18px;color:#E6EDFB}
+#dons .btn{background:#FFC56B;color:var(--marine)}
+#dons .btn:hover{background:#fff}
+#dons img{width:100%;height:auto;border-radius:24px;box-shadow:0 26px 44px -20px rgba(0,0,0,.6)}
+#dons .merci{margin-top:22px;font-weight:600;color:var(--peche)}
+@media(max-width:960px){.trois{grid-template-columns:minmax(0,1fr)}#dons .dons{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<section class="buts" id="etapes"><div class="wrap">
+  <h2>Trois étapes pour réserver</h2>
+  <p>Tant que notre plateforme n’est pas en ligne, vous payez sur la page sécurisée de notre partenaire Fondeka, puis nous activons votre module à la main.</p>
+  <ol class="trois">
+    <li><b>1</b><h3>Payez le prix du module</h3><p>Choisissez le montant écrit sur la page de votre module, 120 $ ou 150 $, et réglez-le sur Fondeka.</p></li>
+    <li><b>2</b><h3>Gardez votre code</h3><p>À la fin du paiement, Fondeka vous donne un code de transaction. Notez-le ou faites une capture d’écran.</p></li>
+    <li><b>3</b><h3>Envoyez-le sur WhatsApp</h3><p>Avec le code de votre module et votre nom complet. Nous vérifions le paiement, activons votre module et vous ouvrons l’espace de votre cohorte.</p></li>
+  </ol>
+</div></section>
+
+<section id="payer"><div class="wrap">
+  <h2>Payez le prix de votre module</h2>
+  <p class="note">Le prix est indiqué sur la page de chaque module. La lettre de son code le donne aussi&nbsp;: <a href="codes.html#categories">voir nos codes</a>.</p>
+  <ul class="cartes">
+    <li class="carte blanc" data-prix="120" style="--i:0"><h4>Modules à 120 $</h4><p class="montant">120 $</p><p class="detail">Par personne et par module.</p>
+      <ul><li style="--j:0">Technologies du numérique (T)</li><li style="--j:1">Langues (A)</li><li style="--j:2">Éducation et accompagnement de mémoire (E)</li></ul>
+      <a class="btn" href="{{site:paiement.120}}">Payer 120 $ sur Fondeka</a></li>
+    <li class="carte bleu" data-prix="150" style="--i:1"><h4>Modules à 150 $</h4><p class="montant">150 $</p><p class="detail">Par personne et par module.</p>
+      <ul><li style="--j:0">Business&nbsp;: l’IA au travail dans votre entreprise (B)</li><li style="--j:1">Ressources humaines, finance, marketing</li><li style="--j:2">Ingénierie logicielle agentique</li></ul>
+      <a class="btn" href="{{site:paiement.150}}">Payer 150 $ sur Fondeka</a></li>
+    <li class="carte orange" style="--i:2"><h4>Soutenir AIEB</h4><p class="montant">Un don</p><p class="detail">Pour offrir des places et bâtir une plateforme ouverte à tous.</p>
+      <ul><li style="--j:0">Des places pour ceux qui n’en ont pas les moyens</li><li style="--j:1">Une plateforme d’apprentissage ouverte</li></ul>
+      <a class="btn" href="{{site:paiement.dons}}">Faire un don sur Fondeka</a></li>
+  </ul>
+  <p class="groupe">Une entreprise, une école ou un groupe&nbsp;? <a href="mailto:{{email}}?subject=Offre%20de%20groupe">Écrivez-nous</a>&nbsp;: nous préparons une offre adaptée.</p>
+</div></section>
+
+<section id="code" class="fin"><div class="wrap deux">
+  <h2>Envoyez votre code</h2>
+  <div><p>Après le paiement, envoyez-nous sur WhatsApp le code de transaction de Fondeka, le code de votre module (<span data-code>T06-001A, par exemple</span>) et votre nom complet. C’est ce message qui active votre module.</p>
+  <div class="contacts">{{cellule:{{site:whatsapp}}|contact|Envoyer mon code sur WhatsApp|Nous vérifions et activons votre module|bleu}}{{cellule:mailto:{{email}}?subject=Code%20de%20transaction%20Fondeka|mail|Pas de WhatsApp&nbsp;? Écrivez-nous|{{email}}|orange}}</div></div>
+</div></section>
+
+<section id="dons"><div class="wrap dons">
+  <div>
+    <h2>Aidez plus de personnes à prendre leur élan.</h2>
+    <p class="chapo">Votre don offre des places à celles et ceux qui n’en ont pas les moyens, et nous aide à construire une plateforme d’apprentissage ouverte à tous, partout dans le monde.</p>
+    <div class="actions"><a class="btn" href="{{site:paiement.dons}}">Faire un don</a></div>
+    <p class="merci">Merci, l’équipe AIEB.</p>
+  </div>
+  <img src="assets/dons.webp" width="960" height="504" alt="Deux apprenants travaillent ensemble, assis sur une colline orange sous un ciel bleu étoilé." loading="lazy">
+</div></section>

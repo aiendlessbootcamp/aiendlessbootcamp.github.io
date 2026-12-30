@@ -1,6 +1,8 @@
 {
   "url": "https://aiendlessbootcamp.github.io",
   "boutique": "https://commerce.fondeka.com/stores/aiendlessbootcamp",
+  "paiement": {"120": "https://pay.fondeka.com/p/YZ37TDA7E", "150": "https://pay.fondeka.com/p/9VKX5AJEZ", "dons": "https://pay.fondeka.com/p/79K3LRE5Z"},
+  "whatsapp": "https://wa.me/message/INSNDVONGTLFC1",
   "email": "nathanbangwa243@gmail.com",
   "whatsapp_chaine": "https://whatsapp.com/channel/0029Vb8VY07Badmfp9gG5V3o",
   "youtube": "https://www.youtube.com/@AIEndlessBootcamp",
@@ -60,7 +62,8 @@
     ["Et si je manque une séance ?", "Les séances sont enregistrées. Vous retrouvez le replay et les ressources dans l’espace de votre cohorte."],
     ["Combien sommes-nous par cohorte ?", "Quinze personnes au maximum, pour que le mentor suive le travail de chacun."],
     ["Puis-je rejoindre une cohorte déjà commencée ?", "Oui, jusqu’au milieu du mois. Ensuite, votre place est réservée dans la cohorte du mois suivant."],
-    ["Comment réserver ma place ?", "Vous réglez votre module sur notre boutique Fondeka. Le paiement confirme votre place, puis vous recevez l’accès à l’espace de votre cohorte."],
+    ["Comment réserver ma place ?", "Vous payez le prix de votre module sur la page Fondeka, puis vous nous envoyez sur WhatsApp le code de transaction que Fondeka vous donne. Nous activons votre module et vous recevez l’accès à l’espace de votre cohorte."],
+    ["Puis-je suivre un module depuis un autre pays ?", "Oui. Les modules sont en ligne et ouverts à tous, où que vous soyez. Les contenus sont d’abord en français."],
     ["Combien de temps ai-je accès au contenu ?", "L’édition que vous achetez vous reste accessible à vie, mises à jour mineures comprises."]
   ]
 }

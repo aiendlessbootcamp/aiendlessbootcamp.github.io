@@ -95,6 +95,12 @@ section{padding:88px 0}
 .flottant .filtres{pointer-events:auto;box-shadow:0 8px 22px -12px rgba(1,34,138,.55)}
 @media(min-width:900px){.flottant{margin-top:-50px}}
 .note{margin-top:20px;color:var(--ardoise);font-size:1.1rem}
+.note-codes{margin-top:6px;color:var(--ardoise);font-size:15px}
+.note-codes a{font-weight:600}
+.fil .code-lien{color:var(--ardoise);text-decoration:underline dotted;text-underline-offset:4px}
+.fil .code-lien:hover{color:var(--bleu)}
+aside .paie{margin-top:12px;font-size:14px;line-height:1.45;color:var(--ardoise)}
+aside .paie a{font-weight:600}
 .produits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:32px}
 
 .nuit{background:var(--nuit);color:#fff}
