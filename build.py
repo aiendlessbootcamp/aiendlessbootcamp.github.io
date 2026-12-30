@@ -111,8 +111,8 @@ def page(titre, desc, corps, base, chemin, classe="", barre="", image=None):
 </main>
 {barre}
 <footer><div class="wrap">
-  <p>© 2026 AI Endless Bootcamp. Tous droits réservés.<br>Lubumbashi, RD Congo</p>
-  <p class="liens"><a href="{S['whatsapp_chaine']}">Chaîne WhatsApp</a> <a href="{S['youtube']}">YouTube</a> <a href="{S['linkedin']}">LinkedIn</a> <a href="{S['boutique']}">Boutique</a> <a href="{base}confidentialite.html">Vos données</a></p>
+  <p>© 2026 AI Endless Bootcamp. Tous droits réservés.<br>Né à Lubumbashi, ouvert au monde entier.</p>
+  <p class="liens"><a href="{S['whatsapp_chaine']}">Chaîne WhatsApp</a> <a href="{S['youtube']}">YouTube</a> <a href="{S['linkedin']}">LinkedIn</a> <a href="{base}paiement.html">Réserver et payer</a> <a href="{base}paiement.html#dons">Faire un don</a> <a href="{base}codes.html">Nos codes</a> <a href="{base}confidentialite.html">Vos données</a></p>
 </div></footer>
 <script src="{base}assets/site.js?v={V}"></script>
 </body>
@@ -166,11 +166,17 @@ def form_url(m):
     return f"mailto:{S['email']}?subject=Module%20{m['code']}", "Écrire à l’équipe"
 
 
-def boutons(m):
+def lien_paiement(m):
+    """Lien Fondeka du prix du module (data/site.json, « paiement »), ou None si ce prix n'en a pas."""
+    return S["paiement"].get(str(m["prix_usd"]))
+
+
+def boutons(m, base="../"):
+    """Test de niveau, puis réservation : la page de paiement explique les trois étapes et ouvre le bon lien Fondeka."""
     u, t = form_url(m)
     b = f'<a class="btn plein" href="{e(u)}">{t}</a>'
-    if m["fondeka"]:
-        b += f'<a class="btn vide" href="{m["fondeka"]}">Réserver ma place</a>'
+    if lien_paiement(m):
+        b += f'<a class="btn vide" href="{base}paiement.html#{m["code"]}">Réserver ma place</a>'
     return b
 
 
@@ -273,6 +279,7 @@ def accueil():
   <h2>Nos {len(MODS)} modules</h2>
   <div class="flottant"><div class="filtres" role="group" aria-label="Filtrer les modules">{filtres}</div></div>
   <p class="note" id="note-modules" aria-live="polite">{tout}</p>
+  <p class="note-codes"><a href="codes.html">Comprendre nos codes</a>, comme T06-001A&nbsp;: la catégorie, l’école, le sujet et le niveau.</p>
   <ul class="produits">{produits}</ul>
 </div></section>
 
@@ -299,12 +306,12 @@ def accueil():
 
 <section id="contact" class="fin"><div class="wrap deux">
   <h2>Avancez avec nous</h2>
-  <div><p>Suivez la chaîne pour être prévenu des prochaines cohortes, ou écrivez-nous pour une entreprise, une école ou un groupe.</p>
-  <div class="contacts">{cellule(S['whatsapp_chaine'], "contact", "Suivre la chaîne WhatsApp", "Les cohortes et les nouveautés")}{cellule("mailto:" + S['email'], "mail", "Écrire à l’équipe", S['email'].replace("@", "<wbr>@"), "orange")}{cellule(S['boutique'], "boutique", "Ouvrir la boutique", "Réserver et payer en ligne", "blanc")}</div></div>
+  <div><p>Où que vous soyez dans le monde, suivez la chaîne pour être prévenu des prochaines cohortes, ou écrivez-nous pour une entreprise, une école ou un groupe.</p>
+  <div class="contacts">{cellule(S['whatsapp_chaine'], "contact", "Suivre la chaîne WhatsApp", "Les cohortes et les nouveautés")}{cellule("mailto:" + S['email'], "mail", "Écrire à l’équipe", S['email'].replace("@", "<wbr>@"), "orange")}{cellule("paiement.html", "boutique", "Réserver et payer", "Paiement Fondeka, puis code sur WhatsApp", "blanc")}</div></div>
 </div></section>
 """
     return page("AI Endless Bootcamp : apprendre l’IA par la pratique",
-                f"{len(MODS)} modules courts en IA, data, entreprise et anglais, avec un mentor et des cas réels. En ligne, depuis Lubumbashi.", corps, "", "", "accueil")
+                f"{len(MODS)} modules courts en IA, data, entreprise et anglais, avec un mentor et des cas réels. En ligne, ouverts à tous, où que vous soyez.", corps, "", "", "accueil")
 
 
 def signature(nom, titre):
@@ -354,7 +361,7 @@ def fiche(m):
 <div class="hero"><div class="wrap">
   <div class="presente">
     <div>
-      <p class="fil"><a href="../index.html#modules">Modules</a> <span>{S['familles'][m['famille']]['nom']}, {m['code']}</span></p>
+      <p class="fil"><a href="../index.html#modules">Modules</a> <span>{S['familles'][m['famille']]['nom']}, <a class="code-lien" href="../codes.html" title="Comprendre ce code">{m['code']}</a></span></p>
       <h1>{e(m['titre'])}</h1>
       <p class="chapo">{e(m['resume'])}</p>
       <div class="actions">{boutons(m)}</div>
@@ -377,7 +384,7 @@ def fiche(m):
     <div><dt>Prochain départ</dt><dd>{COHORTE}</dd></div>
     <div class="large"><dt>Format</dt><dd>En ligne, 15 personnes au maximum</dd></div>
     <div class="large"><dt>Pour qui</dt><dd>{e(m['pour_qui'])}</dd></div>
-  </dl><div class="actions">{boutons(m)}</div></aside>
+  </dl><div class="actions">{boutons(m)}</div>{'<p class="paie">Paiement en ligne par Fondeka, puis envoi du code de transaction sur WhatsApp. <a href="../paiement.html#' + m['code'] + '">Les trois étapes</a></p>' if lien_paiement(m) else ""}</aside>
 </div></div>
 {suite}
 """
@@ -418,8 +425,31 @@ for m in MODS:
 <label>Prénom et nom du titulaire<input name="nom" required autocomplete="off"></label>
 <button class="btn" type="submit">Vérifier</button><div id="resultat" role="status"></div></form>
 <p class="aide">Un doute&nbsp;? Écrivez-nous à <a href="mailto:{S['email']}">{S['email']}</a>. Le nom saisi reste sur votre appareil.</p></div></div>
-<script>const MODULES = {json.dumps({**{m["id"]: m["titre_en"] for m in MODS}, **{m["code"]: m["titre_en"] for m in MODS}}, ensure_ascii=False)}</script>
+<script>const MODULES = {json.dumps({**{m["id"]: m["titre_en"] for m in MODS}, **{a: m["titre_en"] for m in MODS for a in m.get("alias", [])}, **{m["code"]: m["titre_en"] for m in MODS}}, ensure_ascii=False)}</script>
 <script src="assets/verifier.js?v={V}" defer></script>""", "", "verifier.html"), "utf-8")
+def site(cle):
+    """{{site:paiement.120}} : une valeur de data/site.json."""
+    v = S
+    for k in cle.split("."):
+        v = v[k]
+    return v
+
+
+def anciens_codes():
+    """Tableau des anciens codes des modules du site, et de leur code actuel."""
+    lignes = "".join(f'<tr><td>{" ou ".join([m["id"], *m.get("alias", [])])}</td><td><strong>{m["code"]}</strong></td><td>{e(m["titre_en"])}</td></tr>'
+                     for m in MODS if m["id"] != m["code"])
+    return f'<table class="codes-table"><thead><tr><th>Ancien code</th><th>Code actuel</th><th>Module</th></tr></thead><tbody>{lignes}</tbody></table>'
+
+
+def gabarit(nom):
+    """Texte d'une page tiré de data/<nom>.html, avec ses raccourcis : {{email}}, {{site:…}}, {{cellule:…}}, {{ic:…}}, {{anciens-codes}}."""
+    texte = (R / f"data/{nom}.html").read_text("utf-8").replace("{{email}}", S["email"]).replace("{{anciens-codes}}", anciens_codes())
+    texte = re.sub(r"\{\{site:([a-z0-9_.]+)\}\}", lambda x: site(x[1]), texte)
+    texte = re.sub(r"\{\{cellule:([^|]*)\|([^|]*)\|([^|]*)\|([^|}]*)(?:\|([^}]*))?\}\}", lambda x: cellule(x[1], x[2], x[3], x[4], x[5] or "bleu"), texte)
+    return re.sub(r"\{\{ic:([a-z]+)\}\}", lambda x: ic(x[1]), texte)
+
+
 def vie_privee():
     """Page « Vos données » : l'ouverture de la saison en cours, puis le texte de data/confidentialite.html."""
     haut = "".join(ouverture(i, o, "Vos données",
@@ -427,16 +457,47 @@ def vie_privee():
                              '<p class="chapo plus">Mise à jour le 25 décembre 2026.</p>',
                              f'<a class="btn plein" href="#droits">Voir vos droits</a><a class="btn vide" href="mailto:{S["email"]}">Écrire à l’équipe</a>')
                    for i, o in enumerate(OUVERTURES))
-    texte = (R / "data/confidentialite.html").read_text("utf-8").replace("{{email}}", S["email"])
-    texte = re.sub(r"\{\{cellule:([^|]*)\|([^|]*)\|([^|]*)\|([^|}]*)(?:\|([^}]*))?\}\}", lambda x: cellule(x[1], x[2], x[3], x[4], x[5] or "bleu"), texte)
-    texte = re.sub(r"\{\{ic:([a-z]+)\}\}", lambda x: ic(x[1]), texte)
+    texte = gabarit("confidentialite")
     return page("Vos données | AI Endless Bootcamp", "Ce qu’AI Endless Bootcamp recueille, pourquoi, combien de temps, et comment le corriger ou le faire supprimer.",
                 haut + CHOIX + texte, "", "confidentialite.html", "accueil vie-privee")
 
 
+def paiement():
+    """Page « Réserver et payer » : les trois étapes, les liens Fondeka par prix et les dons. #<code> choisit le module."""
+    haut = "".join(ouverture(i, o, "Réservez votre place",
+                             "Vous payez en ligne par Fondeka, vous nous envoyez sur WhatsApp le code de transaction, et nous activons votre module.",
+                             '<p class="chapo plus" id="choix" hidden></p>',
+                             f'<a class="btn plein" href="#etapes">Voir les trois étapes</a><a class="btn vide" href="#dons">Faire un don</a>')
+                   for i, o in enumerate(OUVERTURES))
+    choix = {c: {"titre": m["titre"], "prix": m["prix_usd"], "code": m["code"], "lien": lien_paiement(m)}
+             for m in MODS if lien_paiement(m) for c in [m["id"], m["code"], *m.get("alias", [])]}
+    script = f"<script>const CHOIX = {json.dumps(choix, ensure_ascii=False)}</script>" + """<script>{
+  const m = CHOIX[decodeURIComponent(location.hash.slice(1)).toUpperCase()], c = document.getElementById('choix');
+  if (m) {
+    c.textContent = `Votre module : ${m.titre} (${m.code}), ${m.prix} $.`; c.hidden = false;
+    document.querySelectorAll('[data-prix]').forEach(n => n.classList.toggle('choisi', n.dataset.prix == m.prix));
+    document.querySelectorAll('[data-code]').forEach(n => { n.textContent = m.code; });
+  }
+}</script>"""
+    return page("Réserver et payer | AI Endless Bootcamp", "Réservez votre place en trois étapes : paiement en ligne par Fondeka, code de transaction sur WhatsApp, activation de votre module. Et pour soutenir AIEB, faites un don.",
+                haut + CHOIX + gabarit("paiement") + script, "", "paiement.html", "accueil texte", image=apercu("assets/dons.jpg", "Aidez plus de personnes à prendre leur élan : faites un don à AI Endless Bootcamp"))
+
+
+def codes():
+    """Page « Nos codes » : la nomenclature des modules, des écoles et des catégories."""
+    haut = "".join(ouverture(i, o, "Un code, toute une histoire.",
+                             "Chaque module porte un code court. Il dit pour qui il est pensé, dans quelle école il s’inscrit, son sujet et son niveau.",
+                             "", '<a class="btn plein" href="#lire">Lire un code</a><a class="btn vide" href="index.html#modules">Voir les modules</a>')
+                   for i, o in enumerate(OUVERTURES))
+    return page("Nos codes | AI Endless Bootcamp", "Comment lire le code d’un module AI Endless Bootcamp : catégorie, école, série, niveau, version et cohorte. Nos écoles suivent la classification des domaines d’études de l’UNESCO.",
+                haut + CHOIX + gabarit("codes"), "", "codes.html", "accueil texte")
+
+
 (R / "confidentialite.html").write_text(vie_privee(), "utf-8")
+(R / "paiement.html").write_text(paiement(), "utf-8")
+(R / "codes.html").write_text(codes(), "utf-8")
 urls = [""] + [f"modules/{m['slug']}.html" for m in MODS]
-urls.append("confidentialite.html")
+urls += ["paiement.html", "codes.html", "confidentialite.html"]
 (R / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"<url><loc>{S['url']}/{u}</loc></url>\n" for u in urls) + "</urlset>\n", "utf-8")
 (R / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {S['url']}/sitemap.xml\n", "utf-8")

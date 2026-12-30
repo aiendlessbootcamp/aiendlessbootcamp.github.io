@@ -104,38 +104,44 @@
       ]
     },
     "E006A1": {
-      "slug": "e02-006a1-english-foundations-cefr-a1",
+      "slug": "a02-006a1-english-foundations-cefr-a1",
       "anciens": [
+        "e02-006a1-english-foundations-cefr-a1",
         "e006a1"
       ]
     },
     "E006A2": {
-      "slug": "e02-006a2-practical-everyday-english-cefr-a2",
+      "slug": "a02-006a2-practical-everyday-english-cefr-a2",
       "anciens": [
+        "e02-006a2-practical-everyday-english-cefr-a2",
         "e006a2"
       ]
     },
     "E006B1": {
-      "slug": "e02-006b1-independent-english-communication-cefr-b1",
+      "slug": "a02-006b1-independent-english-communication-cefr-b1",
       "anciens": [
+        "e02-006b1-independent-english-communication-cefr-b1",
         "e006b1"
       ]
     },
     "E006B2": {
-      "slug": "e02-006b2-professional-academic-english-cefr-b2",
+      "slug": "a02-006b2-professional-academic-english-cefr-b2",
       "anciens": [
+        "e02-006b2-professional-academic-english-cefr-b2",
         "e006b2"
       ]
     },
     "E006C1": {
-      "slug": "e02-006c1-executive-fluent-english-cefr-c1",
+      "slug": "a02-006c1-executive-fluent-english-cefr-c1",
       "anciens": [
+        "e02-006c1-executive-fluent-english-cefr-c1",
         "e006c1"
       ]
     },
     "E006C2": {
-      "slug": "e02-006c2-english-mastery-eloquence-cefr-c2",
+      "slug": "a02-006c2-english-mastery-eloquence-cefr-c2",
       "anciens": [
+        "e02-006c2-english-mastery-eloquence-cefr-c2",
         "e006c2"
       ]
     },

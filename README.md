@@ -15,13 +15,13 @@ Les fichiers `index.html`, `404.html`, `modules/*.html`, `sitemap.xml`, `robots.
 Chaque fiche a deux clés :
 
 - `id` : l'identifiant fixe du module (par exemple `T001A`). Il donne le nom du fichier de données, le dessin et l'image d'aperçu ; l'ancienne adresse `modules/t001a.html` redirige vers la page du module. Il ne change jamais, pour que les liens déjà partagés restent valables.
-- `code` : le code public, selon la nomenclature des écoles (par exemple `T06-001A`), affiché sur le site, les aperçus et les certificats. Règle complète : `aieb-catalogs/schools/schools-and-chairs.md`.
+- `code` : le code public, selon la nomenclature des écoles v1.0 (par exemple `T06-001A`, `A02-006A1` pour l'anglais), affiché sur le site, les aperçus et les certificats. Règle complète : `aieb-catalogs/schools/schools-and-chairs.md` ; la page `codes.html` l'explique au public.
 
 `suite`, `ordre` et `objectifs` (dans `data/site.json`) désignent un module par son `id`. `delivrer.py` accepte l'un ou l'autre.
 
 ## Adresse web d'un module (slug)
 
-L'adresse d'une fiche est `modules/<slug>.html`, avec un slug parlant pour les moteurs de recherche : le code public en minuscules, puis le titre anglais (par exemple `e02-006b1-independent-english-communication-cefr-b1`).
+L'adresse d'une fiche est `modules/<slug>.html`, avec un slug parlant pour les moteurs de recherche : le code public en minuscules, puis le titre anglais (par exemple `a02-006b1-independent-english-communication-cefr-b1`).
 
 - Tous les slugs sont dans `data/slugs.json`, rangés par `id`. On ne les change que par une PR.
 - Changer un slug : écrire le nouveau dans `slug` et garder l'ancien dans `anciens`. `build.py` fait de chaque ancienne adresse une page de redirection, non indexée, pour que les liens déjà partagés (messages, QR codes, formulaires Tally) restent valables.
@@ -63,7 +63,9 @@ Quand on partage une page sur WhatsApp, Facebook, LinkedIn ou X, l'aperçu vient
 
 | Besoin | Où |
 |---|---|
-| Programme, prix, résumé, lien Fondeka d'un module | `data/modules/<id>.json` |
+| Programme, prix, résumé, anciens codes (`alias`) d'un module | `data/modules/<id>.json` |
+| Liens de paiement Fondeka (120 $, 150 $, dons), WhatsApp AIEB | `data/site.json`, clés `paiement` et `whatsapp` |
+| Pages « Réserver et payer » et « Nos codes » | `data/paiement.html`, `data/codes.html` |
 | Adresse web (slug) d'un module | `data/slugs.json` |
 | Formulaires, tarifs, questions, liens de contact | `data/site.json` |
 | Ouverture de l'accueil | `data/ouvertures.json` |
@@ -74,7 +76,8 @@ Quand on partage une page sur WhatsApp, Facebook, LinkedIn ou X, l'aperçu vient
 | Structure des pages | `build.py` |
 
 - Un formulaire Tally en brouillon a `"publie": false` : le site affiche alors « Écrire à l'équipe ». Passer à `true` une fois le formulaire publié.
-- Un module sans boutique a `"fondeka": null` : le bouton « Réserver ma place » disparaît.
+- Paiement (en attendant la plateforme AIEB) : un lien Fondeka par prix, dans `data/site.json` (`paiement`). Le bouton « Réserver ma place » d'un module mène à `paiement.html#<code>`, qui rappelle le module choisi et les trois étapes : payer sur Fondeka, garder le code de transaction, l'envoyer sur le WhatsApp d'AIEB pour l'activation. Un prix sans lien n'a pas de bouton. La clé `fondeka` des modules (anciennes pages de la boutique) n'est plus affichée.
+- Anciens codes : la clé `alias` d'un module liste ses anciens codes publics ; `verifier.html` les accepte encore.
 - La date de la prochaine cohorte se calcule seule : premier lundi du mois, entrée possible jusqu'au 15.
 
 Source des programmes : fiches PDF du dépôt `aieb-catalogs`.

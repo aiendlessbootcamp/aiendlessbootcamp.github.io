@@ -1,0 +1,124 @@
+<style>
+.texte .hero h1{max-width:9em}
+.buts h2+p{margin-top:12px;color:#DCE6FF;max-width:42em}
+.anatomie{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;margin-top:36px}
+.seg{display:flex;flex-direction:column;align-items:center;gap:8px}
+.seg b{display:grid;place-items:center;min-width:76px;height:96px;padding:0 16px;border-radius:20px;font:700 clamp(2.6rem,6vw,4rem)/1 var(--titre);color:var(--marine)}
+.seg i{font-style:normal;font-weight:600;font-size:15px;color:#DCE6FF}
+.seg.c1 b{background:#FFC56B}.seg.c2 b{background:#DCE6FF}.seg.c3 b{background:#fff}.seg.c4 b{background:#FFB76D}.seg.c5 b{background:#C9D7F2}
+.tiret{align-self:center;margin-bottom:30px;font:700 3rem var(--titre);color:#DCE6FF}
+.segments{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:32px}
+.segments li{padding:18px 20px;border-radius:18px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);color:#DCE6FF}
+.segments strong{display:block;margin-bottom:4px;color:#fff;font:700 1.1rem var(--titre)}
+.exemples{margin-top:24px;color:#DCE6FF}
+.exemples strong{color:#FFC56B}
+#ecoles{background:var(--papier)}
+#ecoles p{max-width:46em;margin-top:14px;color:var(--ardoise)}
+.codes-table{width:100%;margin-top:28px;border-collapse:separate;border-spacing:0;border-radius:20px;background:#fff;box-shadow:0 10px 30px -14px rgba(1,34,138,.35);overflow:hidden;font-size:16px}
+.codes-table th{padding:14px 18px;background:#E3EBFB;color:var(--marine);text-align:left;font:700 15px var(--titre)}
+.codes-table td{padding:12px 18px;border-top:1px solid #E4EAF5;vertical-align:top}
+.codes-table td:first-child,.codes-table .lettre{font:700 1.05rem var(--titre);color:var(--bleu);white-space:nowrap}
+.codes-table em{font-style:normal;color:var(--ardoise)}
+.table{overflow-x:auto;margin:0 -4px;padding:0 4px 8px}
+#categories{background:#E4EBF9}
+#categories p{max-width:46em;margin-top:14px;color:#3D475A}
+#suite .cartes{margin-top:32px}
+#suite .carte .detail{min-height:0}
+#suite .carte p+p{margin-top:12px}
+.durables{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:32px}
+.durables li{padding:20px;border-radius:18px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);color:#DCE6FF}
+.durables strong{display:block;margin-bottom:6px;color:#fff;font:700 1.1rem var(--titre)}
+.nuit details{margin-top:28px;border-radius:20px;background:#fff;color:var(--encre)}
+.nuit details .codes-table{margin:0;box-shadow:none;border-radius:0}
+@media(max-width:960px){.segments,.durables{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.anatomie{gap:6px;flex-wrap:nowrap}.seg b{min-width:0;height:60px;padding:0 9px;border-radius:12px;font-size:clamp(1.6rem,8vw,2.2rem)}.seg i{font-size:12px}.tiret{font-size:1.6rem;margin-bottom:24px}.codes-table{font-size:15px}.codes-table th,.codes-table td{padding:10px 12px}}
+</style>
+
+<section class="buts" id="lire"><div class="wrap">
+  <h2>Lire un code</h2>
+  <p>Prenons T06-008A1, la première partie de notre préparation au CCNA. Chaque morceau a un sens.</p>
+  <div class="anatomie" aria-label="T06-008A1, découpé en catégorie, école, série, niveau et partie">
+    <span class="seg c1"><b>T</b><i>Catégorie</i></span><span class="seg c2"><b>06</b><i>École</i></span><span class="tiret" aria-hidden="true">-</span><span class="seg c3"><b>008</b><i>Série</i></span><span class="seg c4"><b>A</b><i>Niveau</i></span><span class="seg c5"><b>1</b><i>Partie</i></span>
+  </div>
+  <ul class="segments">
+    <li><strong>Catégorie</strong>Une lettre qui dit à qui s’adresse le module et donne son prix. T pour Technology, le numérique.</li>
+    <li><strong>École</strong>Deux chiffres, ceux du grand domaine d’études de l’UNESCO. 06&nbsp;: School of Digital Technology.</li>
+    <li><strong>Série</strong>Trois chiffres pour le sujet, qui ne changent jamais. 008&nbsp;: les réseaux, avec le CCNA.</li>
+    <li><strong>Niveau</strong>A fondamental, B intermédiaire, C avancé, comme les niveaux du cadre européen des langues (CECR).</li>
+    <li><strong>Partie</strong>Un chiffre, seulement quand un niveau se suit en plusieurs modules, comme les trois parties du CCNA.</li>
+    <li><strong>Service</strong>Un S devant la série marque un accompagnement plutôt qu’un module&nbsp;: E01-S001A est l’accompagnement de mémoire.</li>
+  </ul>
+  <p class="exemples">Autres exemples&nbsp;: <strong>A02-006B2</strong>, l’anglais B2&nbsp;; <strong>B06-007A</strong>, l’ingénierie logicielle agentique&nbsp;; <strong>T06-001B</strong>, l’apprentissage automatique avancé.</p>
+</div></section>
+
+<section id="ecoles"><div class="wrap">
+  <h2>Nos écoles suivent la carte de l’UNESCO</h2>
+  <p>Les deux chiffres de l’école reprennent les grands domaines de la classification internationale des domaines d’études et de formation de l’UNESCO (CITE-F 2013, en anglais <a href="https://www.uis.unesco.org/en/methods-and-tools/isced">ISCED-F 2013</a>). Universités, employeurs et ministères la connaissent partout dans le monde&nbsp;: un certificat AIEB se situe tout de suite dans un cadre reconnu. Les écoles propres à AIEB prennent les numéros 20 et suivants.</p>
+  <p>Chaque école a un nom officiel en anglais, celui de ses certificats. Sur le site, son nom suit votre langue.</p>
+  <div class="table"><table class="codes-table">
+    <thead><tr><th>N°</th><th>School</th><th>École</th><th>Lettre</th></tr></thead>
+    <tbody>
+      <tr><td>00</td><td>School of Foundational Skills</td><td>École des compétences essentielles</td><td class="lettre">F</td></tr>
+      <tr><td>01</td><td>School of Education</td><td>École de l’éducation</td><td class="lettre">E</td></tr>
+      <tr><td>02</td><td>School of Arts, Humanities and Languages</td><td>École des arts, des lettres et des langues</td><td class="lettre">A</td></tr>
+      <tr><td>03</td><td>School of Social Sciences, Media and Information</td><td>École des sciences sociales, des médias et de l’information</td><td class="lettre">S</td></tr>
+      <tr><td>04</td><td>School of Management, Finance and Law</td><td>École du management, de la finance et du droit</td><td class="lettre">B</td></tr>
+      <tr><td>05</td><td>School of Sciences and Mathematics</td><td>École des sciences et des mathématiques</td><td class="lettre">M</td></tr>
+      <tr><td>06</td><td>School of Digital Technology</td><td>École des technologies du numérique</td><td class="lettre">T</td></tr>
+      <tr><td>07</td><td>School of Engineering, Industry and Construction</td><td>École de l’ingénierie, de l’industrie et de la construction</td><td class="lettre">I</td></tr>
+      <tr><td>08</td><td>School of Agriculture and Environment</td><td>École de l’agriculture et de l’environnement</td><td class="lettre">G</td></tr>
+      <tr><td>09</td><td>School of Health and Wellbeing</td><td>École de la santé et du bien-être</td><td class="lettre">H</td></tr>
+      <tr><td>10</td><td>School of Services</td><td>École des services</td><td class="lettre">V</td></tr>
+      <tr><td>20</td><td>School of Marriage and Family</td><td>École du mariage et de la famille</td><td class="lettre">E</td></tr>
+      <tr><td>21</td><td>School of Sports</td><td>École des sports</td><td class="lettre">P</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section id="categories"><div class="wrap">
+  <h2>La lettre donne le prix</h2>
+  <p>La lettre rappelle le domaine (M pour mathématiques, H pour health) et fixe le prix d’un module. Chaque catégorie a aussi ses services, marqués d’un S.</p>
+  <div class="table"><table class="codes-table">
+    <thead><tr><th>Lettre</th><th>Catégorie</th><th>Prix d’un module</th><th>Services</th></tr></thead>
+    <tbody>
+      <tr><td>T</td><td>Technology, le numérique</td><td>120 $</td><td><em>TS</em>&nbsp;: projets techniques, audit de données</td></tr>
+      <tr><td>B</td><td>Business&nbsp;: management, finance, droit</td><td>150 $</td><td><em>BS</em>&nbsp;: accompagnement de dirigeants, conseil</td></tr>
+      <tr><td>E</td><td>Education&nbsp;: éducation, mariage et famille</td><td>120 $</td><td><em>ES</em>&nbsp;: accompagnement de mémoire, conseil conjugal</td></tr>
+      <tr><td>A</td><td>Arts, Humanities and Languages</td><td>120 $</td><td><em>AS</em>&nbsp;: identité visuelle, traduction et interprétation</td></tr>
+      <tr><td>S</td><td>Social Sciences, Media and Information</td><td>120 $</td><td><em>SS</em>&nbsp;: enquêtes, gestion de communautés</td></tr>
+      <tr><td>M</td><td>Mathematics and Sciences</td><td>120 $</td><td><em>MS</em>&nbsp;: analyses statistiques, preuves formelles</td></tr>
+      <tr><td>I</td><td>Industry and Engineering</td><td>120 $</td><td><em>IS</em>&nbsp;: études techniques, devis de chantier</td></tr>
+      <tr><td>G</td><td>Green&nbsp;: agriculture, environnement</td><td>120 $</td><td><em>GS</em>&nbsp;: appui aux exploitations, suivi environnemental</td></tr>
+      <tr><td>H</td><td>Health and Wellbeing</td><td>120 $</td><td><em>HS</em>&nbsp;: organisation des structures de santé, premiers secours en entreprise</td></tr>
+      <tr><td>V</td><td>Services&nbsp;: événements, tourisme, logistique, sécurité au travail</td><td>120 $</td><td><em>VS</em>&nbsp;: organisation d’événements, audit logistique et sécurité</td></tr>
+      <tr><td>F</td><td>Foundational Skills</td><td>120 $</td><td><em>FS</em>&nbsp;: remise à niveau sur mesure</td></tr>
+      <tr><td>P</td><td>Physical education and sports</td><td>120 $</td><td><em>PS</em>&nbsp;: préparation physique, gestion de clubs</td></tr>
+      <tr><td>W</td><td>Workshops&nbsp;: ateliers tirés de papiers de recherche et de livres</td><td>30 $</td><td><em>—</em></td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section id="suite"><div class="wrap">
+  <h2>Un module vit, son code reste</h2>
+  <ul class="cartes">
+    <li class="carte blanc" style="--i:0"><h4>Version</h4><p class="montant">v1.2.0</p><p class="detail">Un module s’améliore sans changer de code. Sa version suit la forme majeure, mineure, corrective&nbsp;: une coquille corrigée change le dernier chiffre, un contenu ajouté le deuxième, un nouveau projet ou une nouvelle évaluation le premier.</p><p class="detail">Si ce que vous saurez faire change, c’est un nouveau niveau ou une nouvelle série.</p></li>
+    <li class="carte bleu" style="--i:1"><h4>Cohorte</h4><p class="montant">2701A</p><p class="detail">Une cohorte prend le code du module, puis l’année, le mois de départ et une lettre d’ordre. T06-001A-2701A est la première cohorte de T06-001A qui démarre en janvier 2027.</p><p class="detail">L’année vient avant le mois&nbsp;: les cohortes se rangent d’elles-mêmes dans l’ordre.</p></li>
+    <li class="carte orange" style="--i:2"><h4>Adresse</h4><p class="montant">t06-001a</p><p class="detail">Sur le site, l’adresse d’un module commence par son code en minuscules, suivi de son titre anglais. Elle se lit et se partage facilement.</p></li>
+  </ul>
+</div></section>
+
+<section class="nuit" id="durables"><div class="wrap">
+  <h2>Des codes qui durent</h2>
+  <ul class="durables">
+    <li><strong>Jamais réutilisé</strong>Un code reste attaché à son module, même après son retrait.</li>
+    <li><strong>Seulement l’essentiel</strong>Le prix, le formateur, la version et la langue ne font pas partie du code&nbsp;: ils peuvent changer sans le toucher.</li>
+    <li><strong>Les anciens codes restent valables</strong>Vos liens, vos QR codes et vos certificats continuent de fonctionner.</li>
+  </ul>
+  <details><summary>Nos anciens codes et leur code actuel</summary>{{anciens-codes}}</details>
+</div></section>
+
+<section id="contact" class="fin"><div class="wrap deux">
+  <h2>Le métier s’apprend auprès de ceux qui l’exercent</h2>
+  <div><p>Chaque école réunit des praticiens de son domaine, pour former, équiper et qualifier la nouvelle génération de professionnels, où qu’elle soit dans le monde.</p>
+  <div class="contacts">{{cellule:index.html#modules|modules|Voir les modules|Choisissez votre point de départ|bleu}}{{cellule:paiement.html|boutique|Réserver et payer|Paiement Fondeka, puis code sur WhatsApp|blanc}}</div></div>
+</div></section>
